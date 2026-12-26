@@ -1,0 +1,32 @@
+{
+  "venue": "SOSP",
+  "year": 2003,
+  "papers": [
+    {
+      "key": "gfs",
+      "name": "GFS",
+      "title": "The Google File System",
+      "author": "Sanjay Ghemawat et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "分布式文件系统 Master 块服务器 分块 客户端",
+      "url": "https://research.google/pubs/the-google-file-system/",
+      "pdf": "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf",
+      "pick": 1,
+      "doi": "10.1145/945445.945450",
+      "info": "页码按 Google 提供的作者版 PDF 计算。",
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "让读者先看到大块数据的去向",
+          "type": "A",
+          "tags": [
+            "路径区分",
+            "拓扑与副本"
+          ],
+          "note": "从块服务器返回客户端的粗折线绕开了主控。先沿粗线找到真正运送数据的两端，再沿细线读出寻址需要的元信息。整张图只用黑白。"
+        }
+      ]
+    }
+  ]
+}

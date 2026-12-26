@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 316" width="600" height="316" role="img" aria-labelledby="ex4title">
+<title id="ex4title">索引项的局部放大</title>
+<defs>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex4-node">
+<rect x="16" y="14" width="204" height="288" fill="#F7FAFB" stroke="#9AAFBA" stroke-width="2.1"/>
+</g>
+<g id="ex4-txt1">
+<text x="118" y="47.224" font-size="21" fill="#183B49" font-weight="700">Cache node</text>
+</g>
+<g id="ex4-txt2">
+<text x="118" y="87.536" font-size="19" fill="#44636C" font-weight="400">Directory</text>
+</g>
+<g id="ex4-entry0">
+<rect x="35" y="104" width="166" height="40" fill="#FFFFFF" stroke="#183B49" stroke-width="1.4"/>
+<text x="118" y="130.536" font-size="19" fill="#183B49" font-weight="400">Entry 0</text>
+</g>
+<g id="ex4-entry1">
+<rect x="35" y="149" width="166" height="40" fill="#FFFFFF" stroke="#183B49" stroke-width="1.4"/>
+<text x="118" y="175.536" font-size="19" fill="#183B49" font-weight="400">Entry 1</text>
+</g>
+<g id="ex4-entry2">
+<rect x="35" y="194" width="166" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.3"/>
+<text x="118" y="220.536" font-size="19" fill="#183B49" font-weight="700">Entry 2</text>
+</g>
+<g id="ex4-entry3">
+<rect x="35" y="239" width="166" height="40" fill="#FFFFFF" stroke="#183B49" stroke-width="1.4"/>
+<text x="118" y="265.536" font-size="19" fill="#183B49" font-weight="400">Entry 3</text>
+</g>
+<g id="ex4-detail">
+<rect x="308" y="39" width="276" height="239" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+</g>
+<g id="ex4-txt3">
+<text x="446" y="74.224" font-size="21" fill="#006F66" font-weight="700">Entry 2</text>
+</g>
+<g id="ex4-field0">
+<rect x="328" y="95" width="236" height="50" fill="#FFFFFF" stroke="#183B49" stroke-width="1.5"/>
+</g>
+<polyline id="ex4-edge4" points="445,95 445,145" fill="none" stroke="#9AAFBA" stroke-width="1.4" stroke-linejoin="round"/>
+<g id="ex4-txt5">
+<text x="386" y="126.536" font-size="19" fill="#183B49" font-weight="400">Key</text>
+</g>
+<g id="ex4-txt6">
+<text x="505" y="126.88" font-size="20" fill="#006F66" font-weight="700">k42</text>
+</g>
+<g id="ex4-field1">
+<rect x="328" y="150" width="236" height="50" fill="#FFFFFF" stroke="#183B49" stroke-width="1.5"/>
+</g>
+<polyline id="ex4-edge7" points="445,150 445,200" fill="none" stroke="#9AAFBA" stroke-width="1.4" stroke-linejoin="round"/>
+<g id="ex4-txt8">
+<text x="386" y="181.536" font-size="19" fill="#183B49" font-weight="400">Slot</text>
+</g>
+<g id="ex4-txt9">
+<text x="505" y="181.88" font-size="20" fill="#006F66" font-weight="700">17</text>
+</g>
+<g id="ex4-field2">
+<rect x="328" y="205" width="236" height="50" fill="#FFFFFF" stroke="#183B49" stroke-width="1.5"/>
+</g>
+<polyline id="ex4-edge10" points="445,205 445,255" fill="none" stroke="#9AAFBA" stroke-width="1.4" stroke-linejoin="round"/>
+<g id="ex4-txt11">
+<text x="386" y="236.536" font-size="19" fill="#183B49" font-weight="400">Valid</text>
+</g>
+<g id="ex4-txt12">
+<text x="505" y="236.88" font-size="20" fill="#006F66" font-weight="700">1</text>
+</g>
+<polyline id="ex4-edge13" points="201,194 308,39" fill="none" stroke="#006F66" stroke-width="1.85" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline id="ex4-edge14" points="201,234 308,278" fill="none" stroke="#006F66" stroke-width="1.85" stroke-dasharray="7 5" stroke-linejoin="round"/>
+</g>
+</svg>

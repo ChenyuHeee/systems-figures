@@ -1,0 +1,31 @@
+name: 图片权利反馈与删除申请
+description: 联系维护者删除图片、修正署名或更新原文链接
+title: "图片权利反馈 · "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开的 GitHub Issue。请只提供定位条目所需的信息，不要填写私人联系方式、证件或未公开材料。也可以用英文说明。
+        This is a public issue. Please identify the figure and the change you request. Do not include private details.
+  - type: input
+    id: link
+    attributes:
+      label: 页面链接，或论文名和图号 / URL or paper and figure
+      placeholder: "https://chenyuheee.github.io/systems-figures/#/figure/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: 希望如何处理 / Requested action
+      options:
+        - 删除图片 / Remove the image
+        - 更正署名或出处 / Correct the attribution
+        - 其他调整 / Other change
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充说明 / Additional details
+      description: 如涉及多张图，可在此列出其他图号。

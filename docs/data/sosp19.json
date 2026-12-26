@@ -1,0 +1,33 @@
+{
+  "venue": "SOSP",
+  "year": 2019,
+  "papers": [
+    {
+      "key": "pipedream",
+      "name": "PipeDream",
+      "title": "PipeDream: Generalized Pipeline Parallelism for DNN Training",
+      "author": "Deepak Narayanan et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "流水线并行 GPU 训练 worker",
+      "url": "https://doi.org/10.1145/3341301.3359646",
+      "pdf": "https://cs.stanford.edu/~matei/papers/2019/sosp_pipedream.pdf",
+      "pick": 5,
+      "doi": "10.1145/3341301.3359646",
+      "info": "页码按作者公开的会议稿计算。",
+      "figures": [
+        {
+          "n": 5,
+          "page": 4,
+          "title": "把一个阶段的时间表挂在拓扑下面",
+          "type": "S",
+          "tags": [
+            "局部放大",
+            "流水线",
+            "时序泳道"
+          ],
+          "note": "上半幅按四个工作节点切分网络。引线从其中一段连到下方的时间轴，让读者在一张图里切换空间分工和执行次序。"
+        }
+      ]
+    }
+  ]
+}

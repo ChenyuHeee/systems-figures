@@ -1,0 +1,56 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cx9AAFBA}{HTML}{9AAFBA}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF0F5F6}{HTML}{F0F5F6}
+\definecolor{cxF7FAFB}{HTML}{F7FAFB}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,294);
+% host
+\path[draw=cx9AAFBA,line width=0.84bp,fill=cxF7FAFB] (13,14) rectangle (227,280);
+% server
+\path[draw=cx9AAFBA,line width=0.84bp,fill=cxF7FAFB] (373,14) rectangle (587,280);
+% txt1
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.8bp}{9.944bp}\selectfont}] at (120,45) {\strut Host};
+% txt2
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.8bp}{9.944bp}\selectfont}] at (480,45) {\strut Remote node};
+% edge3
+\draw[draw=cx9AAFBA,line width=0.72bp,dash pattern=on 2.8bp off 2bp] (300,12) -- (300,56);
+% edge4
+\draw[draw=cx9AAFBA,line width=0.72bp,dash pattern=on 2.8bp off 2bp] (300,118) -- (300,188);
+% edge5
+\draw[draw=cx9AAFBA,line width=0.72bp,dash pattern=on 2.8bp off 2bp] (300,238) -- (300,282);
+% sq
+\path[draw=cx183B49,line width=0.84bp,fill=cxFFFFFF] (29,74) rectangle (211,131);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (120,102.5) {\strut Submission queue};
+% cq
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (29,202) rectangle (211,259);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (120,230.5) {\strut Completion queue};
+% wk
+\path[draw=cx183B49,line width=0.84bp,fill=cxFFFFFF] (395,74) rectangle (565,131);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (480,102.5) {\strut Worker};
+% ssd
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (395,202) rectangle (565,259);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (480,230.5) {\strut Storage};
+% edge6
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (211,103) -- (395,103);
+% txt7
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (300,83) {\strut read request};
+% edge8
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (480,131) -- (480,202);
+% txt9
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (526,166) {\strut read};
+% edge10
+\draw[draw=cx006F66,line width=1.28bp,-{Triangle[length=4.4bp,width=4bp]}] (395,230) -- (211,230);
+% txt11
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (300,209) {\strut completion};
+\end{tikzpicture}
+\end{document}

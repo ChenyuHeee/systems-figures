@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 326" width="600" height="326" role="img" aria-labelledby="ex9title">
+<title id="ex9title">缓存驻留轨迹</title>
+<defs>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex9-txt1">
+<text x="229" y="34.536" font-size="19" fill="#183B49" font-weight="700">Start</text>
+</g>
+<g id="ex9-txt2">
+<text x="369" y="34.536" font-size="19" fill="#183B49" font-weight="700">After load</text>
+</g>
+<g id="ex9-txt3">
+<text x="509" y="34.536" font-size="19" fill="#183B49" font-weight="700">After copy</text>
+</g>
+<g id="ex9-txt4">
+<text x="78" y="85.536" font-size="19" fill="#183B49" font-weight="700">Device</text>
+</g>
+<g id="ex9-slot00">
+<rect x="166" y="53" width="126" height="52" fill="#FFFFFF" stroke="#9AAFBA" stroke-width="1.5"/>
+<text x="229" y="86.224" font-size="21" fill="#44636C" font-weight="700">-</text>
+</g>
+<g id="ex9-slot01">
+<rect x="306" y="53" width="126" height="52" fill="#FFFFFF" stroke="#9AAFBA" stroke-width="1.5"/>
+<text x="369" y="86.224" font-size="21" fill="#44636C" font-weight="700">-</text>
+</g>
+<g id="ex9-slot02">
+<rect x="446" y="53" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="509" y="86.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-txt5">
+<text x="78" y="151.536" font-size="19" fill="#183B49" font-weight="700">DRAM</text>
+</g>
+<g id="ex9-slot10">
+<rect x="166" y="119" width="126" height="52" fill="#FFFFFF" stroke="#9AAFBA" stroke-width="1.5"/>
+<text x="229" y="152.224" font-size="21" fill="#44636C" font-weight="700">-</text>
+</g>
+<g id="ex9-slot11">
+<rect x="306" y="119" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="369" y="152.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-slot12">
+<rect x="446" y="119" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="509" y="152.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-txt6">
+<text x="78" y="217.536" font-size="19" fill="#183B49" font-weight="700">SSD</text>
+</g>
+<g id="ex9-slot20">
+<rect x="166" y="185" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="229" y="218.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-slot21">
+<rect x="306" y="185" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="369" y="218.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-slot22">
+<rect x="446" y="185" width="126" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2"/>
+<text x="509" y="218.912" font-size="23" fill="#183B49" font-weight="700">B</text>
+</g>
+<polyline id="ex9-edge7" points="20,256 577,256" fill="none" stroke="#B9CAD0" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="ex9-symbol">
+<rect x="29" y="277" width="38" height="32" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="48" y="299.88" font-size="20" fill="#183B49" font-weight="700">B</text>
+</g>
+<g id="ex9-txt8">
+<text x="164" y="299.192" font-size="18" fill="#183B49" font-weight="400">Block present</text>
+</g>
+<g id="ex9-other">
+<rect x="299" y="277" width="38" height="32" fill="#FFFFFF" stroke="#9AAFBA" stroke-width="2.1"/>
+<text x="318" y="299.88" font-size="20" fill="#44636C" font-weight="700">-</text>
+</g>
+<g id="ex9-txt9">
+<text x="439" y="299.192" font-size="18" fill="#183B49" font-weight="400">No copy here</text>
+</g>
+</g>
+</svg>

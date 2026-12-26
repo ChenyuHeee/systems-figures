@@ -1,0 +1,51 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cxA34620}{HTML}{A34620}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxFBE8D8}{HTML}{FBE8D8}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,343);
+% controller
+\path[draw=cxA34620,line width=0.84bp,fill=cxFBE8D8] (132,12) rectangle (468,65);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (300,38.5) {\strut Capacity controller};
+% txt1
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (300,94) {\strut Every 1 s};
+% cacheA
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (15,194) rectangle (260,246);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (137.5,220) {\strut Shard A};
+% cacheB
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (340,194) rectangle (585,246);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (462.5,220) {\strut Shard B};
+% edge2
+\draw[draw=cx183B49,line width=0.98bp,dash pattern=on 2.8bp off 2bp,-{Triangle[length=4.4bp,width=4bp]}] (69,194) -- (69,38) -- (132,38);
+% edge3
+\draw[draw=cxA34620,line width=1.04bp,-{Triangle[length=4.4bp,width=4bp]}] (211,65) -- (211,194);
+% txt4
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (131,115) {\strut hit rate};
+% txt5
+\node[text=cxA34620,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (156,161) {\strut quota};
+% edge6
+\draw[draw=cx183B49,line width=0.98bp,dash pattern=on 2.8bp off 2bp,-{Triangle[length=4.4bp,width=4bp]}] (394,194) -- (394,65);
+% edge7
+\draw[draw=cxA34620,line width=1.04bp,-{Triangle[length=4.4bp,width=4bp]}] (468,38) -- (536,38) -- (536,194);
+% txt8
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (456,115) {\strut hit rate};
+% txt9
+\node[text=cxA34620,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (481,161) {\strut quota};
+% client
+\path[draw=cx183B49,line width=0.84bp,fill=cxFFFFFF] (164,289) rectangle (436,331);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (300,310) {\strut Read requests};
+% edge10
+\draw[draw=cx006F66,line width=1.2bp,-{Triangle[length=4.4bp,width=4bp]}] (164,310) -- (111,310) -- (111,246);
+% edge11
+\draw[draw=cx006F66,line width=1.2bp,-{Triangle[length=4.4bp,width=4bp]}] (436,310) -- (489,310) -- (489,246);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,80 @@
+{
+  "venue": "ATC",
+  "year": 2025,
+  "papers": [
+    {
+      "key": "hycache",
+      "name": "HyCache",
+      "title": "HyCache: Hybrid Caching for Accelerating DNN Input Preprocessing Pipelines",
+      "author": "Keshav Vinayak Jha et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "训练 预处理 混合缓存",
+      "url": "https://www.usenix.org/conference/atc25/presentation/jha",
+      "pdf": "https://www.usenix.org/system/files/atc25-jha.pdf",
+      "pick": 4,
+      "figures": [
+        {
+          "n": 4,
+          "page": 8,
+          "title": "把优化器的输入和输出画成具体对象",
+          "type": "A",
+          "tags": [
+            "流水线",
+            "图文对照"
+          ],
+          "note": "从左到右依次出现数据步骤、剖析表、求解器和最终的缓存安排。侧支把内存估算送到生成器，读者可以沿箭头检查每个决策依赖什么。"
+        }
+      ]
+    },
+    {
+      "key": "kvcache",
+      "name": "KVCache Cache",
+      "title": "KVCache Cache in the Wild: Characterizing and Optimizing KVCache Cache at a Large Cloud Provider",
+      "author": "Jiahao Wang et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "KV Cache LLM 推理 缓存 复用",
+      "url": "https://www.usenix.org/conference/atc25/presentation/wang-jiahao",
+      "pdf": "https://www.usenix.org/system/files/atc25-wang-jiahao.pdf",
+      "pick": 2,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "把同一层的复用拆成三行请求",
+          "type": "F",
+          "tags": [
+            "分层堆叠",
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "顶行提供 Transformer 的位置坐标。下面三行固定层和输入位置，分别画首次预填充、同一请求解码及另一请求的预填充，方便比较复用范围。"
+        }
+      ]
+    },
+    {
+      "key": "shieldreduce",
+      "name": "ShieldReduce",
+      "title": "ShieldReduce: Fine-Grained Shielded Data Reduction",
+      "author": "Jingyuan Yang et al.",
+      "topic": "同步与可靠性",
+      "keywords": "Enclave 可信 区域 加密 去重 压缩",
+      "url": "https://www.usenix.org/conference/atc25/presentation/yang-jingyuan",
+      "pdf": "https://www.usenix.org/system/files/atc25-yang-jingyuan.pdf",
+      "pick": 2,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "把保护范围收进一层嵌套边框",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "先看最外层云端框，再看内部的隔离执行区。客户端发出的红色通道终止于内部处理模块，持久存储留在隔离区之外。"
+        }
+      ]
+    }
+  ]
+}

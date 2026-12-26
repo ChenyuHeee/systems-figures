@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img" aria-labelledby="ex5title">
+<title id="ex5title">请求与完成队列</title>
+<defs>
+<marker id="ex5end006F66" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#006F66" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex5end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex5-host">
+<rect x="13" y="14" width="214" height="266" fill="#F7FAFB" stroke="#9AAFBA" stroke-width="2.1"/>
+</g>
+<g id="ex5-server">
+<rect x="373" y="14" width="214" height="266" fill="#F7FAFB" stroke="#9AAFBA" stroke-width="2.1"/>
+</g>
+<g id="ex5-txt1">
+<text x="120" y="52.568" font-size="22" fill="#183B49" font-weight="700">Host</text>
+</g>
+<g id="ex5-txt2">
+<text x="480" y="52.568" font-size="22" fill="#183B49" font-weight="700">Remote node</text>
+</g>
+<polyline id="ex5-edge3" points="300,12 300,56" fill="none" stroke="#9AAFBA" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline id="ex5-edge4" points="300,118 300,188" fill="none" stroke="#9AAFBA" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline id="ex5-edge5" points="300,238 300,282" fill="none" stroke="#9AAFBA" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<g id="ex5-sq">
+<rect x="29" y="74" width="182" height="57" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="120" y="108.692" font-size="18" fill="#183B49" font-weight="700">Submission queue</text>
+</g>
+<g id="ex5-cq">
+<rect x="29" y="202" width="182" height="57" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="120" y="236.692" font-size="18" fill="#183B49" font-weight="700">Completion queue</text>
+</g>
+<g id="ex5-wk">
+<rect x="395" y="74" width="170" height="57" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="480" y="109.38" font-size="20" fill="#183B49" font-weight="700">Worker</text>
+</g>
+<g id="ex5-ssd">
+<rect x="395" y="202" width="170" height="57" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="480" y="237.38" font-size="20" fill="#183B49" font-weight="700">Storage</text>
+</g>
+<polyline id="ex5-edge6" points="211,103 395,103" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex5end183B49)" stroke-linejoin="round"/>
+<g id="ex5-txt7">
+<text x="300" y="89.192" font-size="18" fill="#183B49" font-weight="700">read request</text>
+</g>
+<polyline id="ex5-edge8" points="480,131 480,202" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex5end183B49)" stroke-linejoin="round"/>
+<g id="ex5-txt9">
+<text x="526" y="172.192" font-size="18" fill="#183B49" font-weight="400">read</text>
+</g>
+<polyline id="ex5-edge10" points="395,230 211,230" fill="none" stroke="#006F66" stroke-width="3.2" marker-end="url(#ex5end006F66)" stroke-linejoin="round"/>
+<g id="ex5-txt11">
+<text x="300" y="215.192" font-size="18" fill="#006F66" font-weight="700">completion</text>
+</g>
+</g>
+</svg>

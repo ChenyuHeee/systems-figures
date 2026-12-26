@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 319" width="600" height="319" role="img" aria-labelledby="ex3title">
+<title id="ex3title">分层缓存与直达读</title>
+<defs>
+<marker id="ex3end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex3endA34620" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#A34620" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex3-entry">
+<rect x="17" y="14" width="566" height="48" fill="#183B49" stroke="#183B49" stroke-width="2.1"/>
+<text x="300" y="45.224" font-size="21" fill="#FFFFFF" font-weight="700">Read dispatcher</text>
+</g>
+<g id="ex3-map">
+<rect x="17" y="110" width="259" height="47" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="146.5" y="140.38" font-size="20" fill="#183B49" font-weight="700">Index lookup</text>
+</g>
+<g id="ex3-cache">
+<rect x="17" y="190" width="259" height="47" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="146.5" y="220.38" font-size="20" fill="#183B49" font-weight="700">Read cache</text>
+</g>
+<g id="ex3-disk">
+<rect x="17" y="264" width="566" height="43" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="300" y="292.724" font-size="21" fill="#183B49" font-weight="700">Storage device</text>
+</g>
+<polyline id="ex3-edge1" points="92,62 92,110" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex3end183B49)" stroke-linejoin="round"/>
+<g id="ex3-txt2">
+<text x="169" y="92.536" font-size="19" fill="#183B49" font-weight="400">small read</text>
+</g>
+<polyline id="ex3-edge3" points="92,157 92,190" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex3end183B49)" stroke-linejoin="round"/>
+<polyline id="ex3-edge4" points="92,237 92,264" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex3end183B49)" stroke-linejoin="round"/>
+<g id="ex3-txt5">
+<text x="141" y="257.192" font-size="18" fill="#44636C" font-weight="400">miss</text>
+</g>
+<polyline id="ex3-edge6" points="332,62 332,264" fill="none" stroke="#A34620" stroke-width="3.4" marker-end="url(#ex3endA34620)" stroke-linejoin="round"/>
+<g id="ex3-txt7">
+<text x="448" y="135.224" font-size="21" fill="#A34620" font-weight="700">Bypass</text>
+</g>
+<g id="ex3-txt8">
+<text x="452" y="167.536" font-size="19" fill="#183B49" font-weight="400">sequential read</text>
+</g>
+<g id="ex3-txt9">
+<text x="452" y="193.536" font-size="19" fill="#183B49" font-weight="700">&gt; 1 MiB</text>
+</g>
+</g>
+</svg>

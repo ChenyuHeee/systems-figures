@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 343" width="600" height="343" role="img" aria-labelledby="ex10title">
+<title id="ex10title">按命中率调整容量</title>
+<defs>
+<marker id="ex10end006F66" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#006F66" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex10end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex10endA34620" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#A34620" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex10-controller">
+<rect x="132" y="12" width="336" height="53" fill="#FBE8D8" stroke="#A34620" stroke-width="2.1"/>
+<text x="300" y="45.724" font-size="21" fill="#183B49" font-weight="700">Capacity controller</text>
+</g>
+<g id="ex10-txt1">
+<text x="300" y="100.192" font-size="18" fill="#44636C" font-weight="700">Every 1 s</text>
+</g>
+<g id="ex10-cacheA">
+<rect x="15" y="194" width="245" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="137.5" y="226.88" font-size="20" fill="#183B49" font-weight="700">Shard A</text>
+</g>
+<g id="ex10-cacheB">
+<rect x="340" y="194" width="245" height="52" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="462.5" y="226.88" font-size="20" fill="#183B49" font-weight="700">Shard B</text>
+</g>
+<polyline id="ex10-edge2" points="69,194 69,38 132,38" fill="none" stroke="#183B49" stroke-width="2.45" stroke-dasharray="7 5" marker-end="url(#ex10end183B49)" stroke-linejoin="round"/>
+<polyline id="ex10-edge3" points="211,65 211,194" fill="none" stroke="#A34620" stroke-width="2.6" marker-end="url(#ex10endA34620)" stroke-linejoin="round"/>
+<g id="ex10-txt4">
+<text x="131" y="121.192" font-size="18" fill="#183B49" font-weight="700">hit rate</text>
+</g>
+<g id="ex10-txt5">
+<text x="156" y="167.192" font-size="18" fill="#A34620" font-weight="700">quota</text>
+</g>
+<polyline id="ex10-edge6" points="394,194 394,65" fill="none" stroke="#183B49" stroke-width="2.45" stroke-dasharray="7 5" marker-end="url(#ex10end183B49)" stroke-linejoin="round"/>
+<polyline id="ex10-edge7" points="468,38 536,38 536,194" fill="none" stroke="#A34620" stroke-width="2.6" marker-end="url(#ex10endA34620)" stroke-linejoin="round"/>
+<g id="ex10-txt8">
+<text x="456" y="121.192" font-size="18" fill="#183B49" font-weight="700">hit rate</text>
+</g>
+<g id="ex10-txt9">
+<text x="481" y="167.192" font-size="18" fill="#A34620" font-weight="700">quota</text>
+</g>
+<g id="ex10-client">
+<rect x="164" y="289" width="272" height="42" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="300" y="316.88" font-size="20" fill="#183B49" font-weight="700">Read requests</text>
+</g>
+<polyline id="ex10-edge10" points="164,310 111,310 111,246" fill="none" stroke="#006F66" stroke-width="3" marker-end="url(#ex10end006F66)" stroke-linejoin="round"/>
+<polyline id="ex10-edge11" points="436,310 489,310 489,246" fill="none" stroke="#006F66" stroke-width="3" marker-end="url(#ex10end006F66)" stroke-linejoin="round"/>
+</g>
+</svg>

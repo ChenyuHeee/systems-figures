@@ -1,0 +1,24 @@
+{
+  "venue": "DEMO",
+  "year": 2026,
+  "key": "example-cache",
+  "name": "ExampleCache",
+  "title": "ExampleCache (fictional example, please replace)",
+  "author": "Example Author et al.",
+  "topic": "缓存与 I/O",
+  "keywords": "cache bypass 旁路读",
+  "url": "https://example.org/paper",
+  "pdf": "https://example.org/paper.pdf",
+  "pick": 3,
+  "figures": [
+    {
+      "n": 3,
+      "page": 5,
+      "title": "用旁路线展示大请求的去向",
+      "type": "A",
+      "tags": ["分层堆叠", "路径区分"],
+      "note": "让两个分支从同一个入口出发，在同一排后端汇合。把绕过缓存的条件标在直达线上，缩到单栏后仍能顺着箭头找到两条路径。",
+      "image": "fig-3.png"
+    }
+  ]
+}

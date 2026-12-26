@@ -1,0 +1,31 @@
+{
+  "venue": "NSDI",
+  "year": 2018,
+  "papers": [
+    {
+      "key": "netchain",
+      "name": "NetChain",
+      "title": "NetChain: Scale-Free Sub-RTT Coordination",
+      "author": "Xin Jin et al.",
+      "topic": "分布式系统与网络",
+      "keywords": "链式复制 交换机 拓扑 包头",
+      "url": "https://www.usenix.org/conference/nsdi18/presentation/jin",
+      "pdf": "https://www.usenix.org/system/files/conference/nsdi18/nsdi18-jin.pdf",
+      "pick": 2,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "同一组交换机编号从拓扑进入包头",
+          "type": "A",
+          "tags": [
+            "拓扑与副本",
+            "分区边界",
+            "网格与条带"
+          ],
+          "note": "上图将稳定运行的复制链与重配置控制分区，下图沿包头铺开字段。读者能把拓扑中的交换机标识和包内路由字段对应起来。"
+        }
+      ]
+    }
+  ]
+}

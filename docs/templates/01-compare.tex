@@ -1,0 +1,70 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cxA34620}{HTML}{A34620}
+\definecolor{cxB9CAD0}{HTML}{B9CAD0}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF0F5F6}{HTML}{F0F5F6}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,349);
+% txt1
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (148,22) {\strut (a) Separate cache};
+% txt2
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (451,22) {\strut (b) Integrated cache};
+% edge3
+\draw[draw=cxB9CAD0,line width=0.68bp,dash pattern=on 2.8bp off 2bp] (300,8) -- (300,279);
+% reader0
+\path[draw=cx183B49,line width=0.84bp,fill=cxFFFFFF] (24,48) rectangle (214,86);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (119,67) {\strut Client};
+% gw
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (24,124) rectangle (214,164);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (119,144) {\strut Gateway};
+% ext
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (24,204) rectangle (214,244);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (119,224) {\strut Cache};
+% edge4
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (119,86) -- (119,124);
+% edge5
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (119,164) -- (119,204);
+% txt6
+\node[text=cxA34620,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (161,184) {\strut RPC 2};
+% txt7
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (161,105) {\strut RPC 1};
+% txt8
+\node[text=cx44636C,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (159,272) {\strut miss};
+% reader1
+\path[draw=cx183B49,line width=0.84bp,fill=cxFFFFFF] (324,48) rectangle (514,86);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (419,67) {\strut Client};
+% merged
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (308,124) rectangle (530,255);
+% txt9
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (419,144) {\strut Gateway};
+% int
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (324,204) rectangle (514,244);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (419,224) {\strut Cache};
+% edge10
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (419,86) -- (419,124);
+% edge11
+\draw[draw=cx006F66,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (419,162) -- (419,204);
+% txt12
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (456,184) {\strut local};
+% txt13
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (461,105) {\strut RPC 1};
+% txt14
+\node[text=cx44636C,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (459,272) {\strut miss};
+% store
+\path[draw=cx183B49,line width=0.84bp,fill=cx183B49] (24,294) rectangle (576,336);
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (300,315) {\strut Shared backing store};
+% edge15
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (119,244) -- (119,294);
+% edge16
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (419,244) -- (419,294);
+\end{tikzpicture}
+\end{document}

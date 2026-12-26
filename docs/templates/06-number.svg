@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 345" width="600" height="345" role="img" aria-labelledby="ex6title">
+<title id="ex6title">未命中读的四步</title>
+<defs>
+<marker id="ex6end006F66" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#006F66" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex6end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex6-client">
+<rect x="37" y="15" width="212" height="55" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="143" y="49.724" font-size="21" fill="#183B49" font-weight="700">Client</text>
+</g>
+<g id="ex6-cache">
+<rect x="37" y="145" width="212" height="55" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="143" y="179.724" font-size="21" fill="#183B49" font-weight="700">Cache</text>
+</g>
+<g id="ex6-store">
+<rect x="37" y="275" width="212" height="55" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="143" y="309.724" font-size="21" fill="#183B49" font-weight="700">Store</text>
+</g>
+<polyline id="ex6-edge1" points="91,70 91,145" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex6end183B49)" stroke-linejoin="round"/>
+<g id="ex6-num2">
+<ellipse cx="61.0" cy="106.0" rx="13.5" ry="13.5" fill="#183B49" stroke="#183B49" stroke-width="1"/>
+<text x="61" y="112.192" font-size="18" fill="#FFFFFF" font-weight="700">1</text>
+</g>
+<polyline id="ex6-edge3" points="195,145 195,70" fill="none" stroke="#006F66" stroke-width="3" marker-end="url(#ex6end006F66)" stroke-linejoin="round"/>
+<g id="ex6-num4">
+<ellipse cx="225.0" cy="106.0" rx="13.5" ry="13.5" fill="#006F66" stroke="#006F66" stroke-width="1"/>
+<text x="225" y="112.192" font-size="18" fill="#FFFFFF" font-weight="700">4</text>
+</g>
+<polyline id="ex6-edge5" points="91,200 91,275" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex6end183B49)" stroke-linejoin="round"/>
+<g id="ex6-num6">
+<ellipse cx="61.0" cy="236.0" rx="13.5" ry="13.5" fill="#183B49" stroke="#183B49" stroke-width="1"/>
+<text x="61" y="242.192" font-size="18" fill="#FFFFFF" font-weight="700">2</text>
+</g>
+<polyline id="ex6-edge7" points="195,275 195,200" fill="none" stroke="#006F66" stroke-width="3" marker-end="url(#ex6end006F66)" stroke-linejoin="round"/>
+<g id="ex6-num8">
+<ellipse cx="225.0" cy="236.0" rx="13.5" ry="13.5" fill="#006F66" stroke="#006F66" stroke-width="1"/>
+<text x="225" y="242.192" font-size="18" fill="#FFFFFF" font-weight="700">3</text>
+</g>
+<polyline id="ex6-edge9" points="283,18 283,328" fill="none" stroke="#B9CAD0" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="ex6-txt10">
+<text x="434" y="48.568" font-size="22" fill="#183B49" font-weight="700">Read miss</text>
+</g>
+<g id="ex6-num11">
+<ellipse cx="326.0" cy="100.0" rx="14.0" ry="14.0" fill="#183B49" stroke="#183B49" stroke-width="1"/>
+<text x="326" y="106.192" font-size="18" fill="#FFFFFF" font-weight="700">1</text>
+</g>
+<g id="ex6-txt12">
+<text x="464" y="106.88" font-size="20" fill="#183B49" font-weight="400">Look up key k</text>
+</g>
+<g id="ex6-num13">
+<ellipse cx="326.0" cy="161.0" rx="14.0" ry="14.0" fill="#183B49" stroke="#183B49" stroke-width="1"/>
+<text x="326" y="167.192" font-size="18" fill="#FFFFFF" font-weight="700">2</text>
+</g>
+<g id="ex6-txt14">
+<text x="464" y="167.88" font-size="20" fill="#183B49" font-weight="400">Fetch block B</text>
+</g>
+<g id="ex6-num15">
+<ellipse cx="326.0" cy="222.0" rx="14.0" ry="14.0" fill="#006F66" stroke="#006F66" stroke-width="1"/>
+<text x="326" y="228.192" font-size="18" fill="#FFFFFF" font-weight="700">3</text>
+</g>
+<g id="ex6-txt16">
+<text x="464" y="228.88" font-size="20" fill="#183B49" font-weight="400">Fill the cache</text>
+</g>
+<g id="ex6-num17">
+<ellipse cx="326.0" cy="283.0" rx="14.0" ry="14.0" fill="#006F66" stroke="#006F66" stroke-width="1"/>
+<text x="326" y="289.192" font-size="18" fill="#FFFFFF" font-weight="700">4</text>
+</g>
+<g id="ex6-txt18">
+<text x="464" y="289.88" font-size="20" fill="#183B49" font-weight="400">Reply with B</text>
+</g>
+</g>
+</svg>

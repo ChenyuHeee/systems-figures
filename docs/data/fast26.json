@@ -1,0 +1,3527 @@
+{
+  "venue": "FAST",
+  "year": 2026,
+  "papers": [
+    {
+      "key": "localstorage",
+      "name": "云本地存储",
+      "title": "Here, There and Everywhere: The Past, the Present and the Future of Local Storage in Cloud",
+      "author": "Leping Yang et al.",
+      "topic": "云与对象存储",
+      "keywords": "Espresso Doppio Ristretto Latte 内核旁路 ASIC 卸载 阿里云 PCIe",
+      "url": "https://www.usenix.org/conference/fast26/presentation/yang",
+      "pdf": "https://www.usenix.org/system/files/fast26-yang.pdf",
+      "doi": "10.69025/fast.2026.259820",
+      "pick": 2,
+      "count": 19,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "三层云本地存储栈",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "把多个虚机和多块盘分别放在上下两端，虚拟化与 I/O 管理横贯中层。通栏长条表示共享，短框重复表示多实例。",
+          "printPage": 2
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "三代 I/O 栈的卸载边界",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "让 VM 和物理盘在三栏中对齐，视线横移就能追到驱动从内核迁往用户态、再移入专用硬件的过程。路径编号留给细读。",
+          "printPage": 3
+        },
+        {
+          "n": 7,
+          "page": 6,
+          "title": "PCIe 卡内的 ASIC 与 SoC",
+          "type": "A",
+          "tags": [
+            "局部放大",
+            "分区边界"
+          ],
+          "note": "先在主机框里定位一张卡，再用两条斜虚线展开卡内结构。总线两端各放一个执行域，放大图不必重复主机全貌。",
+          "printPage": 5
+        },
+        {
+          "n": 8,
+          "page": 7,
+          "title": "Ristretto 的板卡内部通路",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "步骤编号"
+          ],
+          "note": "保留 Guest 到盘的纵向主轴，让两个 ASIC 区域夹住 SoC。把队列排成窄横条，步骤号贴在跨层连线上。",
+          "printPage": 6
+        },
+        {
+          "n": 9,
+          "page": 8,
+          "title": "Latte 的写入与读取路径",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "左写右读，共用顶部 VM 与底部存储的高度。两条路径的缓存策略分开画，旁路沿外缘走，便于看清何时跳过中间层。",
+          "printPage": 7
+        }
+      ]
+    },
+    {
+      "key": "tapeobs",
+      "name": "TapeOBS",
+      "title": "Cost-efficient Archive Cloud Storage with Tape: Design and Deployment",
+      "author": "Qing Wang et al.",
+      "topic": "云与对象存储",
+      "keywords": "磁带 归档存储 DataBrain HDD 华为云",
+      "url": "https://www.usenix.org/conference/fast26/presentation/wang",
+      "pdf": "https://www.usenix.org/system/files/fast26-wang.pdf",
+      "doi": "10.69025/fast.2026.988646",
+      "pick": 2,
+      "count": 14,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "磁带库的物理构成",
+          "type": "B",
+          "tags": [
+            "局部放大",
+            "图文对照"
+          ],
+          "note": "把机械手停在机柜外，用一条弧形虚线交代运动范围。零件名称放到柜外，读者能先看清装载动作。",
+          "printPage": 21
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "TapeOBS 的服务与存储分工",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "拓扑与副本"
+          ],
+          "note": "先沿服务层读到持久层，再看侧边的 DataBrain 与索引层。重复机架只展开一个，既给出内部构成，也暗示集群规模。",
+          "printPage": 22
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "一个对象如何分到六盘磁带",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "用一个具体的 PLog 编号串起分区表与磁带组。下方四个数据块和两个校验块对齐，让查表结果落到实物上。",
+          "printPage": 23
+        },
+        {
+          "n": 4,
+          "page": 8,
+          "title": "批量编码如何跨越对象边界",
+          "type": "D",
+          "tags": [
+            "分层堆叠",
+            "网格与条带"
+          ],
+          "note": "在分层虚线上方画不等长对象，下方画等宽磁带列。沿同一种底色追踪一个对象即可看懂切分与合并。",
+          "printPage": 25
+        },
+        {
+          "n": 5,
+          "page": 9,
+          "title": "两个存储池之间的异步批处理",
+          "type": "F",
+          "tags": [
+            "路径区分",
+            "网格与条带"
+          ],
+          "note": "两个端点只画一次，用方向相反的平行箭头分开写入和恢复。把各自的分组依据贴近箭头，省去大段图注。",
+          "printPage": 26
+        },
+        {
+          "n": 6,
+          "page": 9,
+          "title": "磁带机架内的本地存储引擎",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "分区边界"
+          ],
+          "note": "硬件图标排在左侧，软件职责排在右侧。让虚线框覆盖一组软硬件，直接说明数据库、调度器与管理器分别依托什么设备。",
+          "printPage": 26
+        },
+        {
+          "n": 7,
+          "page": 10,
+          "title": "内存索引与两组 SSD 数组",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "流水线"
+          ],
+          "note": "从 key 出发，用同一个 idx=4 指向两条数组的第 4 号槽。K4 和 V4 各自带深一点的底色，让读者把逻辑上的一条记录对应到两处存储。",
+          "printPage": 27
+        },
+        {
+          "n": 8,
+          "page": 10,
+          "title": "磁带的往返写入方向",
+          "type": "D",
+          "tags": [
+            "路径区分",
+            "网格与条带"
+          ],
+          "note": "用左右交替的箭头串起各条带，BOT 和 EOT 只标一次。省略号压缩重复区域，端点和方向仍然可以判断。",
+          "printPage": 27
+        }
+      ]
+    },
+    {
+      "key": "rubikfs",
+      "name": "RubikFS",
+      "title": "Towards Condensed and Efficient Read-Only File System via Sort-Enhanced Compression",
+      "author": "Hao Huang et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "只读镜像 压缩 排序",
+      "url": "https://www.usenix.org/conference/fast26/presentation/huang",
+      "pdf": "https://www.usenix.org/system/files/fast26-huang.pdf",
+      "doi": "10.69025/fast.2026.774461",
+      "pick": 7,
+      "count": 12,
+      "figures": [
+        {
+          "n": 3,
+          "page": 4,
+          "title": "只读镜像的构建与混排问题",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "左侧逐步缩小数据粒度，右侧用同样的块轮廓暴露相似数据被分散的问题。红色虚框同时承担跨图对照的作用。",
+          "printPage": 37
+        },
+        {
+          "n": 4,
+          "page": 4,
+          "title": "从压缩流水线放大到字典操作",
+          "type": "S",
+          "tags": [
+            "局部放大",
+            "流水线"
+          ],
+          "note": "左侧先给完整流程，右侧只解释字典压缩器。用一句含重复词的短文本作输入，标明哪些片段在第二步消失。",
+          "printPage": 37
+        },
+        {
+          "n": 6,
+          "page": 5,
+          "title": "排序带来的收益与冷热冲突",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "两栏复用同一行块的几何位置，蓝色表示相似，黄色标出热点。分开演示两个目标后，冲突出在何处一目了然。",
+          "printPage": 38
+        },
+        {
+          "n": 7,
+          "page": 6,
+          "title": "RubikFS 的构建与读取",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "两侧共享原始镜像与压缩镜像。左边按红色编号自上而下构建，右边按蓝色编号自下而上读取，窄栏就够放下反向路径。",
+          "printPage": 39
+        },
+        {
+          "n": 8,
+          "page": 8,
+          "title": "从文件块到相似图再到索引",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "让同一批字母编号依次穿过向量、图和块序列。每一站只改变表示方式，读者无需反复猜测哪个对象对应哪个节点。",
+          "printPage": 41
+        }
+      ]
+    },
+    {
+      "key": "acos",
+      "name": "McQueen / ACOS",
+      "title": "ACOS: Apple’s Geo-Distributed Object Store at Exabyte Scale",
+      "author": "Benjamin Baron et al.",
+      "topic": "云与对象存储",
+      "keywords": "Apple 对象存储 多地域 地理复制 Stamp",
+      "url": "https://www.usenix.org/conference/fast26/presentation/baron",
+      "pdf": "https://www.usenix.org/system/files/fast26-baron-updated.pdf",
+      "doi": "10.69025/fast.2026.983141",
+      "pick": 4,
+      "count": 8,
+      "info": "原论文集使用 McQueen，作者将论文标题与摘要中的系统名称更正为 ACOS。这里保留两种检索方式，引用采用修订标题。",
+      "infoUrl": "https://www.usenix.org/system/files/fast26_errata_baron.pdf",
+      "figures": [
+        {
+          "n": 1,
+          "page": 2,
+          "title": "终端、接入点与多区域存储",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "把终端、服务和部署分成三条横带，PoP 与 CDN 置于带间。直达与中转的区别可以仅靠箭头经过的节点表达。",
+          "printPage": 54
+        },
+        {
+          "n": 2,
+          "page": 3,
+          "title": "一个 Stamp 内的请求处理",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "把 Request Handler 放在视觉中心，入口与存储沿实线相连，辅助服务从上下接入。适合展示一个组件如何协调多个依赖。",
+          "printPage": 55
+        },
+        {
+          "n": 3,
+          "page": 3,
+          "title": "容器集群的副本与纠删布局",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "上半部重复画出每列副本，下半部把数据和校验重新排成条带。统一浅蓝色后，行列组织本身就成为对比信息。",
+          "printPage": 55
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "从双区域到多区域部署",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "拓扑与副本",
+            "局部放大"
+          ],
+          "note": "两个虚线外框分别圈住两代部署。首个区域展开到机架和应用，其余区域只重复嵌套轮廓，读者可以直接数出部署单元。",
+          "printPage": 57
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "跨区域 PUT 的写入过程",
+          "type": "F",
+          "tags": [
+            "拓扑与副本",
+            "网格与条带"
+          ],
+          "note": "把接收请求的 Stamp 放在中央，从这里向多个区域分发。弧线表示方向，灰条在不同位置加深并标上分片编号，X 单独标识异或校验片。",
+          "printPage": 58
+        },
+        {
+          "n": 8,
+          "page": 11,
+          "title": "两级可靠性状态模型",
+          "type": "T",
+          "tags": [
+            "反馈与状态",
+            "并排对照"
+          ],
+          "note": "上下两条链都以双圈标初态、黑色圆标数据丢失。统一端点后，可以直接比较区域级和本地模型多出了哪些中间状态。",
+          "printPage": 63
+        }
+      ]
+    },
+    {
+      "key": "solidattention",
+      "name": "SolidAttention",
+      "title": "SolidAttention: Low-Latency SSD-based Serving on Memory-Constrained PCs",
+      "author": "Xinrui Zheng et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "KV Cache LLM 推理 显存 GPU 预取 稀疏注意力",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zheng",
+      "pdf": "https://www.usenix.org/system/files/fast26-zheng.pdf",
+      "doi": "10.69025/fast.2026.284026",
+      "pick": 3,
+      "count": 21,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "批处理能否遮住 SSD 等待",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "并排对照"
+          ],
+          "note": "上下分别画高低并发，固定 FFN、加载和注意力计算的配色。下方把空闲时段用红括号量出，让动机先于方案出现。",
+          "printPage": 69
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "SolidAttention 的三级缓冲",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "把 VRAM、DRAM、SSD 排成中轴，左右挂预取和调度模块。沿中轴看 KV 在哪里，沿侧边看谁决定搬运。",
+          "printPage": 70
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "从 KV 块到 Top-K 选择",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "自下而上画候选块、代表向量和筛选结果。让选中的块号在起点与终点各出现一次，读者可以亲自核对筛选结果。",
+          "printPage": 70
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "一层推理中的 KV 驻留轨迹",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "行表示显存、主存和 SSD，列表示执行时刻。字母保留块身份，虚框与颜色再标记误取和新生成的块。",
+          "printPage": 71
+        },
+        {
+          "n": 7,
+          "page": 6,
+          "title": "分离与交错的 KV 布局",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "固定 SSD 长条、操作方向和 K/V 数量，只调整相邻关系。让 Load 与 Store 箭头数的变化解释为何要重新排布。",
+          "printPage": 71
+        },
+        {
+          "n": 8,
+          "page": 6,
+          "title": "分离投影与权重预拼接",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "流水线"
+          ],
+          "note": "上下两行共用输入和最终缓存布局，把乘法、复制和变形放在对应位置。两条交叉线消失的位置就是优化发生处。",
+          "printPage": 71
+        },
+        {
+          "n": 10,
+          "page": 7,
+          "title": "预取、补载与覆盖",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "两幅子图保留相同块编号，先画预测集合，再画实际选择。斜线标出可被覆盖的槽位，让错误预测的代价有明确落点。",
+          "printPage": 72
+        },
+        {
+          "n": 11,
+          "page": 8,
+          "title": "计算与 I/O 的三种排程",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道",
+            "路径区分"
+          ],
+          "note": "让三种调度复用相同的设备泳道和任务颜色。细箭头只连有依赖的操作，横向空隙就能显出等待是否被隐藏。",
+          "printPage": 73
+        }
+      ]
+    },
+    {
+      "key": "cacheslide",
+      "name": "CacheSlide",
+      "title": "CacheSlide: Unlocking Cross Position-Aware KV Cache Reuse for Accelerating LLM Serving",
+      "author": "Yang Liu et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "LLM 推理 KV Cache 位置编码 复用",
+      "url": "https://www.usenix.org/conference/fast26/presentation/liu-yang",
+      "pdf": "https://www.usenix.org/system/files/fast26-liu-yang.pdf",
+      "doi": "10.69025/fast.2026.119199",
+      "pick": 6,
+      "count": 14,
+      "figures": [
+        {
+          "n": 1,
+          "page": 2,
+          "title": "三种 KV 复用方案",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "每行用相同的上下文条带，右缘写出质量与速度结果。让错位、重算和复用都落在相同列宽里，便于从结果反查原因。",
+          "printPage": 83
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "单段与多段提示更新",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "图文对照"
+          ],
+          "note": "两个真实提示并列，把发生变化的片段圈出来。旁边的回转箭头直指可否交换位置，适合解释文本输入怎样约束缓存。",
+          "printPage": 85
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "位置编码中的缓存与实际位置",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "在相同分段边界下成对放置缓存位置和实际位置，再用下方斜率图解释偏差。数字例子与概念图分担了两种阅读任务。",
+          "printPage": 87
+        },
+        {
+          "n": 6,
+          "page": 7,
+          "title": "CacheSlide 的复用与重算",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "流水线",
+            "步骤编号"
+          ],
+          "note": "从左侧输入读到右侧外部 KV 存储。中间三层分管位置编码、注意力和换页，蓝黄两色让重算与复用的块贯穿各层。",
+          "printPage": 88
+        },
+        {
+          "n": 7,
+          "page": 8,
+          "title": "分块上下文位置编码",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "保持提示分段和位置行上下对齐，把两轮推理放在同一网格里。箭头只连接位置改变的片段，没变的数字留作参照。",
+          "printPage": 89
+        },
+        {
+          "n": 8,
+          "page": 9,
+          "title": "注意力校正的跨层选择",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "只抽出第 1、2、i 和 n 层，用同一组分段条表示各层状态。橙色虚框圈定局部比较，蓝色长虚框让视线贯穿多层。",
+          "printPage": 90
+        },
+        {
+          "n": 9,
+          "page": 10,
+          "title": "显存页的装入、重排与溢写",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "上方展开 Prefill 的页槽，下方分列 Decode 和 SSD。编号贴在路径旁，沿蓝黄两色的片段追踪重排、覆盖与合并写入。",
+          "printPage": 91
+        }
+      ]
+    },
+    {
+      "key": "bidaw",
+      "name": "Bidaw",
+      "title": "Bidaw: Enhancing Key-Value Caching for Interactive LLM Serving via Bidirectional Computation–Storage Awareness",
+      "author": "Shipeng Hu et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "LLM 推理 KV Cache 协同 调度",
+      "url": "https://www.usenix.org/conference/fast26/presentation/hu-shipeng",
+      "pdf": "https://www.usenix.org/system/files/fast26-hu-shipeng.pdf",
+      "doi": "10.69025/fast.2026.756036",
+      "pick": 9,
+      "count": 22,
+      "figures": [
+        {
+          "n": 1,
+          "page": 2,
+          "title": "对话轮次间的 KV 依赖",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "流水线"
+          ],
+          "note": "连续三轮都画同样的小计算链，每轮只多列出来自历史的 KV。星号固定为缓存标记，省略号暗示可扩展到更多轮。",
+          "printPage": 101
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "双层 KV 缓存的基线",
+          "type": "B",
+          "tags": [
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "左侧计算、右侧存储，加载和回存用两条反向线表示。把层间淘汰关在右侧框内，读者不会把它看成一次 GPU 访存。",
+          "printPage": 103
+        },
+        {
+          "n": 9,
+          "page": 6,
+          "title": "计算引擎与存储双向感知",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "红虚线把两个执行域明确隔开，只在跨界箭头旁写位置、大小和未来访问时机。三个带章节号的框直接对应正文设计。",
+          "printPage": 105
+        },
+        {
+          "n": 10,
+          "page": 7,
+          "title": "请求在两条队列间的转移",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "反馈与状态"
+          ],
+          "note": "用两条平行队列区分已就绪和待准备，入口分叉、出口合流。提升动作直接连回就绪队列，条件就写在线旁。",
+          "printPage": 106
+        },
+        {
+          "n": 11,
+          "page": 7,
+          "title": "I/O 感知调度如何减少阻塞",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "并排对照"
+          ],
+          "note": "顶部先给请求到达次序，两幅时间线沿用相同的请求颜色。对齐三条资源泳道，等待缩短的位置无需额外放大图。",
+          "printPage": 106
+        }
+      ]
+    },
+    {
+      "key": "ppc",
+      "name": "PPC",
+      "title": "Accelerating Model Loading in LLM Inference by Programmable Page Cache",
+      "author": "Yubo Liu et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "RFS MAIO 页缓存 模型加载",
+      "url": "https://www.usenix.org/conference/fast26/presentation/liu-yubo",
+      "pdf": "https://www.usenix.org/system/files/fast26-liu-yubo.pdf",
+      "doi": "10.69025/fast.2026.756246",
+      "pick": 2,
+      "count": 12,
+      "figures": [
+        {
+          "n": 2,
+          "page": 5,
+          "title": "可编程页缓存插在何处",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "用左侧大括号界定用户态与内核，沿灰色粗线读常规文件访问。蓝、红支路接出策略执行与回收路径，底层旧文件系统仍可辨认。",
+          "printPage": 120
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "RFS 如何接管缓存未命中",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "把包装层和底层文件系统上下对齐，分别露出操作表。菱形只负责一次命中判断，失败路径绕到底部后再回到用户缓冲区。",
+          "printPage": 121
+        },
+        {
+          "n": 5,
+          "page": 9,
+          "title": "MAIO 如何从一次未命中推导一组 I/O",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "步骤编号"
+          ],
+          "note": "用粉色同时标出触发事件的 Worker 和模板中的位置。先让视线在两块区域间建立联系，再用编号解释预取与淘汰。",
+          "printPage": 124
+        }
+      ]
+    },
+    {
+      "key": "odinann",
+      "name": "OdinANN",
+      "title": "OdinANN: Direct Insert for Consistently Stable Performance in Billion-Scale Graph-Based Vector Search",
+      "author": "Hao Guo & Youyou Lu",
+      "topic": "索引与数据管理",
+      "keywords": "ANNS 向量索引 图搜索",
+      "url": "https://www.usenix.org/conference/fast26/presentation/guo",
+      "pdf": "https://www.usenix.org/system/files/fast26-guo.pdf",
+      "doi": "10.69025/fast.2026.227993",
+      "pick": 3,
+      "count": 12,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "图索引在磁盘页里的表示",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "左边选定一个图节点，右边在页中放大一条记录，邻居编号延续相同颜色。图结构和磁盘布局由同一个例子连接。",
+          "printPage": 134
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "插入、查询与后台删除",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "图文对照"
+          ],
+          "note": "顶部放工作线程，底部铺磁盘页，侧边绕出删除和合并支路。红色小节号直接写入设计模块，可当正文导航使用。",
+          "printPage": 136
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "预留槽位与插入后的映射",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "保留同一页的槽位编号，分上下两行画插入前后。新编号和下方映射表同步变色，读者可以从逻辑 ID 反查物理位置。",
+          "printPage": 137
+        },
+        {
+          "n": 5,
+          "page": 7,
+          "title": "并发搜索和插入看到的不同快照",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "把相同小图复制成一排，锁定每个节点坐标。仅改变节点状态、箭头和步骤号，读者能分辨视图变化与拓扑变化。",
+          "printPage": 138
+        }
+      ]
+    },
+    {
+      "key": "dmtree",
+      "name": "DMTree",
+      "title": "DMTree: Towards Efficient Tree Indexing on Disaggregated Memory via Compute-side Collaborative Design",
+      "author": "Guoli Wei et al.",
+      "topic": "索引与数据管理",
+      "keywords": "内存解耦 RDMA B+树 计算侧 一致性",
+      "url": "https://www.usenix.org/conference/fast26/presentation/wei",
+      "pdf": "https://www.usenix.org/system/files/fast26-wei.pdf",
+      "doi": "10.69025/fast.2026.412825",
+      "pick": 6,
+      "count": 19,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "分离式内存的两类 RDMA 访问",
+          "type": "B",
+          "tags": [
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "两个资源池各画一个展开的服务器，背后用错位轮廓表示多台。两色路径在右端落到 CPU 或内存，区别由终点直接说明。",
+          "printPage": 150
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "范围索引如何跨越计算与内存边界",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "并排对照",
+            "局部放大"
+          ],
+          "note": "让缓存位于横虚线上方，树节点位于下方。右侧并列两种内部节点结构，读者能从左侧搜索路径转向具体字段。",
+          "printPage": 151
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "带指纹的叶节点",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "从树的叶子拉出两条虚线，展开为一排指纹与键值槽。只标出需要试探的几个位置，放大图承担局部算法解释。",
+          "printPage": 152
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "DMTree 如何把协作放到计算侧",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "拓扑与副本",
+            "图文对照"
+          ],
+          "note": "虚线上下各保留两个服务器示例，协作缓存与协作锁只在一个计算节点中展开。跨界处列出操作，模块内标出对应章节。",
+          "printPage": 153
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "协作缓存的读路径与同步路径",
+          "type": "S",
+          "tags": [
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "重复的计算节点置于一排，内存节点在下。把读键值和同步指纹的长线分开走，旁边的小框提示还有更多缓存副本。",
+          "printPage": 154
+        },
+        {
+          "n": 8,
+          "page": 7,
+          "title": "一致性元数据放在哪些字段",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "将内部节点、叶子和指纹表画成三组有名字的字段条。用虚线展开复合字段，红色短注专门解释新增的两个位置。",
+          "printPage": 154
+        },
+        {
+          "n": 9,
+          "page": 8,
+          "title": "写锁从内存侧移到计算侧",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "两幅图把计算和内存固定在上下两处，右图把锁和指纹移到计算侧。共用一套编号，读者可以数出哪些步骤仍需跨机。",
+          "printPage": 155
+        },
+        {
+          "n": 10,
+          "page": 9,
+          "title": "指纹如何排除空槽",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "局部放大"
+          ],
+          "note": "两条等宽数组上下对齐，虚线将空指纹连到空记录，再用叉号标出被过滤的位置。适合解释一次轻量判断省掉了什么工作。",
+          "printPage": 156
+        }
+      ]
+    },
+    {
+      "key": "cloudts",
+      "name": "CloudTS",
+      "title": "An Efficient Cloud Storage Model with Compacted Metadata Management for Performance Monitoring Timeseries Systems",
+      "author": "Kai Zhang et al.",
+      "topic": "索引与数据管理",
+      "keywords": "时间序列 监控 元数据",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zhang-kai",
+      "pdf": "https://www.usenix.org/system/files/fast26-zhang-kai.pdf",
+      "doi": "10.69025/fast.2026.433681",
+      "pick": 2,
+      "count": 8,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "监控系统的云端读写架构",
+          "type": "B",
+          "tags": [
+            "分区边界",
+            "并排对照"
+          ],
+          "note": "重点看中间的子图 (b)。先把数据组织放在左边，把查询现象放在右边，中央架构刚好衔接数据长什么样和请求为何变慢。",
+          "printPage": 169
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "CloudTS 的云端对象与本地节点",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "步骤编号"
+          ],
+          "note": "上半部用一个大圆柱包住云对象，下半部平铺本地读写者。上传、请求、返回三条跨界箭头各带动词和编号。",
+          "printPage": 170
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "本地标签树与云端标签数组",
+          "type": "D",
+          "tags": [
+            "分层堆叠",
+            "网格与条带"
+          ],
+          "note": "同一标签在树上是带编号的节点，在数组中是按分区重复的数字。把两种表示上下放置，读者可从一个标签开始逐项核对。",
+          "printPage": 171
+        },
+        {
+          "n": 4,
+          "page": 7,
+          "title": "时间序列分组与压缩",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "从一张小矩阵引出压缩后的索引，再并列理想分组和按标签对分组的结果。行列朝向固定，边框标出聚合单元。",
+          "printPage": 172
+        },
+        {
+          "n": 5,
+          "page": 9,
+          "title": "从数据转换到云端读写",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "路径区分",
+            "网格与条带"
+          ],
+          "note": "左边只讲元数据与数据块如何转换，右边沿用同一批文件图标展示读写。线型和颜色分配给不同子图，避免一条线背负太多含义。",
+          "printPage": 174
+        }
+      ]
+    },
+    {
+      "key": "rask",
+      "name": "RASK",
+      "title": "\"Range as a Key\" is the Key! Fast and Compact Cloud Block Store Index with RASK",
+      "author": "Haoru Zhao et al.",
+      "topic": "索引与数据管理",
+      "keywords": "阿里云 EBS 块存储 范围索引",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zhao",
+      "pdf": "https://www.usenix.org/system/files/fast26-zhao.pdf",
+      "doi": "10.69025/fast.2026.802896",
+      "pick": 8,
+      "count": 23,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "云块存储的写入与索引读取",
+          "type": "B",
+          "tags": [
+            "局部放大",
+            "步骤编号"
+          ],
+          "note": "主图按客户端、块服务器、分布式文件系统分层。右侧单独展开一次块读取，并重新从第一步编号，避免把读写误接成一条长流程。",
+          "printPage": 184
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "四种范围重叠关系",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "每列固定旧范围在下、新范围在上，仅改变左右端点。用四个小例子替代条件分支文字，便于核对边界情形。",
+          "printPage": 187
+        },
+        {
+          "n": 8,
+          "page": 6,
+          "title": "从 RASK 索引放大到日志叶子",
+          "type": "S",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "左边保留树与相邻叶子，右边展开叶内数组和指针。小色块在两个尺度中保持一致，读者能判断放大的究竟是哪一段。",
+          "printPage": 187
+        },
+        {
+          "n": 9,
+          "page": 7,
+          "title": "沿叶内记录消去已命中区间",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "把遍历方向写在数组上方，未找到的范围放在下方。红叉表示移除，余下区间继续向下推演，便于手算一次搜索。",
+          "printPage": 188
+        },
+        {
+          "n": 10,
+          "page": 8,
+          "title": "两阶段垃圾回收",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "步骤编号"
+          ],
+          "note": "上下复用相同的范围数组和遍历方向，辅表位置保持稳定。给两个案例保留独立标题，读者能看出各自在哪里停止。",
+          "printPage": 189
+        },
+        {
+          "n": 11,
+          "page": 8,
+          "title": "叶节点如何选择拆分点",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "先画完整叶子，下一行列出候选区间，再用分开的两条结果表示拆分。给选中的 3:3 配上勾号，读者可以直接核对两边数量。",
+          "printPage": 189
+        },
+        {
+          "n": 13,
+          "page": 9,
+          "title": "合并后如何再次切分",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "相邻两条叶子在合并行中保留原色，下一行再切开。序号配合颜色可以同时表达执行顺序与记录的原有次序。",
+          "printPage": 190
+        }
+      ]
+    },
+    {
+      "key": "hats",
+      "name": "HATS",
+      "title": "Holistic and Automated Task Scheduling for Distributed LSM-tree-based Storage",
+      "author": "Yuanming Ren et al.",
+      "topic": "索引与数据管理",
+      "keywords": "Cassandra LSM-tree 压缩 调度",
+      "url": "https://www.usenix.org/conference/fast26/presentation/ren",
+      "pdf": "https://www.usenix.org/system/files/fast26-ren.pdf",
+      "doi": "10.69025/fast.2026.156586",
+      "pick": 5,
+      "count": 15,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "Cassandra 请求从哈希环到副本",
+          "type": "B",
+          "tags": [
+            "局部放大",
+            "流水线"
+          ],
+          "note": "从客户端的哈希环开始，依次打开协调节点和一个副本。三个尺度沿横向排列，读者可分别定位副本选择与节点内压缩。",
+          "printPage": 204
+        },
+        {
+          "n": 5,
+          "page": 5,
+          "title": "HATS 的粗粒度分配与细粒度协调",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "反馈与状态",
+            "步骤编号"
+          ],
+          "note": "调度器在上、两个存储节点在下，向上报负载、向下发分配。跨节点协调横向连线，三种职责靠方向和编号共同区分。",
+          "printPage": 206
+        }
+      ]
+    },
+    {
+      "key": "seneca",
+      "name": "Seneca",
+      "title": "Preparation Meets Opportunity: Enhancing Data Preprocessing for ML Training With Seneca",
+      "author": "Omkar Desai et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "训练 数据预处理 GPU 缓存",
+      "url": "https://www.usenix.org/conference/fast26/presentation/desai",
+      "pdf": "https://www.usenix.org/system/files/fast26-desai.pdf",
+      "doi": "10.69025/fast.2026.728017",
+      "pick": 7,
+      "count": 15,
+      "figures": [
+        {
+          "n": 2,
+          "page": 3,
+          "title": "训练前的数据准备链",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "流水线"
+          ],
+          "note": "按存储、CPU 与 DRAM、GPU 分组，把操作框放入执行设备。底部括号再区分输入处理和梯度计算，两个视角共用一条流程。",
+          "printPage": 222
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "分布式输入流水线模型",
+          "type": "B",
+          "tags": [
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "缓存服务只画一次，训练节点错位堆叠。把网络和 PCIe 用两种线型区分，带宽符号贴在对应的瓶颈位置。",
+          "printPage": 225
+        },
+        {
+          "n": 6,
+          "page": 8,
+          "title": "采样器如何替换缓存未命中项",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "请求、已见样本和缓存各排成一条字母带。两侧快照共享字母编号，缓存项右上角的数字标出替换前后的引用计数。",
+          "printPage": 227
+        },
+        {
+          "n": 7,
+          "page": 9,
+          "title": "Seneca 的初始化决策与运行时采样",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "左边单列初始化控制器，右边保留训练流水线。顶部图例先约定实线传数据、虚线传控制，向下追即可找到共享缓存。",
+          "printPage": 228
+        }
+      ]
+    },
+    {
+      "key": "gcr",
+      "name": "GCR",
+      "title": "GPU Checkpoint/Restore Made Fast and Lightweight",
+      "author": "Shaoxun Zeng et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "Checkpoint Restore GPU 检查点 恢复",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zeng",
+      "pdf": "https://www.usenix.org/system/files/fast26-zeng.pdf",
+      "doi": "10.69025/fast.2026.779604",
+      "pick": 6,
+      "count": 16,
+      "figures": [
+        {
+          "n": 1,
+          "page": 2,
+          "title": "同一检查点机制的三种用途",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "分层堆叠"
+          ],
+          "note": "三个场景并排，底部用一条长框表示共同机制。上方只改 GPU 数量和箭头注释，读者先看到共性，再读扩缩容、切换和容错。",
+          "printPage": 239
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "GCR 如何截获调用并保存状态",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "让应用横跨 GPU 与库的上方，后端单独放在右侧。红色线在一个节点连起控制状态、数据缓冲和后端，黑色线保留原调用关系。",
+          "printPage": 243
+        },
+        {
+          "n": 7,
+          "page": 8,
+          "title": "从离线模板到在线影子执行",
+          "type": "F",
+          "tags": [
+            "分区边界",
+            "步骤编号",
+            "图文对照"
+          ],
+          "note": "用横虚线把生成模板和运行时执行分成上下两段。相同代码片段在边界两侧呼应，编号将一次调用分到 CPU 和 GPU。",
+          "printPage": 245
+        }
+      ]
+    },
+    {
+      "key": "aiturbo",
+      "name": "AITurbo",
+      "title": "Fast Cloud Storage for AI Jobs via Grouped I/O API with Transparent Read/Write Optimizations",
+      "author": "Yingyi Hao et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "Grouped I/O 云存储 GPU 训练",
+      "url": "https://www.usenix.org/conference/fast26/presentation/hao",
+      "pdf": "https://www.usenix.org/system/files/fast26-hao.pdf",
+      "doi": "10.69025/fast.2026.917713",
+      "pick": 8,
+      "count": 20,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "计算与存储的两张网络",
+          "type": "B",
+          "tags": [
+            "局部放大",
+            "拓扑与副本",
+            "分区边界"
+          ],
+          "note": "先看上方 (b) 里两张网络如何夹住计算节点，再顺引线进入 (a) 的网卡和加速器。右下 (c) 只用于理解带宽成本。",
+          "printPage": 256
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "三种 AI 作业的存储依赖",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道"
+          ],
+          "note": "每个分面都保留计算、存储两行。用相同的红色线段标出额外等待，让检查点读写与 KV 读取放在同一语境下比较。",
+          "printPage": 258
+        },
+        {
+          "n": 8,
+          "page": 7,
+          "title": "AITurbo 的规划、暂存与转发",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "拓扑与副本"
+          ],
+          "note": "先找计算节点和存储节点之间的两套连接，再看顶部图例。蓝实线传数据，蓝虚线传控制，规划器与暂存区分居两条线上。",
+          "printPage": 260
+        },
+        {
+          "n": 9,
+          "page": 7,
+          "title": "分组写入的逻辑与物理视图",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "步骤编号"
+          ],
+          "note": "左侧用多对一表示逻辑目标，右侧把同一批文件依次展开为去重、写缓冲和可选写回。两个尺度用竖线隔开。",
+          "printPage": 260
+        },
+        {
+          "n": 10,
+          "page": 8,
+          "title": "一次重复写入如何被消除",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "时序泳道",
+            "图文对照"
+          ],
+          "note": "上方只放一小段应用代码，下方平行展开两种传输计划。保留相同源端、目的端和时间标签，重复传输由红色虚线点出。",
+          "printPage": 261
+        },
+        {
+          "n": 11,
+          "page": 9,
+          "title": "从节点内部连接到分块流水线",
+          "type": "S",
+          "tags": [
+            "局部放大",
+            "时序泳道"
+          ],
+          "note": "左图标出网卡、主存和盘的相对位置，右图把文件切成同色块再沿时间错开。软硬件图与执行图沿用相同的步骤号。",
+          "printPage": 262
+        },
+        {
+          "n": 12,
+          "page": 9,
+          "title": "分组读取与串行转发",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "时序泳道",
+            "路径区分"
+          ],
+          "note": "左栏保留应用看到的文件副本，右栏把时间轴接到两张网络上。用同色块跨行追踪一份数据，读者能分清读取和转交。",
+          "printPage": 262
+        }
+      ]
+    },
+    {
+      "key": "adacheck",
+      "name": "AdaCheck",
+      "title": "AdaCheck: An Adaptive Checkpointing System for Efficient LLM Training with Redundancy Utilization",
+      "author": "Weijie Liu et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "Checkpoint 检查点 恢复 模型训练",
+      "url": "https://www.usenix.org/conference/fast26/presentation/liu-weijie",
+      "pdf": "https://www.usenix.org/system/files/fast26-liu-weijie.pdf",
+      "doi": "10.69025/fast.2026.820478",
+      "pick": 10,
+      "count": 19,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "并行策略下的状态冗余",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "用统一的参数、优化器状态两行刻度表示模型。比较不同并行策略时保持图例与分层顺序稳定，让冗余区域自然显现。",
+          "printPage": 272
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "四种检查点策略如何保存状态",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "让四个方案共享左端同一份模型状态。每栏复用相同的工作进程、网络与磁盘图标，读者能横向核对省掉了哪些副本。",
+          "printPage": 274
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "AdaCheck 从完整状态到最终检查点",
+          "type": "F",
+          "tags": [
+            "分区边界",
+            "流水线"
+          ],
+          "note": "由左上输入沿着下方两区转到右上输出。中间的虚线框把离线识别与在线利用分开，图内章节号指向对应算法。",
+          "printPage": 275
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "训练并行组中的张量分布",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "分区边界"
+          ],
+          "note": "横行代表 Worker，纵向按参数与优化器状态成组，顶部给出通信组。相同编号与颜色让跨进程重复的数据容易核对。",
+          "printPage": 275
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "多个 Worker 如何识别冗余",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "从初始状态到 Step 2，各列固定一个 Worker。用细箭头跨列、颜色标记本地与收发缓冲，状态始终留在原列。",
+          "printPage": 276
+        },
+        {
+          "n": 8,
+          "page": 8,
+          "title": "混合精度训练中的检查点范围",
+          "type": "F",
+          "tags": [
+            "反馈与状态",
+            "分区边界"
+          ],
+          "note": "将数据更新环画在中间，左右标出相邻迭代。用两种虚线框圈出不同方法要保存的状态，复用同一套计算图。",
+          "printPage": 277
+        },
+        {
+          "n": 9,
+          "page": 9,
+          "title": "故障前后的训练和恢复",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道"
+          ],
+          "note": "三种方案都在第 3 次迭代附近用红叉标出故障，上方用双向箭头量出恢复区间。计算和检查点各占一行，读者可直接找到需要重做的迭代。",
+          "printPage": 278
+        },
+        {
+          "n": 10,
+          "page": 9,
+          "title": "AdaCheck 系统如何接入并行训练",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "顶部单列用户配置和训练系统，内部再分离线、在线处理。跨区共用同一批彩色小块，让数据如何变小与由谁处理同时可见。",
+          "printPage": 278
+        },
+        {
+          "n": 19,
+          "page": 20,
+          "title": "不同模型和并行方式的冗余分布",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "沿用图 1 的状态条带与图例，把更多模型放在同一页。长图中先读模型组标题，再沿列比较同一种状态。",
+          "printPage": 289
+        }
+      ]
+    },
+    {
+      "key": "sysspec",
+      "name": "SysSpec",
+      "title": "Sharpen the Spec, Cut the Code: A Case for Generative File System with SYSSPEC",
+      "author": "Qingyuan Liu et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "SpecFS 生成式文件系统 规格",
+      "url": "https://www.usenix.org/conference/fast26/presentation/liu-qingyuan",
+      "pdf": "https://www.usenix.org/system/files/fast26-liu-qingyuan.pdf",
+      "doi": "10.69025/fast.2026.265121",
+      "pick": 5,
+      "count": 14,
+      "figures": [
+        {
+          "n": 5,
+          "page": 6,
+          "title": "从规格到实现再到补丁",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "流水线",
+            "反馈与状态"
+          ],
+          "note": "将设计、运行与演化分成三栏，用星标追踪哪些组件属于框架。验证失败的回路只留在中栏，主阅读方向仍然清晰。",
+          "printPage": 295
+        },
+        {
+          "n": 10,
+          "page": 12,
+          "title": "补丁依赖的有向无环图",
+          "type": "D",
+          "tags": [
+            "拓扑与副本",
+            "网格与条带"
+          ],
+          "note": "两排少量节点交代依赖，三种底色区分叶节点、根标识与中间节点。将图例放进上方空白区，省出横向空间给长模块名。",
+          "printPage": 301
+        },
+        {
+          "n": 14,
+          "page": 22,
+          "title": "文件系统特性如何拆成依赖图",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "拓扑与副本"
+          ],
+          "note": "多个小型依赖图共用一套节点颜色与布局方向。保留各特性的子标题，读者可以比较不同功能的依赖深度。",
+          "printPage": 311
+        }
+      ]
+    },
+    {
+      "key": "cylon",
+      "name": "Cylon",
+      "title": "Cylon: Fast and Accurate Full-System Emulation of CXL-SSDs",
+      "author": "Dongha Yoon et al.",
+      "topic": "设备与互连",
+      "keywords": "CXL-SSD 模拟器 快慢路径",
+      "url": "https://www.usenix.org/conference/fast26/presentation/yoon",
+      "pdf": "https://www.usenix.org/system/files/fast26-yoon.pdf",
+      "doi": "10.69025/fast.2026.248264",
+      "pick": 1,
+      "count": 12,
+      "figures": [
+        {
+          "n": 1,
+          "page": 5,
+          "title": "Cylon 的命中、缺失与回填",
+          "type": "A",
+          "tags": [
+            "路径区分",
+            "反馈与状态"
+          ],
+          "note": "让多个分支共用 Cache Ctrl 这个判断点。绿色命中、红色缺失和虚线更新分别绕行，在边上写延迟，比在框内堆参数更好追踪。",
+          "printPage": 316
+        }
+      ]
+    },
+    {
+      "key": "xerxes",
+      "name": "Xerxes",
+      "title": "Xerxes: Extensive Exploration of Scalable Hardware Systems with CXL-Based Simulation Framework",
+      "author": "Yuda An et al.",
+      "topic": "设备与互连",
+      "keywords": "CXL 模拟器 互连",
+      "url": "https://www.usenix.org/conference/fast26/presentation/an",
+      "pdf": "https://www.usenix.org/system/files/fast26-an.pdf",
+      "doi": "10.69025/fast.2026.856328",
+      "pick": 3,
+      "count": 19,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "CXL 子协议连接哪些端点",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "把三类协议排成平行横线，各设备竖向对齐。上方另设统一地址空间，读者能按列查设备，也能按行查协议覆盖范围。",
+          "printPage": 330
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "三种 CXL 交换组织",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "拓扑与副本"
+          ],
+          "note": "各栏把端口固定在上下两端，改变中间交换结构。红色短注只落在动态绑定位置，适合说明新配置增加了哪一层自由度。",
+          "printPage": 331
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "Xerxes 的互连层和设备层",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "分层堆叠"
+          ],
+          "note": "请求端与过滤器分列两边，路由横跨总线与交换机。直接用分层标题的颜色对应模块轮廓，避免再设一张图例。",
+          "printPage": 333
+        },
+        {
+          "n": 4,
+          "page": 7,
+          "title": "三种模拟器如何接入 Xerxes",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "路径区分"
+          ],
+          "note": "每栏都保留同一个 Xerxes 系统框，灰纹标出包装对象，红线保留原接口，蓝线补上新的模拟步骤。适合说明兼容性。",
+          "printPage": 334
+        },
+        {
+          "n": 5,
+          "page": 8,
+          "title": "硬件平台的俯视标注",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "图文对照"
+          ],
+          "note": "这是一张带定位框的实物照片。用框和短引线把扩展器、插槽和本地内存从背景中挑出来，可与架构框图配对核实部署。",
+          "printPage": 335
+        },
+        {
+          "n": 9,
+          "page": 10,
+          "title": "五种互连拓扑的并列对照",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "拓扑与副本"
+          ],
+          "note": "五个小图共享三种节点形状。把文字压缩到拓扑名，读者首先比较连边，再借底部图例认出每个端点。",
+          "printPage": 337
+        }
+      ]
+    },
+    {
+      "key": "warp",
+      "name": "WARP",
+      "title": "Characterizing and Emulating FDP SSDs with WARP",
+      "author": "Inho Song et al.",
+      "topic": "设备与互连",
+      "keywords": "FDP SSD 数据放置",
+      "url": "https://www.usenix.org/conference/fast26/presentation/song",
+      "pdf": "https://www.usenix.org/system/files/fast26-song.pdf",
+      "doi": "10.69025/fast.2026.646420",
+      "pick": 1,
+      "count": 20,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "从普通 SSD 到 FDP 的放置策略",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "反馈与状态",
+            "网格与条带"
+          ],
+          "note": "左边对齐两种设备的回收过程，右边将两种隔离策略分支画出。颜色标有效数据，网纹标无效页，图例只放一份。",
+          "printPage": 349
+        }
+      ]
+    },
+    {
+      "key": "scaleswap",
+      "name": "ScaleSwap",
+      "title": "ScaleSwap: A Scalable OS Swap System for All-Flash Swap Arrays",
+      "author": "Taehwan Ahn et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "Swap 交换 多核",
+      "url": "https://www.usenix.org/conference/fast26/presentation/ahn",
+      "pdf": "https://www.usenix.org/system/files/fast26-ahn.pdf",
+      "doi": "10.69025/fast.2026.897913",
+      "pick": 5,
+      "count": 16,
+      "figures": [
+        {
+          "n": 5,
+          "page": 5,
+          "title": "ScaleSwap 的每核资源组织",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "顶层排核心、底层排交换空间，只展开首尾两套相同资源。三根横向宽箭头正好跨过对应行，把设计要点写在联系上。",
+          "printPage": 366
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "Linux 与 ScaleSwap 的分配机制",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "把两个核心固定在图的两角，红蓝两条访问线各守一种核心身份。两幅图并排后，可沿编号检查共享锁与私有资源的位置变化。",
+          "printPage": 367
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "交换项中的 CPU 标识",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "两根等长位域条上下对齐，虚线指出拆分前后的边界。把位数标在线下，浅色只强调为新字段腾出的空间。",
+          "printPage": 368
+        },
+        {
+          "n": 8,
+          "page": 7,
+          "title": "跨核协助如何跨越节点",
+          "type": "S",
+          "tags": [
+            "拓扑与副本",
+            "分区边界"
+          ],
+          "note": "顶部先定义每种小符号，节点内部再按核心分列。委托箭头跨列连接发送线程和代办线程，跨核关系不用额外流程框。",
+          "printPage": 368
+        },
+        {
+          "n": 9,
+          "page": 8,
+          "title": "页标志如何挪出新字段",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "保持字段条的总宽度和主要分界稳定，新增 cpuid 用浅绿标记。保留原字段名，读者可以逐格比较空间来自哪里。",
+          "printPage": 369
+        },
+        {
+          "n": 10,
+          "page": 8,
+          "title": "非委托模式下的换出与换入",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "步骤编号"
+          ],
+          "note": "两幅子图复用相同的页表、缓存和槽位坐标。只沿红色编号改变操作次序，易于查看两条流程在哪一步分别进入页表。",
+          "printPage": 369
+        },
+        {
+          "n": 11,
+          "page": 9,
+          "title": "委托模式下的双线程路径",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "红线和蓝线分属应用与代办线程，底部按相同颜色列出步骤。先只跟一条颜色，再找两个线程通过任务队列交接的地方。",
+          "printPage": 370
+        }
+      ]
+    },
+    {
+      "key": "dpas",
+      "name": "DPAS",
+      "title": "DPAS: A Prompt, Accurate and Safe I/O Completion Method for SSDs",
+      "author": "Dongjoo Seo et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "PAS 完成检测 轮询 睡眠",
+      "url": "https://www.usenix.org/conference/fast26/presentation/seo",
+      "pdf": "https://www.usenix.org/system/files/fast26-seo.pdf",
+      "doi": "10.69025/fast.2026.279626",
+      "pick": 10,
+      "count": 23,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "四种完成检测的等待区间",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "并排对照"
+          ],
+          "note": "每一行都保留 CPU 和 SSD 时间轴。让完成时刻的虚线贯穿两条泳道，过早唤醒与过晚唤醒便有了共同的参照。",
+          "printPage": 382
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "PAS 的步骤与伪代码对应",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "图文对照"
+          ],
+          "note": "左侧固定七个动作，右侧每块代码与对应动作齐高。细虚线负责局部对照，竖向主箭头只承担执行顺序。",
+          "printPage": 384
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "睡眠时长怎么逐次调整",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "连续请求共用一条微秒轴，灰阶区分实际 I/O 与睡眠时长。把每次调整后的数值紧贴矩形，可以从左到右手推一次。",
+          "printPage": 385
+        },
+        {
+          "n": 7,
+          "page": 6,
+          "title": "自适应调整与并发处理",
+          "type": "F",
+          "tags": [
+            "反馈与状态",
+            "图文对照"
+          ],
+          "note": "保留图 3 的双栏形式，在新增判断处才引出支路。回边绕在流程左侧，不穿过右栏公式，便于和简化版逐项比较。",
+          "printPage": 385
+        },
+        {
+          "n": 9,
+          "page": 8,
+          "title": "设备级和核心级的睡眠更新",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道"
+          ],
+          "note": "三幅图沿用同一时间刻度，上两幅按核心排，下方按线程排。空心点和实心箭头标出结果产生与更新时刻，便于跟踪跨线程影响。",
+          "printPage": 387
+        },
+        {
+          "n": 10,
+          "page": 8,
+          "title": "DPAS 的四种模式",
+          "type": "T",
+          "tags": [
+            "反馈与状态",
+            "图文对照"
+          ],
+          "note": "把四个模式摆成一排，正反向转移分别放在连线上下。把进入条件、退出条件写在箭头旁，读图时可以按状态逐个验证。",
+          "printPage": 387
+        }
+      ]
+    },
+    {
+      "key": "thinkahead",
+      "name": "ThinkAhead",
+      "title": "How Soon is Now? Preloading Images for Virtual Disks with ThinkAhead",
+      "author": "Xinqi Chen et al.",
+      "topic": "云与对象存储",
+      "keywords": "EBS 阿里云 镜像预载",
+      "url": "https://www.usenix.org/conference/fast26/presentation/chen",
+      "pdf": "https://www.usenix.org/system/files/fast26-chen.pdf",
+      "doi": "10.69025/fast.2026.296614",
+      "pick": 19,
+      "count": 30,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "云块存储与镜像池",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "计算、块服务和存储纵向堆叠，把 OSS 池单独放在右侧。上传和拉取只从镜像相关组件伸出，读者能区分系统主干与旁接服务。",
+          "printPage": 400
+        },
+        {
+          "n": 19,
+          "page": 8,
+          "title": "ThinkAhead 怎样挑选并预载镜像块",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "三个竖框分别标出中心系统、分析系统与对象池，控制线和数据线按虚实分开。最后把预载结果画成一小排有编号的块。",
+          "printPage": 405
+        },
+        {
+          "n": 21,
+          "page": 9,
+          "title": "两种预载次序如何改变等待",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道"
+          ],
+          "note": "固定两行访问序列，只改变下方预载顺序。右侧同时列出命中率与平均等待，读者沿绿色片段就能核对重排带来的改变。",
+          "printPage": 406
+        }
+      ]
+    },
+    {
+      "key": "cofs",
+      "name": "CoFS",
+      "title": "CoFS: A Filesystem for Fast Container Startup",
+      "author": "Li Wang et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "容器 启动 镜像 内核",
+      "url": "https://www.usenix.org/conference/fast26/presentation/wang-li",
+      "pdf": "https://www.usenix.org/system/files/fast26-wang-li.pdf",
+      "doi": "10.69025/fast.2026.407397",
+      "pick": 2,
+      "count": 6,
+      "figures": [
+        {
+          "n": 1,
+          "page": 5,
+          "title": "CoFS 元数据文件的两级布局",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "保留整个文件的一行视图，只从 header 拉两条虚线展开四个字段。上方负责相对顺序，下方才交代语义。",
+          "printPage": 418
+        },
+        {
+          "n": 2,
+          "page": 6,
+          "title": "CoFS 的跨层快速 I/O 路径",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "用一条水平虚线区分用户态和内核，新增的两块组件在中间纵向对齐。让快路径跨过虚拟文件层，灰色背景保留通用组件。",
+          "printPage": 419
+        }
+      ]
+    },
+    {
+      "key": "rosenbridge",
+      "name": "RosenBridge",
+      "title": "RosenBridge: A Framework for Enabling Express I/O Paths Across the Virtualization Boundary",
+      "author": "Shi Qiu et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "虚拟化 Guest Host NDP 快速路径",
+      "url": "https://www.usenix.org/conference/fast26/presentation/qiu",
+      "pdf": "https://www.usenix.org/system/files/fast26-qiu.pdf",
+      "doi": "10.69025/fast.2026.963818",
+      "pick": 4,
+      "count": 15,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "虚拟化边界两侧的常规与直通路径",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "分层堆叠"
+          ],
+          "note": "让 Guest 和 Host 在两栏中严格对齐，把文件系统与驱动合并为共用底座。红色只出现在改变的前后端与跨界通道。",
+          "printPage": 426
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "三种近数据处理路径",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "路径区分",
+            "分层堆叠"
+          ],
+          "note": "穿过相同的横向存储栈，用三束线依次演示普通 I/O、虚机内处理和主机侧处理。右侧层号让读者可以逐段核对跨界次数。",
+          "printPage": 427
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "跨越 Guest 与 Host 的 RosenBridge",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "局部放大"
+          ],
+          "note": "先画清上下两个执行域，再以窄腰形通道连接卸载入口与下方引擎。它跨越的那条红虚线，就是要向读者解释的系统边界。",
+          "printPage": 429
+        },
+        {
+          "n": 5,
+          "page": 7,
+          "title": "从调用到 NDP 代码验证",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "保持总图里的 Guest、Host 和前后端配色。编号沿虚线带出控制过程，实线留给 I/O，让一次安装与后续调用分开阅读。",
+          "printPage": 430
+        },
+        {
+          "n": 6,
+          "page": 8,
+          "title": "io_uring 如何接入 NDP 调度",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "反馈与状态",
+            "路径区分"
+          ],
+          "note": "将提交队列与完成队列画成两个圆环，突出二者间的再次提交。左列保留传统存储栈作参照，红色支路沿右侧直达设备。",
+          "printPage": 431
+        },
+        {
+          "n": 7,
+          "page": 10,
+          "title": "接入 XRP 的元数据通路",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "顶部先区分元数据卸载和读取，右侧再嵌入引擎内部的三个步骤。元数据框重复同一颜色，方便跟踪跨虚拟机边界的传递。",
+          "printPage": 433
+        },
+        {
+          "n": 8,
+          "page": 11,
+          "title": "接入 GDS 的内存映射",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "沿用图 7 的整体坐标，替换上方注册入口和下方 GPU 目标。底部沿边标出 P2P DMA，让直传通路和映射控制彼此分离。",
+          "printPage": 434
+        }
+      ]
+    },
+    {
+      "key": "mlsdisk",
+      "name": "MlsDisk",
+      "title": "MlsDisk: Trusted Block Storage for TEEs Based on Layered Secure Logging",
+      "author": "Erci Xu et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "TEE 可信执行 安全 日志 可信边界",
+      "url": "https://www.usenix.org/conference/fast26/presentation/xu",
+      "pdf": "https://www.usenix.org/system/files/fast26-xu.pdf",
+      "doi": "10.69025/fast.2026.630957",
+      "pick": 5,
+      "count": 18,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "可信执行域与不可信主机",
+          "type": "B",
+          "tags": [
+            "分区边界",
+            "局部放大"
+          ],
+          "note": "两个底色界定信任范围，右侧从主机磁盘放大到块级风险。威胁示例留在边界外，受保护的接口仍然清楚。",
+          "printPage": 444
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "NaiveLog 的可信状态与磁盘日志",
+          "type": "B",
+          "tags": [
+            "分区边界",
+            "分层堆叠"
+          ],
+          "note": "同一张图里用上下底色区分可信状态和持久化批次，右侧从区域外指向受影响对象。先读边界，再看两侧保存什么。",
+          "printPage": 446
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "MlsDisk 的四层日志架构",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "四层左对齐却不等宽，右边空出的竖线通道让上层数据可以直达磁盘。实虚边框区分两类对象，实虚箭头再对应两种流。",
+          "printPage": 447
+        },
+        {
+          "n": 6,
+          "page": 7,
+          "title": "L3 块读写与映射表",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "把蓝色 L3 标题条固定在顶部，L2、L1 沿用总图底色。左右分别接入读写请求，W 与 R 前缀避免两套编号混在一起。",
+          "printPage": 448
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "L2 的事务键值存储",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "反馈与状态"
+          ],
+          "note": "先用上部接口标出 Put、Sync、Get，再把易失和持久状态上下分开。把刷新、压缩箭头留在各自数据结构附近。",
+          "printPage": 448
+        },
+        {
+          "n": 8,
+          "page": 8,
+          "title": "L1 事务日志及其持久化",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "顶端三个 API 分别对准日志表和数据块。虚实线、锁标记和灰色图例集中解释不同关系，底部只留一个磁盘落点。",
+          "printPage": 449
+        },
+        {
+          "n": 9,
+          "page": 9,
+          "title": "L0 日志与两次快照",
+          "type": "S",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "用左右两个状态快照夹住横向日志记录，再把它们对齐到底部的磁盘位置。既能按时间读，也能查每种对象落在哪里。",
+          "printPage": 450
+        }
+      ]
+    },
+    {
+      "key": "skysync",
+      "name": "SkySync",
+      "title": "SkySync: Accelerating File Synchronization with Collaborative Delta Generation",
+      "author": "Zhihao Zhang et al.",
+      "topic": "同步与可靠性",
+      "keywords": "文件同步 客户端 服务器 增量",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zhang-zhihao",
+      "pdf": "https://www.usenix.org/system/files/fast26-zhang-zhihao.pdf",
+      "doi": "10.69025/fast.2026.219157",
+      "pick": 4,
+      "count": 18,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "rsync 双端握手与滑窗搜索",
+          "type": "F",
+          "tags": [
+            "时序泳道",
+            "局部放大"
+          ],
+          "note": "上半部只画客户端和服务器的消息往返，下半部用字节条展开搜索。宏观协议和局部匹配分开，时间线无需容纳所有细节。",
+          "printPage": 463
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "dsync 的双端分块与匹配",
+          "type": "F",
+          "tags": [
+            "时序泳道",
+            "局部放大"
+          ],
+          "note": "保留图 1 的两根生命线和上下分图布局，换成内容定义分块的例子。对照时先沿消息读，再比较下方块边界。",
+          "printPage": 464
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "SkySync 的对称客户端与服务器",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "路径区分"
+          ],
+          "note": "两端按网络、校验与搜索、元数据对称排布。中间两根弧形箭头把协议的往返围成一组，传输内容直接写在空白处。",
+          "printPage": 465
+        },
+        {
+          "n": 5,
+          "page": 8,
+          "title": "两种分块边界为何错位",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "让固定块和可变块共用一根字节轴，分别在上、下标括号。两条红虚线圈出错位量，图中只需解释这段差距。",
+          "printPage": 467
+        },
+        {
+          "n": 6,
+          "page": 8,
+          "title": "哈希桶中的两次定位",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "路径区分"
+          ],
+          "note": "将同一个查找目标放在表的左上角，两条弧线落向不同候选位置。下方纵向展开桶内容，省略号留给未涉及的条目。",
+          "printPage": 467
+        }
+      ]
+    },
+    {
+      "key": "parasync",
+      "name": "ParaSync",
+      "title": "ParaSync: Exploiting Fine-Grained Parallelism for Efficient File Synchronization",
+      "author": "Zhihao Zhang et al.",
+      "topic": "同步与可靠性",
+      "keywords": "文件同步 并行 流水线",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zhang-zhihao-parasync",
+      "pdf": "https://www.usenix.org/system/files/fast26-zhang-zhihao-parasync.pdf",
+      "doi": "10.69025/fast.2026.194024",
+      "pick": 7,
+      "count": 22,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "双端同步的三个阶段",
+          "type": "B",
+          "tags": [
+            "时序泳道",
+            "分区边界"
+          ],
+          "note": "按阶段铺三条竖向底色，客户端和服务器分占上下两条横线。斜箭头只表示跨端消息，端内计算则收进各自小框。",
+          "printPage": 478
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "滑动窗口与最小块长度",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "局部放大"
+          ],
+          "note": "把滚动窗口画成一截红色虚框，用一组竖虚线落到分块点。双向箭头单独标出最小长度，避免和滑动方向混淆。",
+          "printPage": 479
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "并行切段如何漂移边界",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "上下两条文件带保持段分隔线对齐。用红块标改动、双箭头量偏移，读者不必从头计算就能找到被影响的切点。",
+          "printPage": 480
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "rsync 的双端流水",
+          "type": "F",
+          "tags": [
+            "时序泳道",
+            "路径区分"
+          ],
+          "note": "把客户端和服务器画成两条贯穿全宽的水平线，端内工作贴在线外。让重叠的操作占据相同横坐标，跨端斜线说明依赖。",
+          "printPage": 481
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "ParaSync 的两端并行框架",
+          "type": "A",
+          "tags": [
+            "时序泳道",
+            "拓扑与副本"
+          ],
+          "note": "复用图 6 的客户端和服务器基线，叠放矩形代表并行任务，竖虚线标同步屏障，成束箭头只用于并发传输。",
+          "printPage": 482
+        },
+        {
+          "n": 8,
+          "page": 7,
+          "title": "并行分块的两阶段合并",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "固定四个分段的横向位置，上半幅展开各线程和 FIFO，下半幅把候选点投回文件。重复列宽使合并前后的对应关系可读。",
+          "printPage": 482
+        },
+        {
+          "n": 9,
+          "page": 8,
+          "title": "弱校验值的哈希索引",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "局部放大"
+          ],
+          "note": "把桶排成一条数组，向下展开链表，再从末端引出 Offset 和 Length。逐级放大比同时展示所有字段更节省横向空间。",
+          "printPage": 483
+        },
+        {
+          "n": 11,
+          "page": 9,
+          "title": "弱匹配与强匹配的内部组织",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "网格与条带"
+          ],
+          "note": "上下分别展开弱匹配和强匹配，黄色条带标出匹配令牌与最终块。相同的哈希桶和线程行在两处重复，便于看出后一步额外查询了什么。",
+          "printPage": 484
+        },
+        {
+          "n": 12,
+          "page": 9,
+          "title": "串行生成差量数据",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "上下两条文件带之间先连匹配关系，再把结果压成下方命令表。红色字节从上方文件延续到最终输出，变化部分可以逐层追踪。",
+          "printPage": 484
+        },
+        {
+          "n": 13,
+          "page": 10,
+          "title": "局部流水化还留下哪些空档",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "路径区分"
+          ],
+          "note": "将客户端两条执行线与服务器两条执行线对齐。保留空任务框，沿斜线追踪一条命令，便能找到传输与处理的间断点。",
+          "printPage": 485
+        },
+        {
+          "n": 14,
+          "page": 10,
+          "title": "匹配器直接写入复制命令",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "局部放大"
+          ],
+          "note": "把命令数组放在最上面，向下只展开块号、偏移和长度。读者可先理解一条命令的载荷，再回看完整流水线。",
+          "printPage": 485
+        },
+        {
+          "n": 15,
+          "page": 10,
+          "title": "完整流水如何填补空档",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "并排对照"
+          ],
+          "note": "复用图 13 的四条泳道、编号和依赖方向。比较 LB 与 CB 所在的行，哪些槽位被填上比重新画一张总图更直观。",
+          "printPage": 485
+        }
+      ]
+    },
+    {
+      "key": "discogc",
+      "name": "DisCoGC",
+      "title": "Discard-Based Garbage Collection for Distributed Log-Structured Storage Systems in ByteDance",
+      "author": "Runhua Bian et al.",
+      "topic": "云与对象存储",
+      "keywords": "字节跳动 ByteDance ByteDrive ByteStore 垃圾回收",
+      "url": "https://www.usenix.org/conference/fast26/presentation/bian",
+      "pdf": "https://www.usenix.org/system/files/fast26-bian.pdf",
+      "doi": "10.69025/fast.2026.129230",
+      "pick": 3,
+      "count": 22,
+      "figures": [
+        {
+          "n": 2,
+          "page": 3,
+          "title": "从应用到 ByteStore 的层级关系",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "顶部列举几个应用，中间用收束形状说明多种接口，再落到不同存储服务与公共底座。没有请求时序也能读清依赖。",
+          "printPage": 494
+        },
+        {
+          "n": 3,
+          "page": 4,
+          "title": "从逻辑卷到三副本存储",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "局部放大"
+          ],
+          "note": "逐层缩小展开范围，从卷选一个段、从日志选一个块，最后落到副本服务器。右侧另列粒度名称，避免每个框都重复单位。",
+          "printPage": 495
+        },
+        {
+          "n": 4,
+          "page": 4,
+          "title": "用户态文件系统的簇与扇区",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "从某个 Cluster 只拉出一个副本的细节，底部以窄色带标扇区头和数据。大小关系交给标注，图形负责说明相邻关系。",
+          "printPage": 495
+        },
+        {
+          "n": 5,
+          "page": 5,
+          "title": "一次非对齐写如何落到副本",
+          "type": "F",
+          "tags": [
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "用具体的起止偏移跨过两个段，只展开左段处理。绿色区间贯穿日志与副本，右侧注明相同过程省略，七个步骤仍可逐个核对。",
+          "printPage": 496
+        },
+        {
+          "n": 6,
+          "page": 5,
+          "title": "压缩前后的有效区间",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "保持 Segment 位置固定，两行日志分别表示压缩前后。只连仍然有效的绿色片段，空白位置说明被回收的空间。",
+          "printPage": 496
+        },
+        {
+          "n": 7,
+          "page": 6,
+          "title": "不同应用怎样共用块存储",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "分区边界"
+          ],
+          "note": "上方应用经共享组件分流为三组工作负载，下方又汇到同一容器和卷服务。把抽象层名移到左侧，具体系统名留在框内。",
+          "printPage": 497
+        },
+        {
+          "n": 11,
+          "page": 7,
+          "title": "Discard 请求的逐层下发",
+          "type": "F",
+          "tags": [
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "从段中的失效范围一路向下找到副本和元数据，黄色只表示目标范围。最后一步沿右边回到起点，收尾操作不会截断主线。",
+          "printPage": 498
+        },
+        {
+          "n": 12,
+          "page": 8,
+          "title": "不对齐请求损失了哪些边界",
+          "type": "D",
+          "tags": [
+            "分层堆叠",
+            "网格与条带"
+          ],
+          "note": "让日志、块副本和簇共享横向刻度。浅黄给请求范围，网纹给损失部分，读者能按两端阴影直接核对损失分解。",
+          "printPage": 499
+        },
+        {
+          "n": 13,
+          "page": 8,
+          "title": "扩展丢弃范围前后",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "两栏固定块边界，只改变请求的覆盖宽度。保留网纹图例和下方结果短句，读者可从上往下验证边界能否释放。",
+          "printPage": 499
+        },
+        {
+          "n": 14,
+          "page": 9,
+          "title": "纠删条带与簇大小对齐",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "上下两层分别代表副本和簇，两列改变条带宽度。将网纹损失放在同一位置比较，右栏没有阴影本身就传达结果。",
+          "printPage": 500
+        }
+      ]
+    },
+    {
+      "key": "polarstore",
+      "name": "PolarStore",
+      "title": "PolarStore: High-Performance Data Compression for Large-Scale Cloud-Native Databases",
+      "author": "Qingda Hu et al.",
+      "topic": "云与对象存储",
+      "keywords": "PolarDB 数据库 压缩 软硬件协同",
+      "url": "https://www.usenix.org/conference/fast26/presentation/hu",
+      "pdf": "https://www.usenix.org/system/files/fast26-hu.pdf",
+      "doi": "10.69025/fast.2026.953028",
+      "pick": 4,
+      "count": 16,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "PolarDB 的计算与共享存储",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "局部放大",
+            "路径区分"
+          ],
+          "note": "上面展开读写与只读节点，下面只选一个存储节点放大。绿色虚线连接两个尺度，日志和读页沿不同颜色抵达同一节点。",
+          "printPage": 511
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "三种压缩位置如何改变存储栈",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "分层堆叠"
+          ],
+          "note": "按数据库、文件系统、块存储和设备设置水平参照。每个方案只在相应层展开压缩前后的块，红色文字标出干预位置。",
+          "printPage": 512
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "PolarStore 的软硬件协同压缩",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "以横虚线标出软硬件分界。先沿蓝色序号读一次写入，再沿红色 Opt 标记找三处优化。一次只读一套标记，能把运行过程和贡献分开。",
+          "printPage": 513
+        },
+        {
+          "n": 6,
+          "page": 9,
+          "title": "对比两种页合并路径",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "路径区分"
+          ],
+          "note": "两栏都以日志起步、以新页落盘结束。左侧多个离散块与右侧集中的页内日志形成对照，读箭头上的次数即可区分读放大。",
+          "printPage": 516
+        },
+        {
+          "n": 9,
+          "page": 11,
+          "title": "压缩率如何影响调度",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "重点看 (b)。将候选区间放在逻辑与物理空间坐标上，两侧箭头由不同方向指向可选范围。左侧分布图负责交代调度动机。",
+          "printPage": 518
+        }
+      ]
+    },
+    {
+      "key": "zoned-ufs",
+      "name": "Zoned UFS",
+      "title": "Unleashing Zoned UFS: Cross-Layer Optimizations for Next-Generation Mobile Storage",
+      "author": "Jungae Kim et al.",
+      "topic": "设备与互连",
+      "keywords": "ZUFS Android 手机 闪存 F2FS",
+      "url": "https://www.usenix.org/conference/fast26/presentation/kim-jungae",
+      "pdf": "https://www.usenix.org/system/files/fast26-kim-jungae.pdf",
+      "doi": "10.69025/fast.2026.861382",
+      "pick": 5,
+      "count": 11,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "分级地址映射如何落到数据块",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "分层堆叠"
+          ],
+          "note": "从一条逻辑地址分出两种寻址情形，依次穿过两张映射表。将每层粒度标在列脚，顺着虚实箭头即可定位对应数据。",
+          "printPage": 529
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "Android 栈中的分区存储支持",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "图文对照"
+          ],
+          "note": "顶部应用到底部闪存只用一列。新增能力以小白框嵌入原层右端，左侧统一标注执行域，黑白打印仍能认出改动。",
+          "printPage": 530
+        },
+        {
+          "n": 5,
+          "page": 8,
+          "title": "ZUFS 控制器、芯片与区的关系",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "顶部只展开一次控制器 SRAM，底部按 Die 复制结构。横向虚线穿过多列来定义 Zone，读者能同时看见物理和逻辑划分。",
+          "printPage": 533
+        },
+        {
+          "n": 6,
+          "page": 9,
+          "title": "缓冲区与多个开放 Zone 的对应",
+          "type": "S",
+          "tags": [
+            "网格与条带",
+            "路径区分"
+          ],
+          "note": "左边排写缓冲，中间列出槽位状态和索引表，右边纵向展开多个 Zone。箭头跨越三组表，展示地址怎样被重新分配。",
+          "printPage": 534
+        }
+      ]
+    },
+    {
+      "key": "dogi",
+      "name": "DOGI",
+      "title": "DOGI: Data Placement with Oracle-Guided Insights for Log-Structured Systems",
+      "author": "Jeeyun Kim et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "NoDaP 数据放置 日志结构",
+      "url": "https://www.usenix.org/conference/fast26/presentation/kim-jeeyun",
+      "pdf": "https://www.usenix.org/system/files/fast26-kim-jeeyun.pdf",
+      "doi": "10.69025/fast.2026.315290",
+      "pick": 5,
+      "count": 15,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "NoDaP 的两类写入与回收",
+          "type": "B",
+          "tags": [
+            "反馈与状态",
+            "路径区分"
+          ],
+          "note": "用红色标出用户写入，蓝色标出回收写入。两组箭头绕同一组分桶回转，读者可以区分初次放置和再次安置。",
+          "printPage": 545
+        },
+        {
+          "n": 5,
+          "page": 7,
+          "title": "DOGI 的两条数据放置通路",
+          "type": "A",
+          "tags": [
+            "并排对照",
+            "路径区分"
+          ],
+          "note": "用户写入与回收写入各占一列，分别经过过滤器和决策组件。让两路最终落到同一排存储分组，便于比较策略的共同目标。",
+          "printPage": 548
+        },
+        {
+          "n": 6,
+          "page": 8,
+          "title": "热组边界怎样随窗口调整",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "沿单一时间轴标记窗口上界与写放大变化，弧形箭头注明每次增减。适合展示一个反馈量如何改变下一步决策。",
+          "printPage": 549
+        },
+        {
+          "n": 8,
+          "page": 10,
+          "title": "从历史记录到写放大估计",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "把输入表、失效时间分布、分组与模型按因果次序展开。橙色通路保持连续，让图表在这里充当处理中间结果。",
+          "printPage": 551
+        },
+        {
+          "n": 9,
+          "page": 10,
+          "title": "一次回收块的重新放置",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "左列给出记录，中间放到时间分布上求剩余时间，右侧查表决定新组。用一个醒目的样例数值串起三个步骤。",
+          "printPage": 551
+        }
+      ]
+    },
+    {
+      "key": "most",
+      "name": "MOST",
+      "title": "Getting the MOST out of your Storage Hierarchy with Mirror-Optimized Storage Tiering",
+      "author": "Kaiwei Tu et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "CacheLib Cerberus 分层存储 冷热数据",
+      "url": "https://www.usenix.org/conference/fast26/presentation/tu",
+      "pdf": "https://www.usenix.org/system/files/fast26-tu.pdf",
+      "doi": "10.69025/fast.2026.302469",
+      "pick": 2,
+      "count": 11,
+      "figures": [
+        {
+          "n": 1,
+          "page": 5,
+          "title": "镜像类与分层类的冷热数据",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "并排对照"
+          ],
+          "note": "热、温、冷用三种底色，设备用上下位置区分。跨设备重复的 H0 和 H1 表明镜像，双向箭头只用于迁移。",
+          "printPage": 564
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "MOST 的分类、分流与调优",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "反馈与状态",
+            "路径区分"
+          ],
+          "note": "分类菱形和优化器分立两边，Load Switch 位于中心。实线把请求引到设备，虚线单独连出调节关系，底部再放迁移器。",
+          "printPage": 564
+        },
+        {
+          "n": 3,
+          "page": 8,
+          "title": "CacheLib 的查找路径与 Cerberus",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "上半部用命中、未命中箭头交代缓存路径，下半部只在 Cerberus 下展开两种设备。橙色旁路从外侧回到应用，便于追踪未命中。",
+          "printPage": 567
+        }
+      ]
+    },
+    {
+      "key": "wsbuffer",
+      "name": "WSBuffer",
+      "title": "Rearchitecting Buffered I/O in the Era of High-Bandwidth SSDs",
+      "author": "Yekang Zhan et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "缓冲写入 页缓存",
+      "url": "https://www.usenix.org/conference/fast26/presentation/zhan",
+      "pdf": "https://www.usenix.org/system/files/fast26-zhan.pdf",
+      "doi": "10.69025/fast.2026.659239",
+      "pick": 4,
+      "count": 16,
+      "figures": [
+        {
+          "n": 4,
+          "page": 6,
+          "title": "WSBuffer 读写分流",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "让应用入口与高带宽存储构成上下边界，页缓存和碎片缓冲各占一侧。大块对齐写绕最右侧直下，旁路无需穿过中央模块。",
+          "printPage": 583
+        },
+        {
+          "n": 5,
+          "page": 7,
+          "title": "写入如何改变碎片页头部",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "局部放大"
+          ],
+          "note": "用前后两条同宽记录展示一次写入，左右分别展开页头。蓝色突出被覆盖的字节范围，读者再去检查受影响的字段。",
+          "printPage": 584
+        },
+        {
+          "n": 6,
+          "page": 8,
+          "title": "以同一逻辑页比较写与读",
+          "type": "F",
+          "tags": [
+            "并排对照",
+            "步骤编号"
+          ],
+          "note": "固定应用、VFS、块层和磁盘四个高度。写入时区分落盘与暂存的片段，读取时让两个来源的颜色在上方页条中重新拼合。",
+          "printPage": 585
+        },
+        {
+          "n": 7,
+          "page": 9,
+          "title": "锁的粒度怎样落到具体对象",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "网格与条带"
+          ],
+          "note": "用虚线框分隔内存页和碎片页管理。左侧一个锁、右侧一排锁，锁图标的数量和位置比额外的粒度说明更清楚。",
+          "printPage": 586
+        }
+      ]
+    },
+    {
+      "key": "failureminer",
+      "name": "FailureMiner",
+      "title": "FailureMiner: A Joint Key Decision Mining Scheme for Practical SSD Failure Prediction and Analysis",
+      "author": "Shuyang Wang et al.",
+      "topic": "设备与互连",
+      "keywords": "故障预测 决策树 SSD",
+      "url": "https://www.usenix.org/conference/fast26/presentation/wang-shuyang",
+      "pdf": "https://www.usenix.org/system/files/fast26-wang-shuyang.pdf",
+      "doi": "10.69025/fast.2026.191490",
+      "pick": 3,
+      "count": 9,
+      "figures": [
+        {
+          "n": 3,
+          "page": 7,
+          "title": "从样本筛选到关键决策集",
+          "type": "A",
+          "tags": [
+            "流水线",
+            "分区边界"
+          ],
+          "note": "两行各有自己的阶段标题，第一行从时间特征走向样本簇，第二行从训练走向树路径。重复相同点形，把两行里的样本联系起来。",
+          "printPage": 602
+        },
+        {
+          "n": 4,
+          "page": 9,
+          "title": "关键决策集的提取过程",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "用一组小表逐次扩大候选组合。保留决策编号和贡献分数，用蓝色虚框标出通过筛选的部分，让读者能从单项跟到三项组合。",
+          "printPage": 604
+        }
+      ]
+    },
+    {
+      "key": "drboost",
+      "name": "DRBoost",
+      "title": "DRBoost: Boosting Degraded Read Performance in MSR-Coded Storage Clusters",
+      "author": "Xiao Niu et al.",
+      "topic": "同步与可靠性",
+      "keywords": "纠删码 降级读 修复",
+      "url": "https://www.usenix.org/conference/fast26/presentation/niu",
+      "pdf": "https://www.usenix.org/system/files/fast26-niu.pdf",
+      "doi": "10.69025/fast.2026.477347",
+      "pick": 5,
+      "count": 17,
+      "figures": [
+        {
+          "n": 2,
+          "page": 4,
+          "title": "缺失数据块和修复读取模式",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "左边给出缺失块与解码器，右边用同一组列编号单列读取图案。绿色条纹标出被选中的子块，红叉只标故障。",
+          "printPage": 615
+        },
+        {
+          "n": 5,
+          "page": 5,
+          "title": "DRBoost 的编码与存储布局分离",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分"
+          ],
+          "note": "让同一个对象接口分成两路，进入上下对齐的编码布局和存储布局。实心与空心箭头分别标示降级与正常访问，底部共用服务器。",
+          "printPage": 616
+        },
+        {
+          "n": 6,
+          "page": 6,
+          "title": "从原始条带取出可独立恢复的子条带",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "先在左边密集矩阵标黄相关单元，再在右侧抽出一条可读的小例子。保留列编号和故障符号，两个尺度能够一一对应。",
+          "printPage": 617
+        },
+        {
+          "n": 7,
+          "page": 7,
+          "title": "三步展示部分块重建",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "并排对照"
+          ],
+          "note": "三幅图复用相同的条带网格和故障位置，变化集中在虚线选区与蓝色块。把每一步的动作放在顶部、修复对象放在底部。",
+          "printPage": 618
+        },
+        {
+          "n": 8,
+          "page": 8,
+          "title": "一条带内部的多级布局",
+          "type": "D",
+          "tags": [
+            "局部放大",
+            "分区边界"
+          ],
+          "note": "单独保留最左侧原始列，把右侧逐层嵌套成布局单元。用外框层次和虚实变化表示包含关系，避免为每层都增加一种颜色。",
+          "printPage": 619
+        },
+        {
+          "n": 9,
+          "page": 9,
+          "title": "从编码地址映射到存储地址",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "将输入与输出放在两端，中间只演示单元内、单元间排序。从黄色子块出发，借助序列编号可以跟到最后一个地址。",
+          "printPage": 620
+        }
+      ]
+    },
+    {
+      "key": "less",
+      "name": "LESS",
+      "title": "LESS is More for I/O-Efficient Repairs in Erasure-Coded Storage",
+      "author": "Keyun Cheng et al.",
+      "topic": "同步与可靠性",
+      "keywords": "纠删码 修复 布局",
+      "url": "https://www.usenix.org/conference/fast26/presentation/cheng",
+      "pdf": "https://www.usenix.org/system/files/fast26-cheng.pdf",
+      "doi": "10.69025/fast.2026.744508",
+      "pick": 1,
+      "count": 7,
+      "figures": [
+        {
+          "n": 1,
+          "page": 5,
+          "title": "LESS 的条带构造",
+          "type": "D",
+          "tags": [
+            "步骤编号",
+            "网格与条带"
+          ],
+          "note": "让左侧三条指令与右侧三层图形逐行对应。块组沿同一列展开成子条带，再用第二种颜色标记校验部分。",
+          "printPage": 634
+        },
+        {
+          "n": 2,
+          "page": 6,
+          "title": "双块修复需要读哪些位置",
+          "type": "D",
+          "tags": [
+            "网格与条带",
+            "局部放大"
+          ],
+          "note": "蓝橙两色区分数据与校验，红叉定位两个缺失块，绿色虚框单独圈定读取部分。规则网格为三种标记提供共同坐标。",
+          "printPage": 635
+        }
+      ]
+    },
+    {
+      "key": "linux-pi",
+      "name": "Linux PI",
+      "title": "Advancing Data Integrity in Linux",
+      "author": "Anuj Gupta et al.",
+      "topic": "同步与可靠性",
+      "keywords": "BTRFS XFS 数据完整性 io_uring 保护信息",
+      "url": "https://www.usenix.org/conference/fast26/presentation/gupta",
+      "pdf": "https://www.usenix.org/system/files/fast26-gupta.pdf",
+      "doi": "10.69025/fast.2026.590173",
+      "pick": 4,
+      "count": 15,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "BTRFS 如何分别写数据与校验和",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "文件系统与设备用虚线分层，一批数据分别落到数据块和校验树。两条写线刻意拉开距离，给后面的合并方案留下对照。",
+          "printPage": 645
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "旧有块完整性框架的接口缺口",
+          "type": "B",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "把用户态、系统调用、内核、设备当作四行坐标。沿左侧跟写、右侧跟读，再看两个紫色标记，能定位缺口分别在哪一端。",
+          "printPage": 646
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "保护信息在元数据中的偏移",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "两组示意共用两个 4 KB 块与相同的元数据长度。只移动蓝色 PI 格及其指针，避免把偏移改变误读成数据大小改变。",
+          "printPage": 647
+        },
+        {
+          "n": 4,
+          "page": 6,
+          "title": "新的 io_uring 保护信息接口",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "路径区分"
+          ],
+          "note": "沿用图 2 的栈与读写方向，在用户态补上接口与 PI 通路。对照原来的缺口标记，便能逐一检查新路径连到了哪里。",
+          "printPage": 647
+        },
+        {
+          "n": 5,
+          "page": 9,
+          "title": "BTRFS 写路径如何携带保护信息",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "保留图 1 的文件系统和设备分界，把数据与 PI 并在同一个输出框。底部只剩一条向下通路，改动自然成为对比焦点。",
+          "printPage": 650
+        },
+        {
+          "n": 6,
+          "page": 9,
+          "title": "BTRFS 读回与验证",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "步骤编号"
+          ],
+          "note": "沿左上创建请求的入口进入分配步骤，从设备读回后沿右侧上行验证。两个相邻小块反复表示数据和 PI，让读者看出何时配对。",
+          "printPage": 650
+        },
+        {
+          "n": 7,
+          "page": 9,
+          "title": "XFS 直接读取",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "分层堆叠"
+          ],
+          "note": "入口沿左列下行，经底部设备折回右列完成验证。用粗体动作词标出分配和检查，长函数名保留给查代码的读者。",
+          "printPage": 650
+        },
+        {
+          "n": 8,
+          "page": 9,
+          "title": "XFS 直接写入",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "分层堆叠"
+          ],
+          "note": "沿用图 7 的设备底座与蓝色操作框，这次只画一列向下的调用。写入前的分配与生成合在一个框里，粗体字注明合并后的职责。",
+          "printPage": 650
+        },
+        {
+          "n": 9,
+          "page": 10,
+          "title": "XFS 缓冲读取",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "反馈与状态"
+          ],
+          "note": "把页缓存插在读取主轴上，只有 Cache Miss 继续到设备。右侧按返回顺序画出验证与复制，上方的短回边把结果送回用户。",
+          "printPage": 651
+        },
+        {
+          "n": 10,
+          "page": 10,
+          "title": "XFS 缓冲写入",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "分层堆叠"
+          ],
+          "note": "先让写入沿左列到达页缓存，再用一条标为 Writeback 的折线引到右列。生成 PI 的动作放在回写阶段，之后才接到底部设备。",
+          "printPage": 651
+        }
+      ]
+    },
+    {
+      "key": "cetofs",
+      "name": "CETOFS",
+      "title": "CETOFS: A High-Performance File System with Host-Server Collaboration for Remote Storage",
+      "author": "Wenqing Jia et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "远程存储 主机 服务器 RDMA",
+      "url": "https://www.usenix.org/conference/fast26/presentation/jia",
+      "pdf": "https://www.usenix.org/system/files/fast26-jia.pdf",
+      "doi": "10.69025/fast.2026.202424",
+      "pick": 5,
+      "count": 15,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "两端内核栈怎样通过 RDMA 连起来",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "分层堆叠"
+          ],
+          "note": "左右分属发起端与目标端，网络接口处在同一条底线上。中间只画一个 RDMA 云，返回到目标端 CPU 的长线贴边走。",
+          "printPage": 661
+        },
+        {
+          "n": 3,
+          "page": 5,
+          "title": "并发请求为何排成串行",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带"
+          ],
+          "note": "三个线程各占一行，锁与解锁图标界定临界区，虚线量出等待。用两种任务块区分网络和设备工作，排队代价可以直接从图上读出。",
+          "printPage": 662
+        },
+        {
+          "n": 4,
+          "page": 5,
+          "title": "日志机制中的数据搬运",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "分层堆叠"
+          ],
+          "note": "时间向右走，文件系统和 SSD 作为上下两行。把写日志与执行检查点分开标在轴上，两次向下的写入便有了各自的原因。",
+          "printPage": 662
+        },
+        {
+          "n": 5,
+          "page": 6,
+          "title": "CETOFS 的主机与服务器协作",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "让发起端和目标端分居 RDMA 两侧，同一文件的两端队列画在对称位置。管理队列另起一行，避免把管理请求混进普通读写。",
+          "printPage": 663
+        },
+        {
+          "n": 6,
+          "page": 7,
+          "title": "一次读取从 API 到权限检查",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "流水线"
+          ],
+          "note": "用同一个偏移与尺寸做贯穿样例，从文件读取转换成块地址，再进入队列。最后分支直接写出通过和失败两种结果。",
+          "printPage": 664
+        },
+        {
+          "n": 7,
+          "page": 8,
+          "title": "从并发请求生成请求组",
+          "type": "F",
+          "tags": [
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "左侧保留线程与请求的来源，中间在锁次序下把它们排为分组，下方括号注明哪些组可以并行提交。颜色对应读写身份。",
+          "printPage": 665
+        },
+        {
+          "n": 8,
+          "page": 8,
+          "title": "RDMA 到达后的队列快照",
+          "type": "T",
+          "tags": [
+            "网格与条带",
+            "流水线"
+          ],
+          "note": "左侧排待提交请求，右侧画到达后的单一队列，未到的槽位用浅色保留。下方分开列出已到顺序和仍在途的请求。",
+          "printPage": 665
+        },
+        {
+          "n": 9,
+          "page": 9,
+          "title": "三种并发控制策略如何排队",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "同一输入队列分向三个执行序列，读写颜色和编号全程固定。沿公共横轴比较各组起点，读者能看到何时允许并发。",
+          "printPage": 666
+        },
+        {
+          "n": 10,
+          "page": 10,
+          "title": "事务状态、持久化表与日志映射",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "网格与条带"
+          ],
+          "note": "DRAM 和 SSD 用横线隔开，三种事务状态排在上方。将 Commit 与 Checkpoint 分别写在不同跨度的箭头旁，明确两次搬运的终点。",
+          "printPage": 667
+        }
+      ]
+    },
+    {
+      "key": "hare",
+      "name": "HARE",
+      "title": "Cache-Centric Multi-Resource Allocation for Storage Services",
+      "author": "Chenhao Ye et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "HopperKV BunnyFS Redis 多租户 资源分配",
+      "url": "https://www.usenix.org/conference/fast26/presentation/ye",
+      "pdf": "https://www.usenix.org/system/files/fast26-ye.pdf",
+      "doi": "10.69025/fast.2026.966701",
+      "pick": 4,
+      "count": 12,
+      "figures": [
+        {
+          "n": 0,
+          "page": 3,
+          "title": "缓存与持久层的最小模型",
+          "type": "B",
+          "tags": [
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "正文第 2.3 节的无编号小图只用两个框。请求与响应分画两条实线，跨到持久层的交互使用虚线，适合引言里的最小例子。",
+          "label": "§2.3 无编号图",
+          "printPage": 676
+        },
+        {
+          "n": 1,
+          "page": 4,
+          "title": "多租户资源分配的三种视角",
+          "type": "D",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "固定三类资源的排列和两个租户的灰阶。各方案仅改变分配边界和蓝色圈选范围，能从图形上辨认哪些资源被联合考虑。",
+          "printPage": 677
+        },
+        {
+          "n": 2,
+          "page": 4,
+          "title": "本地文件系统与分布式 KV 的共同结构",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "步骤编号"
+          ],
+          "note": "两例各只保留缓存和后端，沿用相同的三步箭头。把网络与 I/O 等成本写在线旁，读者能从相同结构中辨认不同约束。",
+          "printPage": 677
+        },
+        {
+          "n": 4,
+          "page": 7,
+          "title": "HopperKV 的租户与资源分配器",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "一个 Redis 进程完整展开，其余实例缩写。新增模块用深底色标识，蓝色数据流与黑色控制流在进程边界处清楚分开。",
+          "printPage": 680
+        },
+        {
+          "n": 5,
+          "page": 8,
+          "title": "从幽灵缓存到未命中率曲线",
+          "type": "F",
+          "tags": [
+            "流水线",
+            "网格与条带"
+          ],
+          "note": "左边画访问在 LRU 中的位置，中间列表记录容量与未命中率，右边才给曲线。三种表示共享数值，解释统计量由何而来。",
+          "printPage": 681
+        },
+        {
+          "n": 10,
+          "page": 12,
+          "title": "BunnyFS 的共享内存与后台线程",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "步骤编号"
+          ],
+          "note": "把应用线程、文件系统和设备分置左、中、下三处。蓝线沿编号追一次读取，右侧用虚线连接资源分配器与工作线程。",
+          "printPage": 685
+        }
+      ]
+    },
+    {
+      "key": "lockify",
+      "name": "Lockify",
+      "title": "Lockify: Understanding Linux Distributed Lock Management Overheads in Shared Storage",
+      "author": "Taeyoung Park et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "DLM 分布式锁 文件系统",
+      "url": "https://www.usenix.org/conference/fast26/presentation/park",
+      "pdf": "https://www.usenix.org/system/files/fast26-park.pdf",
+      "doi": "10.69025/fast.2026.490720",
+      "pick": 6,
+      "count": 11,
+      "figures": [
+        {
+          "n": 1,
+          "page": 3,
+          "title": "共享文件系统中的分布式锁请求",
+          "type": "B",
+          "tags": [
+            "拓扑与副本",
+            "步骤编号"
+          ],
+          "note": "三个节点等宽并排，共用底部存储。跨节点的箭头按次序编号，操作描述移到右边清单，让读者从一次请求读懂角色分工。",
+          "printPage": 692
+        },
+        {
+          "n": 6,
+          "page": 5,
+          "title": "Lockify 的通知与等待队列",
+          "type": "A",
+          "tags": [
+            "步骤编号",
+            "图文对照",
+            "反馈与状态"
+          ],
+          "note": "两个角色之间只保留短连线与编号，右栏用同号动词列出五步。队列项再用颜色标出确认状态，重传线从底部绕回目录端。",
+          "printPage": 694
+        }
+      ]
+    },
+    {
+      "key": "ucache",
+      "name": "uCache",
+      "title": "uCache: A Customizable Unikernel-based IO Cache",
+      "author": "Ilya Meignan--Masson et al.",
+      "topic": "文件系统与虚拟化",
+      "keywords": "Unikernel VMA uVFS 自定义缓存",
+      "url": "https://www.usenix.org/conference/fast26/presentation/meignan-masson",
+      "pdf": "https://www.usenix.org/system/files/fast26-meignan-masson.pdf",
+      "doi": "10.69025/fast.2026.918815",
+      "pick": 2,
+      "count": 10,
+      "figures": [
+        {
+          "n": 1,
+          "page": 4,
+          "title": "三种 I/O 缓存放在哪里",
+          "type": "B",
+          "tags": [
+            "并排对照",
+            "分层堆叠"
+          ],
+          "note": "三栏复用应用和底层存储符号，中间改变内核与用户态的分界。底部将优缺点对齐，读者可将判断与上方结构逐列对应。",
+          "printPage": 703
+        },
+        {
+          "n": 2,
+          "page": 5,
+          "title": "uCache 的三个核心模块",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "路径区分",
+            "分区边界"
+          ],
+          "note": "横向排 API、缓存管理器和 I/O 层，纵向连接应用与两类后端。穿过缓存的地址色带把上方虚拟空间映到下方对象。",
+          "printPage": 704
+        },
+        {
+          "n": 3,
+          "page": 6,
+          "title": "API、区域策略与地址映射",
+          "type": "S",
+          "tags": [
+            "局部放大",
+            "网格与条带"
+          ],
+          "note": "先从 API 分出全局、区域与显式控制，再把 VMA 对齐到虚拟地址条。上下格子保留大小标签，策略如何作用到缓存区域更清楚。",
+          "printPage": 705
+        },
+        {
+          "n": 4,
+          "page": 8,
+          "title": "缓存插入时的控制与数据路径",
+          "type": "F",
+          "tags": [
+            "步骤编号",
+            "路径区分"
+          ],
+          "note": "将驻留集合、页表、物理块和 I/O 层排成一列数据对象。上方管理器分别下发编号动作，实线与虚线区分搬运和控制。",
+          "printPage": 707
+        },
+        {
+          "n": 5,
+          "page": 9,
+          "title": "uVFS 如何接入两类后端",
+          "type": "S",
+          "tags": [
+            "分层堆叠",
+            "分区边界"
+          ],
+          "note": "左侧保留常规栈供定位，右侧以 uVFS 为分叉点。紫色本地存储和黄色应用自定义存储向下各自连到真实设备或服务。",
+          "printPage": 708
+        }
+      ]
+    },
+    {
+      "key": "unicom",
+      "name": "UnICom",
+      "title": "UnICom: A Universally High-Performant I/O Completion Mechanism for Modern Computer Systems",
+      "author": "Riwei Pan et al.",
+      "topic": "缓存与 I/O",
+      "keywords": "TagSched TagPoll 轮询 I/O 完成检测",
+      "url": "https://www.usenix.org/conference/fast26/presentation/pan",
+      "pdf": "https://www.usenix.org/system/files/fast26-pan.pdf",
+      "doi": "10.69025/fast.2026.979823",
+      "pick": 4,
+      "count": 17,
+      "figures": [
+        {
+          "n": 4,
+          "page": 6,
+          "title": "UnICom 如何跨越用户态与内核",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "局部放大",
+            "路径区分"
+          ],
+          "note": "将用户库在右上角局部展开，内核里调度、轮询和文件系统各有固定位置。彩色连线与编号帮助读者跨模块寻找三处改动。",
+          "printPage": 725
+        },
+        {
+          "n": 5,
+          "page": 7,
+          "title": "标签更新如何改变调度顺序",
+          "type": "T",
+          "tags": [
+            "网格与条带",
+            "路径区分"
+          ],
+          "note": "三个线程框分别连到队列里的对应槽位。上方写明完成事件与标签更新的先后，底部用红色弧线表示跳过尚未完成的线程。",
+          "printPage": 726
+        },
+        {
+          "n": 6,
+          "page": 7,
+          "title": "抢占前后谁还需要等待",
+          "type": "T",
+          "tags": [
+            "并排对照",
+            "时序泳道"
+          ],
+          "note": "两条时间轴共用蓝黄任务块，红色虚线定位设备完成时刻。上方括号量出队头阻塞，下方用短括号标明抢占发生处。",
+          "printPage": 726
+        },
+        {
+          "n": 7,
+          "page": 8,
+          "title": "多队列下的 TagPoll 完成处理",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "步骤编号"
+          ],
+          "note": "将完成线程画成中央大框，左右分别接 I/O 线程和运行队列。四个红色编号只跟进一次交互，背景虚线保留与调度器的常态关系。",
+          "printPage": 727
+        },
+        {
+          "n": 8,
+          "page": 9,
+          "title": "从私有队列到共享队列池",
+          "type": "S",
+          "tags": [
+            "并排对照",
+            "网格与条带"
+          ],
+          "note": "左侧逐个重复应用、映射和队列，右侧把公共资源提到顶层。应用下方的色块图例保留线程身份，读者能看出合并的是哪部分资源。",
+          "printPage": 728
+        }
+      ]
+    }
+  ]
+}

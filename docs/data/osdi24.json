@@ -1,0 +1,55 @@
+{
+  "venue": "OSDI",
+  "year": 2024,
+  "papers": [
+    {
+      "key": "distserve",
+      "name": "DistServe",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "author": "Yinmin Zhong et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "推理 KV Cache LLM Prefill Decode PD 分离",
+      "url": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin",
+      "pdf": "https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf",
+      "pick": 6,
+      "figures": [
+        {
+          "n": 6,
+          "page": 9,
+          "title": "让跨池传输成为唯一的粗箭头",
+          "type": "A",
+          "tags": [
+            "拓扑与副本",
+            "路径区分"
+          ],
+          "note": "预填充池和解码池各用错位叠框表示多个实例。两池内部结构近似镜像，中间留给 KV 传输，顶部的控制器用细线连接两边。"
+        }
+      ]
+    },
+    {
+      "key": "llumnix",
+      "name": "Llumnix",
+      "title": "Llumnix: Dynamic Scheduling for Large Language Model Serving",
+      "author": "Biao Sun et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "推理 KV Cache LLM 实例迁移 负载调度",
+      "url": "https://www.usenix.org/conference/osdi24/presentation/sun-biao",
+      "pdf": "https://www.usenix.org/system/files/osdi24-sun-biao.pdf",
+      "pick": 8,
+      "figures": [
+        {
+          "n": 8,
+          "page": 7,
+          "title": "把迁移路径画在一个完整实例旁",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "路径区分",
+            "拓扑与副本"
+          ],
+          "note": "全局调度器占顶行，左下展开一个模型实例，右边缩写其他实例。橙色把迁移协调与实际移动连成一条可追踪的线索。"
+        }
+      ]
+    }
+  ]
+}

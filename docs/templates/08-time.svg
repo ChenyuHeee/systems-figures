@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 369" width="600" height="369" role="img" aria-labelledby="ex8title">
+<title id="ex8title">预取与计算重叠</title>
+<defs>
+<marker id="ex8end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex8end44636C" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#44636C" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex8-txt1">
+<text x="124" y="26.88" font-size="20" fill="#183B49" font-weight="700">(a) On demand</text>
+</g>
+<g id="ex8-txt2">
+<text x="127" y="194.88" font-size="20" fill="#183B49" font-weight="700">(b) With prefetch</text>
+</g>
+<polyline id="ex8-edge3" points="14,157 585,157" fill="none" stroke="#B9CAD0" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="ex8-txt4">
+<text x="65" y="69.192" font-size="18" fill="#44636C" font-weight="700">I/O</text>
+</g>
+<g id="ex8-txt5">
+<text x="65" y="125.192" font-size="18" fill="#44636C" font-weight="700">Compute</text>
+</g>
+<polyline id="ex8-edge6" points="122,63 575,63" fill="none" stroke="#B9CAD0" stroke-width="1.4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline id="ex8-edge7" points="122,119 575,119" fill="none" stroke="#B9CAD0" stroke-width="1.4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<g id="ex8-ioA0">
+<rect x="126" y="43" width="104" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="178" y="69.192" font-size="18" fill="#183B49" font-weight="700">Read A</text>
+</g>
+<g id="ex8-cpuA0">
+<rect x="240" y="99" width="104" height="40" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="292" y="125.192" font-size="18" fill="#183B49" font-weight="700">Use A</text>
+</g>
+<polyline id="ex8-edge8" points="230,63 235,63 235,87 269,87 269,99" fill="none" stroke="#183B49" stroke-width="1.8" marker-end="url(#ex8end183B49)" stroke-linejoin="round"/>
+<g id="ex8-ioB0">
+<rect x="354" y="43" width="104" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="406" y="69.192" font-size="18" fill="#183B49" font-weight="700">Read B</text>
+</g>
+<g id="ex8-cpuB0">
+<rect x="468" y="99" width="104" height="40" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="520" y="125.192" font-size="18" fill="#183B49" font-weight="700">Use B</text>
+</g>
+<polyline id="ex8-edge9" points="458,63 463,63 463,87 497,87 497,99" fill="none" stroke="#183B49" stroke-width="1.8" marker-end="url(#ex8end183B49)" stroke-linejoin="round"/>
+<g id="ex8-txt10">
+<text x="65" y="237.192" font-size="18" fill="#44636C" font-weight="700">I/O</text>
+</g>
+<g id="ex8-txt11">
+<text x="65" y="293.192" font-size="18" fill="#44636C" font-weight="700">Compute</text>
+</g>
+<polyline id="ex8-edge12" points="122,231 575,231" fill="none" stroke="#B9CAD0" stroke-width="1.4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline id="ex8-edge13" points="122,287 575,287" fill="none" stroke="#B9CAD0" stroke-width="1.4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<g id="ex8-ioA1">
+<rect x="126" y="211" width="104" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="178" y="237.192" font-size="18" fill="#183B49" font-weight="700">Read A</text>
+</g>
+<g id="ex8-cpuA1">
+<rect x="240" y="267" width="104" height="40" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="292" y="293.192" font-size="18" fill="#183B49" font-weight="700">Use A</text>
+</g>
+<polyline id="ex8-edge14" points="230,231 235,231 235,255 269,255 269,267" fill="none" stroke="#183B49" stroke-width="1.8" marker-end="url(#ex8end183B49)" stroke-linejoin="round"/>
+<g id="ex8-ioB1">
+<rect x="240" y="211" width="104" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="292" y="237.192" font-size="18" fill="#183B49" font-weight="700">Read B</text>
+</g>
+<g id="ex8-cpuB1">
+<rect x="354" y="267" width="104" height="40" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="406" y="293.192" font-size="18" fill="#183B49" font-weight="700">Use B</text>
+</g>
+<polyline id="ex8-edge15" points="344,231 349,231 349,255 383,255 383,267" fill="none" stroke="#183B49" stroke-width="1.8" marker-end="url(#ex8end183B49)" stroke-linejoin="round"/>
+<g id="ex8-txt16">
+<text x="292" y="189.192" font-size="18" fill="#006F66" font-weight="700">overlap</text>
+</g>
+<polyline id="ex8-edge17" points="240,206 240,198 344,198 344,206" fill="none" stroke="#006F66" stroke-width="2" stroke-linejoin="round"/>
+<polyline id="ex8-edge18" points="122,331 578,331" fill="none" stroke="#44636C" stroke-width="2" marker-end="url(#ex8end44636C)" stroke-linejoin="round"/>
+<g id="ex8-txt19">
+<text x="341" y="359.192" font-size="18" fill="#44636C" font-weight="400">Time  (schematic)</text>
+</g>
+</g>
+</svg>

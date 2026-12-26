@@ -1,0 +1,26 @@
+# Keep original papers, source images, and personal notes local.
+inbox/
+.venv/
+.figure-stage-*/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tiff
+*.pptx
+*.webp
+*.html
+!docs/index.html
+!docs/404.html
+!docs/assets/cover.png
+!docs/templates/*.pdf
+!docs/img/**/*.webp

@@ -1,0 +1,68 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cx9AAFBA}{HTML}{9AAFBA}
+\definecolor{cxB9CAD0}{HTML}{B9CAD0}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,326);
+% txt1
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (229,28) {\strut Start};
+% txt2
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (369,28) {\strut After load};
+% txt3
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (509,28) {\strut After copy};
+% txt4
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (78,79) {\strut Device};
+% slot00
+\path[draw=cx9AAFBA,line width=0.6bp,fill=cxFFFFFF] (166,53) rectangle (292,105);
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (229,79) {\strut -};
+% slot01
+\path[draw=cx9AAFBA,line width=0.6bp,fill=cxFFFFFF] (306,53) rectangle (432,105);
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (369,79) {\strut -};
+% slot02
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (446,53) rectangle (572,105);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (509,79) {\strut B};
+% txt5
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (78,145) {\strut DRAM};
+% slot10
+\path[draw=cx9AAFBA,line width=0.6bp,fill=cxFFFFFF] (166,119) rectangle (292,171);
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (229,145) {\strut -};
+% slot11
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (306,119) rectangle (432,171);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (369,145) {\strut B};
+% slot12
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (446,119) rectangle (572,171);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (509,145) {\strut B};
+% txt6
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (78,211) {\strut SSD};
+% slot20
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (166,185) rectangle (292,237);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (229,211) {\strut B};
+% slot21
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (306,185) rectangle (432,237);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (369,211) {\strut B};
+% slot22
+\path[draw=cx006F66,line width=0.8bp,fill=cxD6F3EB] (446,185) rectangle (572,237);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{9.2bp}{10.396bp}\selectfont}] at (509,211) {\strut B};
+% edge7
+\draw[draw=cxB9CAD0,line width=0.64bp] (20,256) -- (577,256);
+% symbol
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (29,277) rectangle (67,309);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (48,293) {\strut B};
+% txt8
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (164,293) {\strut Block present};
+% other
+\path[draw=cx9AAFBA,line width=0.84bp,fill=cxFFFFFF] (299,277) rectangle (337,309);
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (318,293) {\strut -};
+% txt9
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (439,293) {\strut No copy here};
+\end{tikzpicture}
+\end{document}

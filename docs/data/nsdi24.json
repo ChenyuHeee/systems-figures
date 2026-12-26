@@ -1,0 +1,31 @@
+{
+  "venue": "NSDI",
+  "year": 2024,
+  "papers": [
+    {
+      "key": "megascale",
+      "name": "MegaScale",
+      "title": "MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs",
+      "author": "Ziheng Jiang et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "训练 容错 GPU 负载异常",
+      "url": "https://www.usenix.org/conference/nsdi24/presentation/jiang-ziheng",
+      "pdf": "https://www.usenix.org/system/files/nsdi24-jiang-ziheng.pdf",
+      "pick": 5,
+      "figures": [
+        {
+          "n": 5,
+          "page": 7,
+          "title": "把异常检查画成可沿线读完的回路",
+          "type": "S",
+          "tags": [
+            "分区边界",
+            "反馈与状态",
+            "拓扑与副本"
+          ],
+          "note": "左侧集中放置驱动端的日志分析、检查与记录，右侧把执行器堆叠起来。停机检查、结果和心跳分成三条带动词的连线。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: 推荐论文或纠错
+description: 推荐架构图，或指出标题、图号、页码、画法解读中的问题
+title: "图集建议 · "
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: 论文标题、会议与年份
+      placeholder: "论文简称，会议名，年份"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 原文或本站条目链接
+      description: 请提供公开论文页、DOI 或原文 PDF 链接，无需上传论文或图片。
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: 图号与推荐理由或更正说明
+      placeholder: "例如 Fig. 4，实线画数据路径，虚线画调度路径。"
+    validations:
+      required: true

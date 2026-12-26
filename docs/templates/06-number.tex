@@ -1,0 +1,70 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cxB9CAD0}{HTML}{B9CAD0}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF0F5F6}{HTML}{F0F5F6}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,345);
+% client
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (37,15) rectangle (249,70);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (143,42.5) {\strut Client};
+% cache
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (37,145) rectangle (249,200);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (143,172.5) {\strut Cache};
+% store
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (37,275) rectangle (249,330);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (143,302.5) {\strut Store};
+% edge1
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (91,70) -- (91,145);
+% num2
+\path[draw=cx183B49,line width=0.4bp,fill=cx183B49] (61,106) circle [radius=5.4bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (61,106) {\strut 1};
+% edge3
+\draw[draw=cx006F66,line width=1.2bp,-{Triangle[length=4.4bp,width=4bp]}] (195,145) -- (195,70);
+% num4
+\path[draw=cx006F66,line width=0.4bp,fill=cx006F66] (225,106) circle [radius=5.4bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (225,106) {\strut 4};
+% edge5
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (91,200) -- (91,275);
+% num6
+\path[draw=cx183B49,line width=0.4bp,fill=cx183B49] (61,236) circle [radius=5.4bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (61,236) {\strut 2};
+% edge7
+\draw[draw=cx006F66,line width=1.2bp,-{Triangle[length=4.4bp,width=4bp]}] (195,275) -- (195,200);
+% num8
+\path[draw=cx006F66,line width=0.4bp,fill=cx006F66] (225,236) circle [radius=5.4bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (225,236) {\strut 3};
+% edge9
+\draw[draw=cxB9CAD0,line width=0.64bp] (283,18) -- (283,328);
+% txt10
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.8bp}{9.944bp}\selectfont}] at (434,41) {\strut Read miss};
+% num11
+\path[draw=cx183B49,line width=0.4bp,fill=cx183B49] (326,100) circle [radius=5.6bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (326,100) {\strut 1};
+% txt12
+\node[text=cx183B49,font={\sffamily\fontsize{8bp}{9.04bp}\selectfont}] at (464,100) {\strut Look up key k};
+% num13
+\path[draw=cx183B49,line width=0.4bp,fill=cx183B49] (326,161) circle [radius=5.6bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (326,161) {\strut 2};
+% txt14
+\node[text=cx183B49,font={\sffamily\fontsize{8bp}{9.04bp}\selectfont}] at (464,161) {\strut Fetch block B};
+% num15
+\path[draw=cx006F66,line width=0.4bp,fill=cx006F66] (326,222) circle [radius=5.6bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (326,222) {\strut 3};
+% txt16
+\node[text=cx183B49,font={\sffamily\fontsize{8bp}{9.04bp}\selectfont}] at (464,222) {\strut Fill the cache};
+% num17
+\path[draw=cx006F66,line width=0.4bp,fill=cx006F66] (326,283) circle [radius=5.6bp];
+\node[text=cxFFFFFF,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (326,283) {\strut 4};
+% txt18
+\node[text=cx183B49,font={\sffamily\fontsize{8bp}{9.04bp}\selectfont}] at (464,283) {\strut Reply with B};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "venue": "OSDI",
+  "year": 2018,
+  "papers": [
+    {
+      "key": "ray",
+      "name": "Ray",
+      "title": "Ray: A Distributed Framework for Emerging AI Applications",
+      "author": "Philipp Moritz et al.",
+      "topic": "分布式系统与网络",
+      "keywords": "调度 Actor 分布式计算 GCS",
+      "url": "https://www.usenix.org/conference/osdi18/presentation/moritz",
+      "pdf": "https://www.usenix.org/system/files/osdi18-moritz.pdf",
+      "pick": 5,
+      "figures": [
+        {
+          "n": 5,
+          "page": 7,
+          "title": "让全局状态占据独立的一行",
+          "type": "A",
+          "tags": [
+            "分层堆叠",
+            "拓扑与副本"
+          ],
+          "note": "最上面并列节点，局部调度器和对象存储在每个节点里重复。下方只画一次全局控制存储，表名在这个框内展开，旁边接入工具。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 349" width="600" height="349" role="img" aria-labelledby="ex1title">
+<title id="ex1title">缓存下沉前后</title>
+<defs>
+<marker id="ex1end006F66" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#006F66" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex1end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex1-txt1">
+<text x="148" y="29.224" font-size="21" fill="#183B49" font-weight="700">(a) Separate cache</text>
+</g>
+<g id="ex1-txt2">
+<text x="451" y="29.224" font-size="21" fill="#183B49" font-weight="700">(b) Integrated cache</text>
+</g>
+<polyline id="ex1-edge3" points="300,8 300,279" fill="none" stroke="#B9CAD0" stroke-width="1.7" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<g id="ex1-reader0">
+<rect x="24" y="48" width="190" height="38" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="119" y="73.88" font-size="20" fill="#183B49" font-weight="700">Client</text>
+</g>
+<g id="ex1-gw">
+<rect x="24" y="124" width="190" height="40" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="119" y="150.88" font-size="20" fill="#183B49" font-weight="700">Gateway</text>
+</g>
+<g id="ex1-ext">
+<rect x="24" y="204" width="190" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="119" y="230.88" font-size="20" fill="#183B49" font-weight="700">Cache</text>
+</g>
+<polyline id="ex1-edge4" points="119,86 119,124" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex1end183B49)" stroke-linejoin="round"/>
+<polyline id="ex1-edge5" points="119,164 119,204" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex1end183B49)" stroke-linejoin="round"/>
+<g id="ex1-txt6">
+<text x="161" y="190.192" font-size="18" fill="#A34620" font-weight="700">RPC 2</text>
+</g>
+<g id="ex1-txt7">
+<text x="161" y="111.192" font-size="18" fill="#44636C" font-weight="700">RPC 1</text>
+</g>
+<g id="ex1-txt8">
+<text x="159" y="278.192" font-size="18" fill="#44636C" font-weight="400">miss</text>
+</g>
+<g id="ex1-reader1">
+<rect x="324" y="48" width="190" height="38" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="419" y="73.88" font-size="20" fill="#183B49" font-weight="700">Client</text>
+</g>
+<g id="ex1-merged">
+<rect x="308" y="124" width="222" height="131" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+</g>
+<g id="ex1-txt9">
+<text x="419" y="150.88" font-size="20" fill="#183B49" font-weight="700">Gateway</text>
+</g>
+<g id="ex1-int">
+<rect x="324" y="204" width="190" height="40" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="419" y="230.88" font-size="20" fill="#183B49" font-weight="700">Cache</text>
+</g>
+<polyline id="ex1-edge10" points="419,86 419,124" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex1end183B49)" stroke-linejoin="round"/>
+<polyline id="ex1-edge11" points="419,162 419,204" fill="none" stroke="#006F66" stroke-width="2.45" marker-end="url(#ex1end006F66)" stroke-linejoin="round"/>
+<g id="ex1-txt12">
+<text x="456" y="190.192" font-size="18" fill="#006F66" font-weight="700">local</text>
+</g>
+<g id="ex1-txt13">
+<text x="461" y="111.192" font-size="18" fill="#44636C" font-weight="700">RPC 1</text>
+</g>
+<g id="ex1-txt14">
+<text x="459" y="278.192" font-size="18" fill="#44636C" font-weight="400">miss</text>
+</g>
+<g id="ex1-store">
+<rect x="24" y="294" width="552" height="42" fill="#183B49" stroke="#183B49" stroke-width="2.1"/>
+<text x="300" y="321.88" font-size="20" fill="#FFFFFF" font-weight="700">Shared backing store</text>
+</g>
+<polyline id="ex1-edge15" points="119,244 119,294" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex1end183B49)" stroke-linejoin="round"/>
+<polyline id="ex1-edge16" points="419,244 419,294" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex1end183B49)" stroke-linejoin="round"/>
+</g>
+</svg>

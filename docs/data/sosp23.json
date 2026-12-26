@@ -1,0 +1,33 @@
+{
+  "venue": "SOSP",
+  "year": 2023,
+  "papers": [
+    {
+      "key": "vllm",
+      "name": "vLLM",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "author": "Woosuk Kwon et al.",
+      "topic": "大模型与机器学习",
+      "keywords": "KV Cache LLM 推理 GPU 块表 PagedAttention",
+      "url": "https://doi.org/10.1145/3600006.3613165",
+      "pdf": "https://web.stanford.edu/class/cs240/readings/vllm.pdf",
+      "pick": 4,
+      "doi": "10.1145/3600006.3613165",
+      "info": "本例以 Stanford 收录的 arXiv:2309.06180v1 为图号和页码依据。正式会议版本请参见论文条目。",
+      "infoUrl": "https://doi.org/10.1145/3600006.3613165",
+      "figures": [
+        {
+          "n": 4,
+          "page": 5,
+          "title": "从调度器分出管理和执行两支",
+          "type": "A",
+          "tags": [
+            "分区边界",
+            "拓扑与副本"
+          ],
+          "note": "左侧把块表、CPU 和 GPU 分配器收在同一支，右侧按固定轮廓重复工作节点。顺着调度器的出边读，能区分谁决定分配、谁执行计算。"
+        }
+      ]
+    }
+  ]
+}

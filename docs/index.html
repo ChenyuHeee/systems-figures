@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f7f6">
+  <meta name="description" content="按会议、论文、图类与画法查找系统论文中的架构图。逐图中文笔记、跨会议对读、可编辑的 draw.io 与 TikZ 练习。">
+  <meta property="og:title" content="系统论文架构图鉴 · Systems Figures">
+  <meta property="og:description" content="从 FAST、OSDI、SOSP、NSDI 与 USENIX ATC 论文里，学习布局、层次、时序和路径的画法。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chenyuheee.github.io/systems-figures/assets/cover.png">
+  <meta property="og:url" content="https://chenyuheee.github.io/systems-figures/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>系统论文架构图鉴 · Systems Figures</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://chenyuheee.github.io/systems-figures/">
+  <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="head">
+    <div class="container top">
+      <a href="#/" class="brand" aria-label="系统论文架构图鉴，回到首页"><img src="./assets/mark.svg" width="34" height="34" alt="">Systems Figures</a>
+      <nav aria-label="内容导航">
+        <a href="#/" data-nav="atlas">图集</a>
+        <a href="#/papers" data-nav="papers">论文目录</a>
+        <a href="#/lessons" data-nav="lessons">画法与模板</a>
+        <a href="#/pairs" data-nav="pairs">跨会对读</a>
+      </nav>
+      <div class="utilities">
+        <a href="#/saved" class="top-action" data-nav="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4Z"/></svg>收藏 <span id="fav-count">0</span></a>
+        <a href="https://github.com/ChenyuHeee/systems-figures" class="top-action github" aria-label="在 GitHub 查看仓库" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.15c-3.19.68-3.87-1.35-3.87-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.01 1.76 2.67 1.25 3.32.96.1-.74.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.17a10.92 10.92 0 0 1 5.74 0c2.19-1.48 3.16-1.17 3.16-1.17.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.15c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg><span>GitHub ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <div class="loading"><h1>系统论文架构图鉴</h1><div class="pulse">正在读取论文目录…</div></div>
+    <noscript>按画法检索、对比和收藏需要浏览器开启 JavaScript。可以在仓库的 docs/data 目录查看原始目录。</noscript>
+  </main>
+  <footer class="container site-foot">
+    <div class="foot-nav">
+      <a href="#/about">收录说明</a><button data-do="import">本机载入原图</button>
+      <a href="https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml" target="_blank" rel="noopener noreferrer">推荐论文 ↗</a>
+      <a href="https://github.com/ChenyuHeee/systems-figures" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <p class="notice">本站论文图片仅供学习，版权归原作者所有。如有侵权，请<a href="https://github.com/ChenyuHeee/systems-figures/issues/new?template=copyright.yml" target="_blank" rel="noopener noreferrer">联系删除</a>。</p>
+  </footer>
+  <div id="tray" hidden></div>
+  <button data-do="top" id="top" class="square" aria-label="返回顶部" hidden>↑</button>
+  <dialog id="viewer" aria-label="读图"></dialog>
+  <dialog id="importer" aria-label="本机载入原图"></dialog>
+  <div role="status" aria-live="polite" class="toast" hidden></div>
+</body>
+</html>

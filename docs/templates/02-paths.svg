@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265" width="600" height="265" role="img" aria-labelledby="ex2title">
+<title id="ex2title">控制器与读路径</title>
+<defs>
+<marker id="ex2end006F66" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#006F66" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex2end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+<marker id="ex2endA34620" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#A34620" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex2-ctrl">
+<rect x="190" y="14" width="220" height="52" fill="#FBE8D8" stroke="#A34620" stroke-width="2.1"/>
+<text x="300" y="46.88" font-size="20" fill="#183B49" font-weight="700">Policy controller</text>
+</g>
+<g id="ex2-r">
+<rect x="12" y="124" width="134" height="70" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="79" y="166.224" font-size="21" fill="#183B49" font-weight="700">Client</text>
+</g>
+<g id="ex2-cache">
+<rect x="230" y="124" width="140" height="70" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="300" y="166.224" font-size="21" fill="#183B49" font-weight="700">Cache</text>
+</g>
+<g id="ex2-s">
+<rect x="454" y="124" width="134" height="70" fill="#F0F5F6" stroke="#44636C" stroke-width="2.1"/>
+<text x="521" y="166.224" font-size="21" fill="#183B49" font-weight="700">Store</text>
+</g>
+<polyline id="ex2-edge1" points="300,66 300,124" fill="none" stroke="#A34620" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ex2endA34620)" stroke-linejoin="round"/>
+<g id="ex2-txt2">
+<text x="341" y="100.536" font-size="19" fill="#A34620" font-weight="700">quota</text>
+</g>
+<polyline id="ex2-edge3" points="146,140 230,140" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex2end183B49)" stroke-linejoin="round"/>
+<g id="ex2-txt4">
+<text x="188" y="128.192" font-size="18" fill="#183B49" font-weight="400">read</text>
+</g>
+<polyline id="ex2-edge5" points="230,179 146,179" fill="none" stroke="#006F66" stroke-width="3.4" marker-end="url(#ex2end006F66)" stroke-linejoin="round"/>
+<g id="ex2-txt6">
+<text x="188" y="202.192" font-size="18" fill="#006F66" font-weight="700">data</text>
+</g>
+<polyline id="ex2-edge7" points="370,140 454,140" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex2end183B49)" stroke-linejoin="round"/>
+<g id="ex2-txt8">
+<text x="412" y="128.192" font-size="18" fill="#183B49" font-weight="400">miss</text>
+</g>
+<polyline id="ex2-edge9" points="454,179 370,179" fill="none" stroke="#006F66" stroke-width="3.4" marker-end="url(#ex2end006F66)" stroke-linejoin="round"/>
+<g id="ex2-txt10">
+<text x="412" y="202.192" font-size="18" fill="#006F66" font-weight="700">data</text>
+</g>
+<polyline id="ex2-edge11" points="44,239 95,239" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex2end183B49)" stroke-linejoin="round"/>
+<g id="ex2-txt12">
+<text x="136" y="245.192" font-size="18" fill="#183B49" font-weight="400">Read</text>
+</g>
+<polyline id="ex2-edge13" points="211,239 262,239" fill="none" stroke="#006F66" stroke-width="3.4" marker-end="url(#ex2end006F66)" stroke-linejoin="round"/>
+<g id="ex2-txt14">
+<text x="302" y="245.192" font-size="18" fill="#006F66" font-weight="700">Data</text>
+</g>
+<polyline id="ex2-edge15" points="376,239 427,239" fill="none" stroke="#A34620" stroke-width="2.45" stroke-dasharray="7 5" marker-end="url(#ex2endA34620)" stroke-linejoin="round"/>
+<g id="ex2-txt16">
+<text x="495" y="245.192" font-size="18" fill="#A34620" font-weight="700">Control</text>
+</g>
+</g>
+</svg>

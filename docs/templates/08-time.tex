@@ -1,0 +1,78 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cxB9CAD0}{HTML}{B9CAD0}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF0F5F6}{HTML}{F0F5F6}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,369);
+% txt1
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (124,20) {\strut (a) On demand};
+% txt2
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (127,188) {\strut (b) With prefetch};
+% edge3
+\draw[draw=cxB9CAD0,line width=0.64bp] (14,157) -- (585,157);
+% txt4
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (65,63) {\strut I/O};
+% txt5
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (65,119) {\strut Compute};
+% edge6
+\draw[draw=cxB9CAD0,line width=0.56bp,dash pattern=on 2.8bp off 2bp] (122,63) -- (575,63);
+% edge7
+\draw[draw=cxB9CAD0,line width=0.56bp,dash pattern=on 2.8bp off 2bp] (122,119) -- (575,119);
+% ioA0
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (126,43) rectangle (230,83);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (178,63) {\strut Read A};
+% cpuA0
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (240,99) rectangle (344,139);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (292,119) {\strut Use A};
+% edge8
+\draw[draw=cx183B49,line width=0.72bp,-{Triangle[length=4.4bp,width=4bp]}] (230,63) -- (235,63) -- (235,87) -- (269,87) -- (269,99);
+% ioB0
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (354,43) rectangle (458,83);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (406,63) {\strut Read B};
+% cpuB0
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (468,99) rectangle (572,139);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (520,119) {\strut Use B};
+% edge9
+\draw[draw=cx183B49,line width=0.72bp,-{Triangle[length=4.4bp,width=4bp]}] (458,63) -- (463,63) -- (463,87) -- (497,87) -- (497,99);
+% txt10
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (65,231) {\strut I/O};
+% txt11
+\node[text=cx44636C,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (65,287) {\strut Compute};
+% edge12
+\draw[draw=cxB9CAD0,line width=0.56bp,dash pattern=on 2.8bp off 2bp] (122,231) -- (575,231);
+% edge13
+\draw[draw=cxB9CAD0,line width=0.56bp,dash pattern=on 2.8bp off 2bp] (122,287) -- (575,287);
+% ioA1
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (126,211) rectangle (230,251);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (178,231) {\strut Read A};
+% cpuA1
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (240,267) rectangle (344,307);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (292,287) {\strut Use A};
+% edge14
+\draw[draw=cx183B49,line width=0.72bp,-{Triangle[length=4.4bp,width=4bp]}] (230,231) -- (235,231) -- (235,255) -- (269,255) -- (269,267);
+% ioB1
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (240,211) rectangle (344,251);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (292,231) {\strut Read B};
+% cpuB1
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (354,267) rectangle (458,307);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (406,287) {\strut Use B};
+% edge15
+\draw[draw=cx183B49,line width=0.72bp,-{Triangle[length=4.4bp,width=4bp]}] (344,231) -- (349,231) -- (349,255) -- (383,255) -- (383,267);
+% txt16
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (292,183) {\strut overlap};
+% edge17
+\draw[draw=cx006F66,line width=0.8bp] (240,206) -- (240,198) -- (344,198) -- (344,206);
+% edge18
+\draw[draw=cx44636C,line width=0.8bp,-{Triangle[length=4.4bp,width=4bp]}] (122,331) -- (578,331);
+% txt19
+\node[text=cx44636C,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (341,353) {\strut Time  (schematic)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,61 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cxA34620}{HTML}{A34620}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF0F5F6}{HTML}{F0F5F6}
+\definecolor{cxFBE8D8}{HTML}{FBE8D8}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,265);
+% ctrl
+\path[draw=cxA34620,line width=0.84bp,fill=cxFBE8D8] (190,14) rectangle (410,66);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (300,40) {\strut Policy controller};
+% r
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (12,124) rectangle (146,194);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (79,159) {\strut Client};
+% cache
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (230,124) rectangle (370,194);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (300,159) {\strut Cache};
+% s
+\path[draw=cx44636C,line width=0.84bp,fill=cxF0F5F6] (454,124) rectangle (588,194);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (521,159) {\strut Store};
+% edge1
+\draw[draw=cxA34620,line width=1bp,dash pattern=on 2.8bp off 2bp,-{Triangle[length=4.4bp,width=4bp]}] (300,66) -- (300,124);
+% txt2
+\node[text=cxA34620,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (341,94) {\strut quota};
+% edge3
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (146,140) -- (230,140);
+% txt4
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (188,122) {\strut read};
+% edge5
+\draw[draw=cx006F66,line width=1.36bp,-{Triangle[length=4.4bp,width=4bp]}] (230,179) -- (146,179);
+% txt6
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (188,196) {\strut data};
+% edge7
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (370,140) -- (454,140);
+% txt8
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (412,122) {\strut miss};
+% edge9
+\draw[draw=cx006F66,line width=1.36bp,-{Triangle[length=4.4bp,width=4bp]}] (454,179) -- (370,179);
+% txt10
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (412,196) {\strut data};
+% edge11
+\draw[draw=cx183B49,line width=0.98bp,-{Triangle[length=4.4bp,width=4bp]}] (44,239) -- (95,239);
+% txt12
+\node[text=cx183B49,font={\sffamily\fontsize{7.2bp}{8.136bp}\selectfont}] at (136,239) {\strut Read};
+% edge13
+\draw[draw=cx006F66,line width=1.36bp,-{Triangle[length=4.4bp,width=4bp]}] (211,239) -- (262,239);
+% txt14
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (302,239) {\strut Data};
+% edge15
+\draw[draw=cxA34620,line width=0.98bp,dash pattern=on 2.8bp off 2bp,-{Triangle[length=4.4bp,width=4bp]}] (376,239) -- (427,239);
+% txt16
+\node[text=cxA34620,font={\sffamily\bfseries\fontsize{7.2bp}{8.136bp}\selectfont}] at (495,239) {\strut Control};
+\end{tikzpicture}
+\end{document}

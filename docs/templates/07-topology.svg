@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 315" width="600" height="315" role="img" aria-labelledby="ex7title">
+<title id="ex7title">分片集群与节点剖面</title>
+<defs>
+<marker id="ex7end183B49" viewBox="0 0 11 10" markerWidth="11" markerHeight="10" refX="10.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#183B49" d="M0,0 L11,5 L0,10 Z"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g id="ex7-r">
+<rect x="187" y="12" width="226" height="77" fill="#183B49" stroke="#183B49" stroke-width="2.1"/>
+</g>
+<g id="ex7-txt1">
+<text x="300" y="42.224" font-size="21" fill="#FFFFFF" font-weight="700">Shard router</text>
+</g>
+<g id="ex7-txt2">
+<text x="300" y="72.192" font-size="18" fill="#FFFFFF" font-weight="400">hash(key) mod 3</text>
+</g>
+<g id="ex7-shard0">
+<rect x="11" y="138" width="184" height="164" fill="#F7FAFB" stroke="#9AAFBA" stroke-width="1.85"/>
+</g>
+<g id="ex7-txt3">
+<text x="103" y="173.224" font-size="21" fill="#183B49" font-weight="700">Shard A</text>
+</g>
+<g id="ex7-aIndex">
+<rect x="25" y="192" width="156" height="42" fill="#FFFFFF" stroke="#183B49" stroke-width="2.1"/>
+<text x="103" y="219.536" font-size="19" fill="#183B49" font-weight="700">Index</text>
+</g>
+<g id="ex7-aCache">
+<rect x="25" y="246" width="156" height="42" fill="#D6F3EB" stroke="#006F66" stroke-width="2.1"/>
+<text x="103" y="273.536" font-size="19" fill="#183B49" font-weight="700">Read cache</text>
+</g>
+<polyline id="ex7-edge4" points="187,50 103,50 103,138" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex7end183B49)" stroke-linejoin="round"/>
+<g id="ex7-txt5">
+<text x="127" y="125.192" font-size="18" fill="#006F66" font-weight="700">0</text>
+</g>
+<g id="ex7-shard1">
+<rect x="208" y="138" width="184" height="164" fill="#F0F5F6" stroke="#44636C" stroke-width="1.85"/>
+</g>
+<g id="ex7-txt6">
+<text x="300" y="173.224" font-size="21" fill="#183B49" font-weight="700">Shard B</text>
+</g>
+<g id="ex7-txt7">
+<text x="300" y="229.192" font-size="18" fill="#44636C" font-weight="400">Same layout</text>
+</g>
+<g id="ex7-txt8">
+<text x="300" y="254.192" font-size="18" fill="#44636C" font-weight="400">as shard A</text>
+</g>
+<polyline id="ex7-edge9" points="300,89 300,138" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex7end183B49)" stroke-linejoin="round"/>
+<g id="ex7-txt10">
+<text x="324" y="125.192" font-size="18" fill="#006F66" font-weight="700">1</text>
+</g>
+<g id="ex7-shard2">
+<rect x="405" y="138" width="184" height="164" fill="#F0F5F6" stroke="#44636C" stroke-width="1.85"/>
+</g>
+<g id="ex7-txt11">
+<text x="497" y="173.224" font-size="21" fill="#183B49" font-weight="700">Shard C</text>
+</g>
+<g id="ex7-txt12">
+<text x="497" y="229.192" font-size="18" fill="#44636C" font-weight="400">Same layout</text>
+</g>
+<g id="ex7-txt13">
+<text x="497" y="254.192" font-size="18" fill="#44636C" font-weight="400">as shard A</text>
+</g>
+<polyline id="ex7-edge14" points="413,50 497,50 497,138" fill="none" stroke="#183B49" stroke-width="2.45" marker-end="url(#ex7end183B49)" stroke-linejoin="round"/>
+<g id="ex7-txt15">
+<text x="521" y="125.192" font-size="18" fill="#006F66" font-weight="700">2</text>
+</g>
+</g>
+</svg>

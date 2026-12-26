@@ -1,0 +1,67 @@
+% Original example. Compile with pdflatex. Native width: 240 bp (3.33 inches).
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta}
+\definecolor{cx006F66}{HTML}{006F66}
+\definecolor{cx183B49}{HTML}{183B49}
+\definecolor{cx44636C}{HTML}{44636C}
+\definecolor{cx9AAFBA}{HTML}{9AAFBA}
+\definecolor{cxD6F3EB}{HTML}{D6F3EB}
+\definecolor{cxF7FAFB}{HTML}{F7FAFB}
+\definecolor{cxFFFFFF}{HTML}{FFFFFF}
+\begin{document}
+\begin{tikzpicture}[x=.4bp,y=-.4bp,inner sep=0pt,outer sep=0pt,line join=round]
+\path[use as bounding box] (0,0) rectangle (600,316);
+% node
+\path[draw=cx9AAFBA,line width=0.84bp,fill=cxF7FAFB] (16,14) rectangle (220,302);
+% txt1
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (118,40) {\strut Cache node};
+% txt2
+\node[text=cx44636C,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (118,81) {\strut Directory};
+% entry0
+\path[draw=cx183B49,line width=0.56bp,fill=cxFFFFFF] (35,104) rectangle (201,144);
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (118,124) {\strut Entry 0};
+% entry1
+\path[draw=cx183B49,line width=0.56bp,fill=cxFFFFFF] (35,149) rectangle (201,189);
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (118,169) {\strut Entry 1};
+% entry2
+\path[draw=cx006F66,line width=0.92bp,fill=cxD6F3EB] (35,194) rectangle (201,234);
+\node[text=cx183B49,font={\sffamily\bfseries\fontsize{7.6bp}{8.588bp}\selectfont}] at (118,214) {\strut Entry 2};
+% entry3
+\path[draw=cx183B49,line width=0.56bp,fill=cxFFFFFF] (35,239) rectangle (201,279);
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (118,259) {\strut Entry 3};
+% detail
+\path[draw=cx006F66,line width=0.84bp,fill=cxD6F3EB] (308,39) rectangle (584,278);
+% txt3
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{8.4bp}{9.492bp}\selectfont}] at (446,67) {\strut Entry 2};
+% field0
+\path[draw=cx183B49,line width=0.6bp,fill=cxFFFFFF] (328,95) rectangle (564,145);
+% edge4
+\draw[draw=cx9AAFBA,line width=0.56bp] (445,95) -- (445,145);
+% txt5
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (386,120) {\strut Key};
+% txt6
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (505,120) {\strut k42};
+% field1
+\path[draw=cx183B49,line width=0.6bp,fill=cxFFFFFF] (328,150) rectangle (564,200);
+% edge7
+\draw[draw=cx9AAFBA,line width=0.56bp] (445,150) -- (445,200);
+% txt8
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (386,175) {\strut Slot};
+% txt9
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (505,175) {\strut 17};
+% field2
+\path[draw=cx183B49,line width=0.6bp,fill=cxFFFFFF] (328,205) rectangle (564,255);
+% edge10
+\draw[draw=cx9AAFBA,line width=0.56bp] (445,205) -- (445,255);
+% txt11
+\node[text=cx183B49,font={\sffamily\fontsize{7.6bp}{8.588bp}\selectfont}] at (386,230) {\strut Valid};
+% txt12
+\node[text=cx006F66,font={\sffamily\bfseries\fontsize{8bp}{9.04bp}\selectfont}] at (505,230) {\strut 1};
+% edge13
+\draw[draw=cx006F66,line width=0.74bp,dash pattern=on 2.8bp off 2bp] (201,194) -- (308,39);
+% edge14
+\draw[draw=cx006F66,line width=0.74bp,dash pattern=on 2.8bp off 2bp] (201,234) -- (308,278);
+\end{tikzpicture}
+\end{document}

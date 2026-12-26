@@ -1,0 +1,31 @@
+{
+  "venue": "NSDI",
+  "year": 2021,
+  "papers": [
+    {
+      "key": "switchml",
+      "name": "SwitchML",
+      "title": "Scaling Distributed Machine Learning with In-Network Aggregation",
+      "author": "Amedeo Sapio et al.",
+      "topic": "分布式系统与网络",
+      "keywords": "网络内聚合 交换机 分布式训练",
+      "url": "https://www.usenix.org/conference/nsdi21/presentation/sapio",
+      "pdf": "https://www.usenix.org/system/files/nsdi21-sapio.pdf",
+      "pick": 1,
+      "figures": [
+        {
+          "n": 1,
+          "page": 5,
+          "title": "让同一交换机在三帧中保持位置",
+          "type": "T",
+          "tags": [
+            "时序泳道",
+            "网格与条带",
+            "步骤编号"
+          ],
+          "note": "前两帧固定两端的块槽和中央交换机，深浅色块表示不同分片，斜切色块表示聚合结果。最后一帧只保留已经聚合的结果。"
+        }
+      ]
+    }
+  ]
+}
