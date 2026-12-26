@@ -3,6 +3,7 @@
     "fast26",
     "osdi26",
     "sosp26",
+    "nsdi26",
     "sosp03",
     "sosp19",
     "sosp23",
@@ -15,80 +16,140 @@
   ],
   "featured": [
     "fast26-solidattention/3",
+    "nsdi26-zipllm/8",
     "osdi26-kareus/4",
+    "nsdi26-themis-hbm/8",
     "sosp26-linux-agx/10",
     "atc25-kvcache/11",
+    "nsdi26-mortise/9",
     "osdi26-trainmover/3",
+    "nsdi26-unum/14",
     "sosp26-starfishos/3",
+    "nsdi26-xll/3",
     "fast26-localstorage/2",
+    "nsdi26-slate/18",
     "osdi26-dvla/11",
     "sosp26-streamep/8",
+    "nsdi26-syncwise/7",
     "sosp19-pipedream/4",
+    "nsdi26-frcc/5",
     "osdi26-dgc/4",
+    "nsdi26-rollpacker/6",
     "sosp26-gaze/7",
+    "nsdi26-symi/10",
     "fast26-cacheslide/10",
     "osdi26-asi/15",
+    "nsdi26-cceval/8",
     "sosp26-qprof/11",
+    "nsdi26-medley/7",
     "sosp23-vllm/2",
+    "nsdi26-symphony/5",
     "osdi26-smarttalk/5",
+    "nsdi26-planetserve/12",
     "sosp26-janus/2",
     "fast26-mlsdisk/5",
+    "nsdi26-di-ps/3",
     "osdi26-uccl-tran/12",
+    "nsdi26-ladr/4",
     "osdi24-distserve/10",
+    "nsdi26-burst/5",
     "sosp26-lmtracer/11",
+    "nsdi26-law/24",
     "osdi26-spice/8",
     "fast26-hats/9",
+    "nsdi26-sonic-dash/3",
     "sosp26-skillvm/9",
+    "nsdi26-blade/5",
     "osdi26-dvla/6",
+    "nsdi26-expresssfu/13",
     "nsdi24-megascale/7",
+    "nsdi26-fast-alltoallv/11",
     "sosp26-meshrt/8",
     "osdi26-seer/4",
+    "nsdi26-muview/10",
     "sosp23-vllm/4",
+    "nsdi26-checkmate/12",
     "sosp26-ddb/8",
+    "nsdi26-janus/5",
     "osdi26-diting/12",
+    "nsdi26-skyline/11",
     "sosp19-pipedream/15",
     "sosp26-tensordex/8",
+    "nsdi26-remembrall/10",
     "osdi26-muusb/8",
+    "nsdi26-octopus/7",
     "osdi24-llumnix/15",
+    "nsdi26-droidspeak/9",
     "sosp26-mcon/10",
+    "nsdi26-falconfs/11",
     "osdi26-oxbow/11",
     "fast26-cacheslide/13",
+    "nsdi26-fest/7",
     "sosp26-diflow/8",
+    "nsdi26-expresssfu/7",
     "osdi26-asi/2",
+    "nsdi26-fractal/4",
     "osdi18-ray/6",
+    "nsdi26-distvs/6",
     "sosp26-gaze/15",
     "osdi26-ambulance/6",
+    "nsdi26-fenix/6",
     "fast26-aiturbo/19",
+    "nsdi26-starfish/8",
     "sosp26-tensorhub/2",
+    "nsdi26-turbotest/5",
     "osdi26-lifeline/17",
+    "nsdi26-wormhole/4",
     "sosp03-gfs/3",
     "sosp26-skillvm/12",
+    "nsdi26-wasabi/8",
     "osdi26-infinidefrag/16",
+    "nsdi26-muxtune/10",
     "fast26-tapeobs/2",
+    "nsdi26-hyperedge/6",
     "sosp26-meld/3",
+    "nsdi26-forestcoll/13",
     "osdi26-trainmover/15",
     "osdi24-llumnix/6",
+    "nsdi26-flexllm/9",
     "sosp26-janus/10",
+    "nsdi26-wasabi/11",
     "osdi26-quota-marketplace/8",
+    "nsdi26-operators/2",
     "nsdi21-switchml/6",
+    "nsdi26-bifrost/2",
     "osdi26-nixie/4",
     "sosp26-probefs/4",
+    "nsdi26-ufa/9",
     "fast26-localstorage/5",
+    "nsdi26-rssi-compression/7",
     "osdi26-flowann/15",
+    "nsdi26-ava/2",
     "sosp26-rpcshield/3",
+    "nsdi26-nysernet/6",
     "fast26-aiturbo/8",
     "osdi26-neuro-symbolic-proof-search/4",
+    "nsdi26-r-tcp/19",
     "sosp26-borges/3",
+    "nsdi26-sketchpipe/4",
     "fast26-acos/6",
+    "nsdi26-s2sim/2",
     "osdi26-writeguards/7",
+    "nsdi26-azeem/1",
     "sosp26-xtra/8",
     "osdi18-ray/3",
+    "nsdi26-sandook/7",
     "osdi26-m3u/3",
+    "nsdi26-eroica/9",
     "sosp26-tensordex/16",
+    "nsdi26-mae/20",
     "fast26-cacheslide/14",
+    "nsdi26-fastserve/4",
     "osdi26-kareus/3",
     "sosp26-wavel/11",
+    "nsdi26-servegen/20",
     "fast26-adacheck/10",
+    "nsdi26-keepon/5",
     "osdi26-powersight/13",
     "nsdi18-netchain/4",
     "sosp23-vllm/16",
@@ -586,6 +647,408 @@
       "b": "sosp26-linux-agx/16",
       "label": "热图留白",
       "question": "核对色条、行基线和空白格。LLM-42 的空白和 Linux AGX 标成 +0% 的单元格含义相同吗？给自己的实验画热图时，如何标出未测的组合？"
+    },
+    {
+      "a": "nsdi26-blade/5",
+      "b": "nsdi26-unum/14",
+      "label": "极端分位",
+      "question": "BLADE 把高分位沿纵轴向下展开，UNUM 用点标均值、线段终点标第九十五百分位。想查最慢万分之一的等待门槛，哪幅图还能读出？"
+    },
+    {
+      "a": "nsdi26-muview/10",
+      "b": "nsdi26-blade/30",
+      "label": "采样间隔",
+      "question": "先在 μView 的秒级和分钟级观测中找出先变化的指标，再看 BLADE 毫秒时间线里的多次发送。如果每秒只记一个均值，哪些先后关系会消失？"
+    },
+    {
+      "a": "nsdi26-policycache/12",
+      "b": "sosp26-streamep/13",
+      "label": "横轴方向",
+      "question": "PolicyCache 的时延刻度由大到小，StreamEP 把吞吐放在横轴。分别画出改善方向，再解释为什么同样的右移对应两种物理量。"
+    },
+    {
+      "a": "nsdi26-symi/10",
+      "b": "nsdi26-unum/20",
+      "label": "放大窗口",
+      "question": "SYMI 从完整轨迹连续放大两次，UNUM 选出表现差异很大的两个时段。哪一种保留了事件出现的频率？怎样补一个小窗让另一张也能读出频率？"
+    },
+    {
+      "a": "nsdi26-fastserve/13",
+      "b": "nsdi26-fastserve/12",
+      "label": "达标吞吐",
+      "question": "在左侧选定一个延迟预算，从达标率的水平线向下读到达率。换到右侧的尾延迟曲线，要画哪一条水平线才能核对这个交点？"
+    },
+    {
+      "a": "nsdi26-policycache/18",
+      "b": "sosp26-rpcshield/3",
+      "label": "阴影含义",
+      "question": "先找两张图中阴影的上下边界。PolicyCache 画链路容量，另一张图画耗时的四分位范围。哪种情况下色带变宽才表示波动增大？"
+    },
+    {
+      "a": "nsdi26-keepon/7",
+      "b": "nsdi26-keepon/26",
+      "label": "孤立尖峰",
+      "question": "先在时钟周期曲线里挑一次尖峰，判断旁边的密度图还能留下哪些信息。换到三行逐包延迟，怎样确认尖峰是否落在同一批包上？"
+    },
+    {
+      "a": "nsdi26-rasc/1",
+      "b": "nsdi26-splidt/11",
+      "label": "长短时间尺度",
+      "question": "两组累计分布的耗时都跨越很大范围。找出 RASC 的断轴位置，再看 SPLIDT 的对数刻度。如果关心两个典型耗时相差多少倍，分别应该怎样读数？"
+    },
+    {
+      "a": "nsdi26-morphe/13",
+      "b": "nsdi26-morphe/16",
+      "label": "指标与样例",
+      "question": "先找四项画质得分各自的改善方向，再从两张同场景对照图中指出面部或衣服的变化。单帧能回答什么？要证明跨丢包率的稳定性还需要什么？"
+    },
+    {
+      "a": "nsdi26-droidspeak/9",
+      "b": "nsdi26-checkmate/2",
+      "label": "预计与实测",
+      "question": "第一张图的载入和重算条带给出排程，另一图标有真实的持续秒数。先圈出能重叠的片段，再分辨哪张可以直接计算一次迭代节省的时间。"
+    },
+    {
+      "a": "nsdi26-checkmate/11",
+      "b": "nsdi26-checkmate/12",
+      "label": "决策分界",
+      "question": "第一张图按设备数和故障率分出多条节省曲线，第二张图改成分区。各选一个横坐标，哪张能回答具体省了多少？哪张更便于决定何时切换方案？"
+    },
+    {
+      "a": "nsdi26-falconfs/11",
+      "b": "nsdi26-oscar/10",
+      "label": "均值与尾部",
+      "question": "FalconFS 在均值柱上方放红色分位点，OSCAR 把深浅两层柱叠在一起。挑一组尾部与均值差异大的数据，哪种画法便于看差值？哪种更便于看倍数？"
+    },
+    {
+      "a": "nsdi26-zooroute/27",
+      "b": "nsdi26-keepon/12",
+      "label": "双轴与分面",
+      "question": "ZooRoute 在一张箱线图里混用微秒和毫秒，KeepON 用两幅各有刻度的箱线图。遮住纵轴读一遍，再把量纲统一，哪些肉眼判断会改变？"
+    },
+    {
+      "a": "nsdi26-di-ps/8",
+      "b": "nsdi26-xo/10",
+      "label": "堆叠面积",
+      "question": "一图展示多天的加速器容量，另一图展示服务器连接离开前后几十秒的负载。挑一个位于中间的色层，如何区分自身增减和下层变化带来的整体位移？"
+    },
+    {
+      "a": "nsdi26-cachecatalyst/4",
+      "b": "nsdi26-cachecatalyst/9",
+      "label": "绝对改善",
+      "question": "同一批页面按少了多少次往返和相对改善绘制，分位排序可能改变。再看多指标箱线图，比较页面快了多少时需要保留哪个原始基数？"
+    },
+    {
+      "a": "nsdi26-bifrost/20",
+      "b": "nsdi26-bifrost/21",
+      "label": "观测口径",
+      "question": "Redis 与 Nginx 两套实验都报告平均延迟、尾延迟与请求速率。先核对丢包率范围和刻度间隔，再选两项共同的工作点比较。"
+    },
+    {
+      "a": "nsdi26-slowpoke/9",
+      "b": "nsdi26-r-tcp/19",
+      "label": "误差的来源",
+      "question": "Slowpoke 用小提琴图比较不同调用结构，R-TCP 用热图标出参数网格，灰格没有测得误差。哪张能看同类实验的分散程度？哪张能定位让误差变大的参数组合？"
+    },
+    {
+      "a": "nsdi26-count-based-abstractions/1",
+      "b": "nsdi26-jitserve/5",
+      "label": "分位带",
+      "question": "左图的线给平均验证耗时，色带标到第九十五百分位。右图的估计结果带覆盖第五到第九十五百分位。如果只保留均值附近的线，会漏读哪些风险？"
+    },
+    {
+      "a": "nsdi26-fest/7",
+      "b": "nsdi26-netnomos/1",
+      "label": "集合交集",
+      "question": "维恩图能突出概念边界，交集图能标出多组对象共同出现的数量。试着把前者换成后者，要先补哪些计数才能画出对应的横条？"
+    },
+    {
+      "a": "nsdi26-pipemorph/6",
+      "b": "nsdi26-pipemorph/9",
+      "label": "嵌入细节",
+      "question": "同样从流水线时间表拉出局部窗口，第一张展开等待发生在哪条执行流，第二张补了相同工作量的耗时。哪组对照最能说明消除等待后仍可能变慢？"
+    },
+    {
+      "a": "nsdi26-turbotest/2",
+      "b": "nsdi26-turbotest/5",
+      "label": "次数与成本",
+      "question": "左图把测速次数和流量的份额背靠背摆放，右图按速率和往返时间拆解节省量。哪一档的次数少却更费流量？如何从另一张里判断该档的差额来自哪些网络条件？"
+    },
+    {
+      "a": "nsdi26-rollpacker/16",
+      "b": "nsdi26-falconfs/13",
+      "label": "倍数的分母",
+      "question": "RollPacker 的柱顶倍数都以第一档设备数的基线为参照，FalconFS 在每组重新归一化。想读出 128 卡上两种方案的相对速度，该用哪两个数相除？"
+    },
+    {
+      "a": "nsdi26-geminet/18",
+      "b": "nsdi26-geminet/19",
+      "label": "训练用量",
+      "question": "两图的横轴、颜色和纵轴范围几乎一样。固定一个分区数，对读只用一组和用全部分区训练的结果。为什么必须把训练用量写进图题？"
+    },
+    {
+      "a": "nsdi26-syncwise/9",
+      "b": "nsdi26-syncwise/10",
+      "label": "误差上限",
+      "question": "在第一张图上找到误差门槛内的样本占比。换到第二张图，哪些同步间隔还能保证观测到的最大误差也在门槛以内？"
+    },
+    {
+      "a": "nsdi26-flare/7",
+      "b": "nsdi26-eroica/22",
+      "label": "轨迹简化",
+      "question": "从前向计算的调用栈里挑一次重复单元，再看只保留计算、通信和等待的泳道图。如果要解释跨设备停顿，哪些时间标记值得留下？还缺哪一条设备轨迹？"
+    },
+    {
+      "a": "nsdi26-wormhole/12",
+      "b": "nsdi26-wormhole/13",
+      "label": "双轴图例",
+      "question": "Wormhole 的两张图都画了加速倍数与误差。先确认哪条轴对应柱子，再检查另一图是否相同。若把柱和线拆成上下两行，哪一处误读会消失？"
+    },
+    {
+      "a": "nsdi26-operators/3",
+      "b": "nsdi26-eroica/11",
+      "label": "分母变化",
+      "question": "第一张先统计全部故障，再统计一类故障的影响。第二张把原始轨迹和压缩摘要画成等大的饼。要比较两块扇区实际代表的数量或体积，各自还要乘上什么？"
+    },
+    {
+      "a": "nsdi26-pd3/11",
+      "b": "nsdi26-pd3/15",
+      "label": "配对测量",
+      "question": "按相同纹理和线程数定位同一个实验。吞吐升高时，中位延迟与第九十九分位分别怎样变化？只给一张吞吐图会漏掉哪类信息？"
+    },
+    {
+      "a": "nsdi26-libra/10",
+      "b": "nsdi26-octopus/12",
+      "label": "达标率",
+      "question": "一张图按词元间隔计数，另一张图按应用减速计数。沿各自的竖虚线向上读，交点高度分别表示什么？两个百分比所统计的对象有什么区别？"
+    },
+    {
+      "a": "nsdi26-ebs/17",
+      "b": "nsdi26-ebb/14",
+      "label": "上线前后",
+      "question": "两图都用竖线标出部署时刻。一张同时跟踪没有切换的节点，一张只有一条时间线。若负载恰巧在同一天回落，哪张更能帮你排除这种解释？"
+    },
+    {
+      "a": "nsdi26-rlboost/13",
+      "b": "nsdi26-rlboost/17",
+      "label": "事件对齐",
+      "question": "新增实例与重启实例的可用数量曲线形状不同。尝试把每次变化对齐为第零秒，如何分别衡量瞬时吞吐变化和恢复到稳定水平所需时间？"
+    },
+    {
+      "a": "nsdi26-moevement/15",
+      "b": "nsdi26-moevement/16",
+      "label": "负载与机制",
+      "question": "专家使用的偏斜增大时，先看箱线图的下须和离群点，再看有效训练时间。一个固定的偏斜参数在两幅图中的统计对象各是什么？"
+    },
+    {
+      "a": "nsdi26-mae/17",
+      "b": "nsdi26-mae/18",
+      "label": "体验指标",
+      "question": "固定网络类型和编码器，先按最慢百分之一的延迟比较，再改按五分钟卡顿次数。两种指标为何可能给出不同的排序？"
+    },
+    {
+      "a": "nsdi26-titrate/15",
+      "b": "nsdi26-titrate/19",
+      "label": "阶段汇总",
+      "question": "前一图把每个带宽阶段压缩成一个点，后一图保留切换瞬间的队列长度。哪幅图能回答平均代价？若要量出切换后多久恢复，还要给出什么判据？"
+    },
+    {
+      "a": "nsdi26-santa/3",
+      "b": "nsdi26-santa/12",
+      "label": "散点重叠",
+      "question": "第一张展示少量算法的工作点怎样移动，另一张在相近坐标画出九十条流。尝试数同色的点，哪些位置需要透明度或边缘分布才能看清密度？"
+    },
+    {
+      "a": "nsdi26-cstar-gateway/20",
+      "b": "nsdi26-cstar-gateway/21",
+      "label": "双轴交点",
+      "question": "数据包为 1024 字节时，第一张图的两条线几乎相交。分别从左右轴读数，网关处理时间实际占端到端时间的百分之几？第二张共用一根轴，竖直距离又表示什么？"
+    },
+    {
+      "a": "nsdi26-muxtune/9",
+      "b": "nsdi26-muxtune/13",
+      "label": "圈出工作区间",
+      "question": "一张图圈出了两条曲线的相对优势区间，另一张圈出峰值和平台。如果一组参数稍有变动就跌出峰值，你会怎样标出可用范围？"
+    },
+    {
+      "a": "nsdi26-starfish/14",
+      "b": "nsdi26-starfish/19",
+      "label": "典型流与慢流",
+      "question": "选定同一种负载和同一横坐标，分别按第 99 百分位和中位数给两种方案排序。横坐标的范围和纵轴单位在哪些面板发生变化？"
+    },
+    {
+      "a": "nsdi26-cascadenet/20",
+      "b": "nsdi26-cascadenet/21",
+      "label": "汇总误差",
+      "question": "只看第一张最左栏，挑出平均误差升高最明显的数据集。到第二张按特征拆开，找出哪几组柱子解释了这段升幅。"
+    },
+    {
+      "a": "nsdi26-law/24",
+      "b": "nsdi26-smec/10",
+      "label": "正查与反查",
+      "question": "从累计分布图读时延有两条路。给定目标分位，哪张图可以直接反查毫秒数？给定时限，怎么借另一张图的竖线读出超时比例？"
+    },
+    {
+      "a": "nsdi26-nysernet/6",
+      "b": "nsdi26-arcadia/8",
+      "label": "进展记录",
+      "question": "一次实验一个点和每次改进一个点，哪种横轴能显示两次突破之间试过多少次？如果把第一张的散点去掉只留最佳值，会丢掉什么信息？"
+    },
+    {
+      "a": "nsdi26-servegen/20",
+      "b": "nsdi26-slate/18",
+      "label": "热图的两种读法",
+      "question": "固定一个格子，分别读出实例数量和相对偏差。第二组热图把分流权重和性能增益拆成两幅，出现哪些情况时，同一格里的两个数更适合分开画？"
+    },
+    {
+      "a": "nsdi26-real/2",
+      "b": "nsdi26-real/13",
+      "label": "时间线疏密",
+      "question": "同样五条泳道，黑色片段变长也变稀了。对比次数前先核对时间轴终点，再选相同的十秒窗口。怎样把肉眼看到的变化换算成每秒切换次数？"
+    },
+    {
+      "a": "nsdi26-ssdo/11",
+      "b": "nsdi26-ssdo/12",
+      "label": "成对箱线图",
+      "question": "固定右边的网页负载，分别读冷热启动的解质量与求解时间。从中位数和箱体宽度看，启动方式对哪项指标的影响更明显？"
+    },
+    {
+      "a": "nsdi26-remembrall/10",
+      "b": "nsdi26-prvtel/18",
+      "label": "第三个变量",
+      "question": "样本数、质量和训练时间可以挤进一张气泡图，也可以拆到两张共用横轴的曲线图。只需选一个工作点时哪种容易看？要精确读出时间时还需要什么？"
+    },
+    {
+      "a": "nsdi26-ufa/2",
+      "b": "nsdi26-ufa/3",
+      "label": "次数与时长",
+      "question": "找到事件次数减少而累计分钟数上升的那一年。要估计平均每次持续多久，能直接用整根柱除以计数吗？需要先核对两图对事件的定义。"
+    },
+    {
+      "a": "nsdi26-forestcoll/13",
+      "b": "nsdi26-planetserve/15",
+      "label": "堆叠的前提",
+      "question": "计算和未被覆盖的通信能组成一次迭代。均值与 P99 也能相加吗？试把第二张改画成两点一线，看哪种画法能让人直接读出统计量而不误解柱顶。"
+    },
+    {
+      "a": "nsdi26-cceval/3",
+      "b": "nsdi26-cceval/8",
+      "label": "样本与估计",
+      "question": "小提琴内部都有一条短竖线。第一张表示标准差，第二张表示估计的置信区间。假设独立重复试验且分布不变，增加次数后，哪种区间通常会变窄？"
+    },
+    {
+      "a": "nsdi26-mortise/1",
+      "b": "nsdi26-mortise/2",
+      "label": "最优方向",
+      "question": "两图都把低延迟放在右边。先沿紫箭头说出吞吐和延迟各怎样变化，再看网络条件改变后，第一张的偏好线与前沿在哪一点相切。"
+    },
+    {
+      "a": "nsdi26-mortise/9",
+      "b": "nsdi26-moce/2",
+      "label": "局部放大与时间窗",
+      "question": "一次变化前后的两秒与多次线上事件，各需要多少上下文？试着把放大框换成贯穿各行的阴影，哪些短暂变化会看不清？"
+    },
+    {
+      "a": "nsdi26-fractal/4",
+      "b": "nsdi26-zipllm/11",
+      "label": "频度与累计比例",
+      "question": "一张图把密度叠在累积分布上，另一张把密度变成小提琴的宽度。若要回答低于指定门槛的样本有多少，哪种能直接查到比例？"
+    },
+    {
+      "a": "nsdi26-expresssfu/4",
+      "b": "nsdi26-expresssfu/13",
+      "label": "基线复用",
+      "question": "第二幅图每组增加一根粉色柱。核对新增前后的纵轴范围和纹理，再选 150 人那组，说明哪一段的变化解释了大部分差距。"
+    },
+    {
+      "a": "nsdi26-zipllm/8",
+      "b": "nsdi26-zipllm/9",
+      "label": "排序规则",
+      "question": "横轴都写模型数量，一张按创建时间累积，另一张对每个家族按缩减率排序。哪一张的上升是排序使然？为什么不能把右侧陡升理解成最近的改进？"
+    },
+    {
+      "a": "nsdi26-sandook/7",
+      "b": "nsdi26-queue-mem/6",
+      "label": "机制与症状",
+      "question": "从两幅图最下面一行各找一次延迟升高，向上追踪同一时刻的负载或队列。若把每格都换成平均值，哪些先后关系就看不到了？"
+    },
+    {
+      "a": "nsdi26-wasabi/8",
+      "b": "nsdi26-wasabi/11",
+      "label": "成对工作点",
+      "question": "第一张的线段连接同一任务在两种系统下的位置。第二张改成同一统计量在多个配置下的变化，沿线移动时，哪个方向能同时改善两项指标？"
+    },
+    {
+      "a": "nsdi26-fast-alltoallv/10",
+      "b": "nsdi26-fast-alltoallv/11",
+      "label": "矩阵与时序",
+      "question": "先在流量矩阵下找到第一个跨机阶段，再去时间线查它与哪次机内重排重叠。想解释空档为何消失，哪幅图还需要补上触发箭头？"
+    },
+    {
+      "a": "nsdi26-medley/7",
+      "b": "nsdi26-hcdn/8",
+      "label": "直播分发层次",
+      "question": "两个控制器都放在顶部。一个展开播放器缓冲，另一个展开多类边缘节点。沿一条视频流走到用户，哪一步需要换一张图才能继续看清？"
+    },
+    {
+      "a": "nsdi26-hcdn/1",
+      "b": "nsdi26-hcdn/8",
+      "label": "新旧系统对齐",
+      "question": "先找两版分发网络中都存在的节点和箭头，再指出新方案增加的两类边缘节点。哪些符号需要保持原样，才能让读者一眼看出改动？"
+    },
+    {
+      "a": "nsdi26-xll/1",
+      "b": "nsdi26-xll/7",
+      "label": "等待与耗时",
+      "question": "从请求时序图里找出提交完成的分界线。再看右图堆叠柱，哪些色块与提交前后的步骤对应？只靠分布曲线能判断各阶段用了多少时间吗？"
+    },
+    {
+      "a": "nsdi26-hyperedge/6",
+      "b": "nsdi26-switchless-san/14",
+      "label": "填色的基线",
+      "question": "流量图从零填到曲线，成本图只填两条线之间。选一个时刻或一个端口数，分别解释阴影的高度。哪一幅的面积不能理解成累计节省金额？"
+    },
+    {
+      "a": "nsdi26-switchless-san/6",
+      "b": "nsdi26-switchless-san/7",
+      "label": "对数柱高",
+      "question": "在两张图里分别找出 4 KB、队列深度 8 时进出方向的柱。数出两柱相距多少个十倍刻度，再估计二者的比值。若直接除柱高会怎样？"
+    },
+    {
+      "a": "nsdi26-janus/4",
+      "b": "nsdi26-janus/5",
+      "label": "章节导航",
+      "question": "同一系统既能按设备连接方式排布，也能按三节设计内容划区。假设读者只想查远端链路感知，哪处编号可以带他回到正文？"
+    },
+    {
+      "a": "nsdi26-onesidedmw/3",
+      "b": "nsdi26-onesidedmw/5",
+      "label": "复用步骤编号",
+      "question": "总图的圈号表示一次往返，细节图的圈号对应八条伪代码。若在博客里把两张图接着放，怎样标出第二套编号从哪里重新开始？"
+    },
+    {
+      "a": "nsdi26-syntra/7",
+      "b": "nsdi26-syntra/8",
+      "label": "带宽与延迟",
+      "question": "在左图找出带宽下台阶的两个时刻，再查右图同一颜色的时延。若只汇报平均利用率，会漏掉哪几次短时尖峰？"
+    },
+    {
+      "a": "nsdi26-net-p4ct/14",
+      "b": "nsdi26-net-p4ct/15",
+      "label": "分布交叉",
+      "question": "同一作业在两项指标上的分布形状不同。按中位数和 P99 给两种策略排序，再看接近零的位置。哪张图中两条分布的相对位置发生了变化？"
+    },
+    {
+      "a": "nsdi26-frcc/10",
+      "b": "nsdi26-frcc/11",
+      "label": "对照实验的坐标",
+      "question": "两次实验都在相同的时间窗口记录发送与确认。找出平台开始时的最大起伏，再核对各格的纵轴范围。哪些差异还需要单独放大才能量清？"
+    },
+    {
+      "a": "nsdi26-frcc/1",
+      "b": "nsdi26-frcc/26",
+      "label": "正文与附录",
+      "question": "正文只放两个算法，附录给出六个。检查共有面板的时间窗与吞吐刻度，再试挑出第三个能补充正文结论的算法。"
     }
   ],
   "forms": [
@@ -638,7 +1101,8 @@
   "sources": {
     "fast26": "https://www.usenix.org/conference/fast26/technical-sessions",
     "osdi26": "https://www.usenix.org/conference/osdi26/technical-sessions",
-    "sosp26": "https://dl.acm.org/doi/proceedings/10.1145/3830418"
+    "sosp26": "https://dl.acm.org/doi/proceedings/10.1145/3830418",
+    "nsdi26": "https://www.usenix.org/conference/nsdi26/technical-sessions"
   },
   "plots": [
     {

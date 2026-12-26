@@ -17,7 +17,7 @@ export const norm = (text) =>
   String(text ?? "")
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/[\s·./_–—’'‑-]+/gu, "");
+    .replace(/[\s·./_–—’'‐‑-]+/gu, "");
 export const pad = (n) => String(n).padStart(2, "0");
 export const label = (f) => f.label || `Fig. ${f.n}`;
 export const short = (f) => `${f.paper.name} · ${label(f)}`;
@@ -260,7 +260,7 @@ export function matches(f, query, withNotes = false) {
     lastQuery = query;
     let q = query.normalize("NFKC").trim();
     const match = q.match(
-      /(?:fig(?:ure)?\.?|图|#)\s*([a-z]?\.?\d{1,3}(?:[a-z](?:[–-][a-z])?)?)(?!\d)/i,
+      /(?:fig(?:ure)?\.?|图|#)\s*((?:[a-z][.‐‑–—-]?)?\d{1,3}(?:[a-z](?:[–-][a-z])?)?)(?!\d)/i,
     );
     if (match) q = q.replace(match[0], " ");
     compiled = {

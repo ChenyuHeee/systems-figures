@@ -22,6 +22,8 @@
 | 多个时段的工作负载怎样展示？ | [全天轨迹与局部放大](https://chenyuheee.github.io/systems-figures/#/figure/atc25-kvcache/11) | 保持行序与色阶一致，明确放大区间。 |
 | 逐项去掉机制和逐项加入，怎样报告消融？ | [DVLA 与 Spice](https://chenyuheee.github.io/systems-figures/#/compare/osdi26-dvla/11,osdi26-spice/11) | 先找起始基线，再检查每一步的差值和顺序。 |
 | 如何把调度机制关联到性能和功耗？ | [Kareus 的时间线与散点](https://chenyuheee.github.io/systems-figures/#/pairs?topic=机制与实测) | 用相同字母标记候选，在两幅图里追踪同一个方案。 |
+| 怎么区分样本波动和估计误差？ | [CCEval 的两组小提琴图](https://chenyuheee.github.io/systems-figures/#/pairs?topic=样本与估计) | 检查短线表示标准差还是置信区间，回到原文核实重复次数。 |
+| 多条曲线的终点怎样标才清楚？ | [ZipLLM 的八条线](https://chenyuheee.github.io/systems-figures/#/figure/nsdi26-zipllm/8) | 用同色数值直接标出末端，灰度下再核对线型。 |
 
 [按分析问题选择两张图对读](https://chenyuheee.github.io/systems-figures/#/pairs?scope=analysis) · [按结构画法比较](https://chenyuheee.github.io/systems-figures/#/pairs?scope=design)
 
@@ -42,7 +44,7 @@
 
 ## 收录范围
 
-**12 卷 · 254 篇论文 · 3543 张图**，其中架构图 642 张、性能与分析图 2157 张、辅助图 533 张、示例与实物 211 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
+**13 卷 · 404 篇论文 · 6023 张图**，其中架构图 1044 张、性能与分析图 3744 张、辅助图 899 张、示例与实物 336 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
 
 ### 2026 年整届论文
 
@@ -51,9 +53,11 @@
 | [FAST ’26](https://chenyuheee.github.io/systems-figures/#/?venue=FAST&year=2026) | 44 | 687 | 117 | 441 | 119 | 10 | [会议目录](https://www.usenix.org/conference/fast26/technical-sessions) |
 | [OSDI ’26](https://chenyuheee.github.io/systems-figures/#/?venue=OSDI&year=2026) | 136 | 1892 | 367 | 1155 | 252 | 118 | [会议目录](https://www.usenix.org/conference/osdi26/technical-sessions) |
 | [SOSP ’26](https://chenyuheee.github.io/systems-figures/#/?venue=SOSP&year=2026) | 62 | 792 | 139 | 451 | 124 | 78 | [会议目录](https://dl.acm.org/doi/proceedings/10.1145/3830418) |
-| 合计 | 242 | 3371 | 623 | 2047 | 495 | 206 | |
+| [NSDI ’26](https://chenyuheee.github.io/systems-figures/#/?venue=NSDI&year=2026) | 150 | 2480 | 402 | 1587 | 366 | 125 | [会议目录](https://www.usenix.org/conference/nsdi26/technical-sessions) |
+| 合计 | 392 | 5851 | 1025 | 3634 | 861 | 331 | |
 
-按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。另收录 2 张无编号图，卡片标明正文位置，不重复计入编号图。
+按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。以上统计包含 2 张无编号图，卡片标明正文位置。
+支持按原附录图号检索，例如 [Lemonshark 图 A-7](https://chenyuheee.github.io/systems-figures/#/figure/nsdi26-lemonshark/19)、[Bifrost 图 C3](https://chenyuheee.github.io/systems-figures/#/figure/nsdi26-bifrost/26)。
 SOSP ’26 中一篇论文的出版版从第 12 图跳到第 16 图，图鉴保留原编号，按实际出现的图计数。
 
 ### 其他届次的选读论文
