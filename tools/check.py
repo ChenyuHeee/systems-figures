@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import ast
+import csv
 import json
 import re
 import sys
@@ -14,6 +16,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from zipfile import ZipFile
+
+from pack_plots import collection
 from images import READING, THUMB
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
@@ -161,6 +166,51 @@ def image_check(path, max_size, decode):
             require(not im.getexif(), f"应去除图片 EXIF {path}")
 
 
+def check_plots(docs, catalog):
+    plots = catalog["plots"]
+    unique([g["slug"] for g in plots], "plots.slug")
+    base = docs / "templates" / "plots"
+    expected = set()
+    for i, g in enumerate(plots, 1):
+        slug = g["slug"]
+        require(g["id"] == i and SLUG.fullmatch(slug), f"性能图练习编号或 slug 有误 {i}")
+        for key in "label title lead left right ask answer do watch aim".split():
+            text(g, key, slug)
+        require(g["aim"] in catalog["aims"], f"分析主题无效 {slug}")
+        folder = base / slug
+        require(len(g["views"]) == 2, f"{slug} 需包含两种画法")
+        unique([v["key"] for v in g["views"]], slug + ".views")
+        for v in g["views"]:
+            key = text(v, "key", slug)
+            require(SLUG.fullmatch(key), f"画法键无效 {slug}")
+            text(v, "name", slug)
+            text(v, "note", slug)
+            stem = folder / (slug + "-" + key)
+            svg, pdf = (stem.with_suffix(ext) for ext in (".svg", ".pdf"))
+            expected.update([svg, pdf])
+            root = ET.parse(svg).getroot()
+            require(root.tag.endswith("}svg") and "viewBox" in root.attrib, f"SVG 无效 {svg}")
+            require(pdf.read_bytes().startswith(b"%PDF-"), f"PDF 无效 {pdf}")
+        csv_path, program = (folder / (slug + ext) for ext in (".csv", ".py"))
+        expected.update([csv_path, program])
+        with csv_path.open("r", encoding="utf-8", newline="") as stream:
+            rows = list(csv.reader(stream))
+            require(len(rows) > 1 and all(len(row) == len(rows[0]) >= 2 for row in rows),
+                    f"示例表缺少字段 {slug}")
+        ast.parse(program.read_text(encoding="utf-8"), filename=program.name)
+    archive = base / "Performance-Figures.zip"
+    expected.add(archive)
+    require(expected == {p for p in base.rglob("*") if p.is_file() and not p.name.startswith(".")},
+            "性能图模板目录和索引不一致")
+    files = collection(plots, base)
+    with ZipFile(archive) as zf:
+        require(zf.namelist() == list(files), "请用 tools/pack_plots.py 重新打包练习")
+        for name, raw in files.items():
+            info = zf.getinfo(name)
+            require(info.file_size == len(raw) and zf.read(name) == raw,
+                    f"练习包与单独下载的版本不同 {name}")
+    return expected
+
 def check_site(docs=DOCS, decode=False):
     index = docs / "data"
     catalog = read_json(index / "catalog.json")
@@ -203,7 +253,7 @@ def check_site(docs=DOCS, decode=False):
     require(not extra, f"存在无引用图片 {list(extra)[:4]}")
     for fid in unique(catalog["featured"], "featured"):
         require(fid in figs, f"推荐图缺失 {fid}")
-    for key in ("guides", "pairs"):
+    for key in ("guides", "pairs", "plots"):
         for item in catalog[key]:
             for side in ("a", "b"):
                 fid = text(item, side, key)
@@ -224,6 +274,7 @@ def check_site(docs=DOCS, decode=False):
         ET.parse(base.with_suffix(".svg"))
     diagram = ET.parse(docs / "templates" / "System-Figures.drawio")
     require(len(diagram.findall("diagram")) == len(guides), "draw.io 页数与画法数量不同")
+    templates = check_plots(docs, catalog)
     local = read_json(index / "local.json")
     for name in ("files", "offline"):
         require(isinstance(local[name], dict), f"本机映射 {name} 格式不对")
@@ -232,13 +283,13 @@ def check_site(docs=DOCS, decode=False):
                     f"本机映射错误 {filename} → {fid}")
     for path in ("index.html", ".nojekyll", "assets/site.css", "assets/mark.svg", "assets/cover.png",
                  "assets/app.js", "assets/browse.js", "assets/local.js", "assets/library.js",
-                 "assets/sections.js", "assets/ui.js", "assets/viewer.js"):
+                 "assets/plots.js", "assets/sections.js", "assets/ui.js", "assets/viewer.js"):
         require((docs / path).is_file(), f"缺少网站文件 {path}")
     for path in docs.rglob("*"):
         if path.is_file():
             require(path.stat().st_size < 5_000_000, f"请勿提交大文件 {path.name}")
             if path.suffix.lower() in {".pdf", ".png", ".zip", ".jpg", ".jpeg"}:
-                ok = path == docs / "assets" / "cover.png" or (
+                ok = path in templates or path == docs / "assets" / "cover.png" or (
                     path.parent == docs / "templates" and path.suffix == ".pdf")
                 require(ok, f"请勿发布未处理的素材 {path.name}")
     arch = sum(by_role[r] for r in "ASB")
@@ -247,7 +298,7 @@ def check_site(docs=DOCS, decode=False):
     examples = len(figs) - arch - aux - analysis
     return (f"通过 · {len(by_venue)} 个会议，{len(volumes)} 卷，{len(papers)} 篇论文，{len(figs)} 张图"
             f"（架构 {arch}，辅助 {aux}，分析 {analysis}，示例 {examples}），{len(expected_images)} 个 WebP，"
-            f"{len(guides)} 个练习，{len(catalog['pairs'])} 组对读")
+            f"{len(guides)} 组架构图练习，{len(catalog['plots'])} 组性能图练习，{len(catalog['pairs'])} 组对读")
 
 
 if __name__ == "__main__":

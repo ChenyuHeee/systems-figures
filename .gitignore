@@ -23,4 +23,6 @@ __pycache__/
 !docs/404.html
 !docs/assets/cover.png
 !docs/templates/*.pdf
+!docs/templates/plots/*/*.pdf
+!docs/templates/plots/Performance-Figures.zip
 !docs/img/**/*.webp

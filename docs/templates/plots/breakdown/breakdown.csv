@@ -1,0 +1,5 @@
+version,queue_ms,io_ms,compute_ms
+Base,12,18,10
+Cache,8,8,8
+Batch,4,5,7
+Both,3,3,6

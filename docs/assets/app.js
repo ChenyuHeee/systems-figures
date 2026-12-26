@@ -26,6 +26,7 @@ import {
   downloadable,
   copy,
 } from "./ui.js";
+import { renderPlots } from "./plots.js";
 import { filters, modify, renderBrowse } from "./browse.js";
 import { renderPaper, renderLesson, renderPairs, about, missing } from "./sections.js";
 import {
@@ -169,7 +170,7 @@ function drawer(open) {
 }
 function setActive(view) {
   for (const el of $$("[data-nav]")) {
-    if (el.dataset.nav === (view === "paper" ? "papers" : view))
+    if (el.dataset.nav === (view === "paper" ? "papers" : view === "plots" ? "lessons" : view))
       el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   }
@@ -187,6 +188,7 @@ function renderBase(hash) {
   if (browseRoutes.includes(view)) title = renderBrowse(new URLSearchParams(query));
   else if (view === "paper") title = renderPaper(argument, new URLSearchParams(query));
   else if (view === "lessons") title = renderLesson(argument);
+  else if (view === "plots") title = renderPlots(argument, new URLSearchParams(query));
   else if (view === "pairs") title = renderPairs(argument, new URLSearchParams(query));
   else if (view === "about") title = about();
   else title = missing();

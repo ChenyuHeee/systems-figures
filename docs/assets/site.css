@@ -2666,3 +2666,241 @@ dialog[open] {
     margin-left: 0;
   }
 }
+
+/* Two ways of reading the same measurement. */
+.lesson-switch,
+.plot-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--pale);
+}
+.lesson-switch {
+  margin-bottom: 14px;
+}
+.lesson-switch a,
+.plot-switch button {
+  border-radius: 7px;
+  color: var(--secondary);
+  text-align: center;
+  padding: 6px 9px;
+  font-size: 14px;
+  font-weight: 540;
+}
+.lesson-switch a:hover,
+.plot-switch button:hover {
+  color: var(--accent);
+}
+.lesson-switch [aria-current],
+.plot-switch [aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(30, 55, 60, 0.12);
+}
+.plot-switch {
+  grid-template-columns: repeat(2, auto);
+}
+.plot-switch button {
+  padding: 7px 15px;
+}
+.plot-lab {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 23px;
+  padding: clamp(15px, 2vw, 26px);
+  background: var(--paper);
+}
+.plot-controls,
+.plot-tools,
+.plot-references,
+.cmd-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.plot-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(225px, 1fr);
+  gap: clamp(15px, 2.2vw, 31px);
+  align-items: center;
+  padding: 24px 0;
+}
+#plot-sample a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+#plot-sample img {
+  width: 100%;
+  max-width: 610px;
+  height: auto;
+  aspect-ratio: 85/56;
+  object-fit: contain;
+}
+.plot-explain {
+  line-height: 1.8;
+  color: var(--secondary);
+}
+#plot-note {
+  margin: 8px 0 14px;
+}
+.quiz {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.quiz b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.plot-lesson summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  width: fit-content;
+}
+.quiz details:not([open]) span:last-child,
+.quiz details[open] span:first-child {
+  display: none;
+}
+.quiz p,
+.plot-command p {
+  margin-top: 8px;
+}
+.plot-tools {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.plot-tools .row {
+  gap: 7px;
+}
+.plot-tools .btn,
+.cmd-box .btn {
+  padding: 7px 11px;
+  font-size: 14px;
+}
+.plot-command {
+  padding: 16px 3px 20px;
+  color: var(--secondary);
+  line-height: 1.8;
+}
+.cmd-box {
+  background: #e8ecec;
+  border-radius: 9px;
+  padding: 13px 16px;
+  margin: 10px 0;
+}
+.cmd-box pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  min-width: 0;
+}
+.plot-command code {
+  font: 13px/1.75 var(--mono);
+  color: var(--ink);
+}
+.plot-references {
+  margin-top: 32px;
+}
+.plot-references h2 {
+  font-size: 22px;
+}
+@media (max-width: 960px) {
+  .lesson-switch {
+    margin: 0 auto 0 0;
+    min-width: 152px;
+  }
+}
+@media (max-width: 760px) {
+  .plot-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 17px 0;
+    gap: 14px;
+  }
+  .plot-tools .btn {
+    padding: 6px 10px;
+    min-height: 36px;
+    font-size: 13px;
+  }
+  .plot-tools .row:last-child {
+    margin-left: auto;
+  }
+  .plot-explain {
+    font-size: 15px;
+  }
+  .plot-lab {
+    margin-top: 17px;
+  }
+  .plot-controls {
+    gap: 7px;
+  }
+  .plot-controls .meta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .plot-tools .row:last-child:not(#plot-downloads) {
+    margin-left: 0;
+  }
+  .plot-tools .row {
+    gap: 5px;
+  }
+  .plot-tools .btn {
+    padding: 6px 8px;
+  }
+  .plot-tools > .row:first-child {
+    width: 100%;
+  }
+  .plot-switch {
+    width: 100%;
+  }
+  .plot-switch button {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+  .plot-lesson h1 {
+    font-size: 25px;
+  }
+  .plot-lesson .lead {
+    font-size: 15px;
+  }
+  .plot-lab {
+    padding: 13px;
+  }
+  .lesson-switch a {
+    padding: 6px 7px;
+    font-size: 13px;
+  }
+  .lesson-switch {
+    min-width: 138px;
+  }
+  .lesson-switch ~ .btn {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .lesson-switch ~ .btn svg,
+  .plot-tools .row:first-child .btn svg {
+    display: none;
+  }
+  .lesson-switch {
+    min-width: 124px;
+  }
+  .lesson-switch a {
+    padding-inline: 5px;
+  }
+  .plot-lab {
+    padding: 12px;
+  }
+  .plot-tools .btn {
+    padding-inline: 9px;
+  }
+}

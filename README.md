@@ -1,10 +1,10 @@
 # 系统论文图鉴 · Systems Figures
 
-[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [画法与模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [图表对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
+[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [性能图练习](https://chenyuheee.github.io/systems-figures/#/plots) · [架构图模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [图表对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
 
 > 本站论文图片仅供学习，版权归原作者所有。如有侵权，请[联系删除](https://github.com/ChenyuHeee/systems-figures/issues/new?template=copyright.yml)。
 
-[![三种原创练习示意图，分别展示并排对照、分层与旁路、时序泳道](docs/assets/cover.png)](https://chenyuheee.github.io/systems-figures/)
+[![原创练习中的并排对照、尾延迟分布和消融瀑布图](docs/assets/cover.png)](https://chenyuheee.github.io/systems-figures/)
 
 写系统论文时，怎样让读者看清改动发生在哪里、实验在比较什么？这份图集把设计图、性能分析、工作负载和示例放在一起。每张图有中文标题、画法笔记、作者、会议和原文页，适合写博客、准备组会或给自己的论文找表达方式。
 
@@ -24,6 +24,19 @@
 | 如何把调度机制关联到性能和功耗？ | [Kareus 的时间线与散点](https://chenyuheee.github.io/systems-figures/#/pairs?topic=机制与实测) | 用相同字母标记候选，在两幅图里追踪同一个方案。 |
 
 [按分析问题选择两张图对读](https://chenyuheee.github.io/systems-figures/#/pairs?scope=analysis) · [按结构画法比较](https://chenyuheee.github.io/systems-figures/#/pairs?scope=design)
+
+## 用自己的数据画一遍
+
+**[十组性能图练习](https://chenyuheee.github.io/systems-figures/#/plots) · [下载 Python、CSV、SVG、PDF 合集](https://chenyuheee.github.io/systems-figures/templates/plots/Performance-Figures.zip)**
+
+每组先用同一份虚构数据切换两种画法，回答一道读图题，再回到两张论文原图上找参照线、分母或实验条件。解压后可直接替换 CSV，使用 Matplotlib 导出 85 mm 单栏矢量图。每个脚本都能独立运行。
+
+| 读图目标 | 练习 |
+| --- | --- |
+| 判断服务是否达标 | [尾延迟](https://chenyuheee.github.io/systems-figures/#/plots/tail) · [延迟预算](https://chenyuheee.github.io/systems-figures/#/plots/slo) · [故障恢复](https://chenyuheee.github.io/systems-figures/#/plots/recovery) |
+| 解释开销和增益 | [阶段开销](https://chenyuheee.github.io/systems-figures/#/plots/breakdown) · [顺序消融](https://chenyuheee.github.io/systems-figures/#/plots/ablation) · [扩展效率](https://chenyuheee.github.io/systems-figures/#/plots/scale) |
+| 衡量不确定性 | [重复实验](https://chenyuheee.github.io/systems-figures/#/plots/repeats) · [预测误差](https://chenyuheee.github.io/systems-figures/#/plots/residual) |
+| 选择运行配置 | [参数热图](https://chenyuheee.github.io/systems-figures/#/plots/heatmap) · [性能权衡](https://chenyuheee.github.io/systems-figures/#/plots/tradeoff) |
 
 **[下载十页可编辑 draw.io 模板](https://chenyuheee.github.io/systems-figures/templates/System-Figures.drawio)**。每节练习还提供 [SVG、TikZ 源文件和矢量 PDF](docs/templates/)。练习图用虚构的缓存系统演示画法，示意数值不代表测量结果。
 

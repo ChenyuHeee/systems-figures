@@ -1,0 +1,6 @@
+step,throughput_krps
+Base,80
++Cache,112
++Batch,128
++Sync,122
++Queue,140

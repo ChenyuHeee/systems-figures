@@ -75,7 +75,13 @@ export function renderPaper(id, params) {
   return p.name;
 }
 const lessonUrl = (guide) => "#/lessons/" + guide.slug;
-function lessonExample(f, note) {
+export function lessonSwitch(plots = false) {
+  return `<nav class="lesson-switch" aria-label="练习类型">
+    <a href="#/lessons" ${plots ? "" : 'aria-current="page"'}>架构图</a>
+    <a href="#/plots" ${plots ? 'aria-current="page"' : ""}>性能图</a>
+  </nav>`;
+}
+export function lessonExample(f, note) {
   return `<article class="reading">${card(f)}<p>${esc(note)}</p></article>`;
 }
 export function renderLesson(slug) {
@@ -93,7 +99,7 @@ export function renderLesson(slug) {
     .join("");
   ui.visible = [g.a, g.b];
   byId("main").innerHTML = `<div class="lesson-layout">
-    <aside class="chapters"><b>画法与模板</b><div id="lesson-menu">${nav}</div>
+    <aside class="chapters">${lessonSwitch()}<div id="lesson-menu">${nav}</div>
     <a class="btn mainbtn" download href="${bundle}">${icon("download")} 下载 draw.io 全套</a></aside>
     <article class="lesson">
       <div class="eyebrow">画法 ${pad(g.id)} / ${esc(g.label)}</div>
@@ -230,6 +236,7 @@ export function about() {
     <h2>怎样用这份图集</h2>
     <p>使用 <kbd>/</kbd> 搜索，例如 “MlsDisk 图5” 、“KV Cache” 或 “P99”。点击图片进入大图，按 <kbd>←</kbd> 或 <kbd>→</kbd> 切换，<kbd>+</kbd> 和 <kbd>−</kbd> 缩放，<kbd>Esc</kbd> 返回。用卡片上的对比按钮选 2–5 张图，可以跨页选择。</p>
     <p>用“单栏”按 CSS 85 mm 限制图宽，用“灰度”检查配色。最终尺寸以论文 PDF 为准。可以直接复制单张图、对比组或画法练习的链接。收藏和文字笔记保存在浏览器的本地存储中，请在清理浏览器前导出 Markdown。</p>
+    <p>在<a href="#/lessons">架构图练习</a>中可以下载 draw.io、SVG、TikZ 和 PDF。<a href="#/plots">性能图练习</a>用同一份虚构数据比较两种画法，每组提供自测题、示例 CSV 和独立 Python 脚本。练习中的数值与论文实验无关。</p>
     <p>如果你已有本机的首批离线图集、图片素材包或按原文件名存放的单图，可在当前标签页临时载入更高分辨率的图片。此功能不向服务器上传文件，刷新即清除。</p>
     <div class="row">${action("import", "本机载入原图", "upload")}${outside(repository, "项目仓库", "btn")}</div>
     <p class="meta">最近收录更新　${esc(data.updated)}</p>
