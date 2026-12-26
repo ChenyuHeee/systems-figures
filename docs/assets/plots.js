@@ -76,6 +76,9 @@ ${esc(command)}</code></pre><button class="btn" id="copy-run" type="button">${ic
       <div class="plot-references"><h2>回到论文看画法</h2><a class="text-link" href="${esc(more)}">更多${esc(g.aim)}图${icon("right")}</a></div>
       <div class="twoup">${lessonExample(data.fig.get(g.a), g.left)}${lessonExample(data.fig.get(g.b), g.right)}</div>
       <div class="lesson-bar"><a class="btn" href="${compareRoute(ui.visible)}">${icon("compare")} 并排放大</a><a class="btn" href="#/pairs?scope=analysis">${icon("book")} 性能图对读</a></div>
+      ${g.related?.length ? `<nav class="study-more" aria-label="相关对读"><b>继续对读</b>${g.related
+        .map((topic) => `<a class="text-link" href="#/pairs?topic=${encodeURIComponent(topic)}">${esc(topic)}${icon("right", 15)}</a>`)
+        .join("")}</nav>` : ""}
       <div class="between">${prev ? navPath(exerciseLink(prev), prev.label) : navPath("#/lessons", "架构图练习")}<a class="text-link" href="${next ? exerciseLink(next) : "#/?scope=analysis"}">${next ? esc(next.label) : "全部分析图"}${icon("right")}</a></div>
     </article>
   </div>`;

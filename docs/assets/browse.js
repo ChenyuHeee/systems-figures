@@ -5,6 +5,7 @@ import {
   pad,
   norm,
   matches,
+  conferenceMatches,
   compareOrder,
   categories,
   scopeOf,
@@ -88,7 +89,10 @@ function accept(item, ignore = "", st = filters) {
   if (ignore !== "venue" && st.venue && p.venue !== st.venue) return false;
   if (ignore !== "year" && st.year && String(p.year) !== st.year) return false;
   if (ignore !== "topic" && st.topic && p.topic !== st.topic) return false;
+  const conf = st.q && !st.venue && ui.route !== "saved" ? conferenceMatches(p, st.q) : null;
+  if (conf === false) return false;
   if (ui.route === "papers") {
+    if (conf) return true;
     const name = data.names.get(norm(st.q));
     return (
       !st.q ||
@@ -105,8 +109,7 @@ function accept(item, ignore = "", st = filters) {
   if (ignore !== "aim" && st.aim && !item.aims.includes(st.aim)) return false;
   if (ignore !== "scope" && st.type && item.type !== st.type) return false;
   if (ignore !== "tags" && st.tags.some((t) => !item.tags.includes(t))) return false;
-  if (!matches(item, st.q, ui.route === "saved")) return false;
-  return true;
+  return conf || matches(item, st.q, ui.route === "saved");
 }
 const countBy = (items, field, value) => items.filter((x) => paperOf(x)[field] === value).length;
 function sidebar(source) {
@@ -223,7 +226,10 @@ function toolbar(list, count) {
     "",
     "btn filter-btn",
   );
-  return `<div class="tools">${tabs}<div class="tool-actions">${toggle}${grayBtn()}${choose("sort", options, "排序", filters.sort, true)}</div></div>`;
+  const csv = ui.route === "saved"
+    ? ""
+    : action("csv", "导出 CSV", "download", "", "btn index-export", true, count ? "" : "disabled");
+  return `<div class="tools">${tabs}<div class="tool-actions">${toggle}${csv}${grayBtn()}${choose("sort", options, "排序", filters.sort, true)}</div></div>`;
 }
 function applied(count) {
   const chips = [];

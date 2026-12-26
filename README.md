@@ -1,6 +1,6 @@
 # 系统论文图鉴 · Systems Figures
 
-[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [性能图练习](https://chenyuheee.github.io/systems-figures/#/plots) · [架构图模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [图表对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
+[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [选图指南](https://chenyuheee.github.io/systems-figures/#/guide) · [性能图练习](https://chenyuheee.github.io/systems-figures/#/plots) · [架构图模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [图表对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
 
 > 本站论文图片仅供学习，版权归原作者所有。如有侵权，请[联系删除](https://github.com/ChenyuHeee/systems-figures/issues/new?template=copyright.yml)。
 
@@ -9,6 +9,8 @@
 写系统论文时，怎样让读者看清改动发生在哪里、实验在比较什么？这份图集把设计图、性能分析、工作负载和示例放在一起。每张图有中文标题、画法笔记、作者、会议和原文页，适合写博客、准备组会或给自己的论文找表达方式。
 
 ## 从一个画图问题开始
+
+选图指南按[图表形式](https://chenyuheee.github.io/systems-figures/#/guide)、[分析问题](https://chenyuheee.github.io/systems-figures/#/guide/aims)和[结构画法](https://chenyuheee.github.io/systems-figures/#/guide/tags)组织。先挑一个想回答的问题，读一张例图，再打开同类图比较做法。单图页的“选图指南”会列出相关问题和练习，也能将当前图与指南例图并排对读。
 
 | 想解决的问题 | 可以先看的例子 | 动手检查 |
 | --- | --- | --- |
@@ -71,6 +73,7 @@ SOSP ’26 中一篇论文的出版版从第 12 图跳到第 16 图，图鉴保�
 
 ## 浏览与引用
 
+- 在图集或论文目录中选择“导出 CSV”，可以按当前排序保存所有筛选结果，跨页也会保留。图片索引包含图号、画法笔记、分类、原文页和引用。论文目录包含分类数量和推荐图。两种导出都不含个人笔记。
 - 按 `/` 搜索，例如 `MlsDisk 图5`、`KV Cache`。还可以按[性能分析](https://chenyuheee.github.io/systems-figures/#/?scope=analysis)、图表形式和分析主题筛选。例如选“CDF/CCDF”和“尾延迟”，再选某个会议。条件和页码会保留在地址栏。
 - 点图片读图，按 `←`、`→` 切换，`+`、`-` 缩放，`0` 适应窗口，`Esc` 返回。卡片右上角可以选 2 至 5 张图一起看。
 - “单栏”按 CSS 约 85 mm 限制图宽，“灰度”检查颜色之外的区分线索。排版时请以最终论文 PDF 为准。

@@ -4,6 +4,7 @@ import {
   esc,
   pad,
   short,
+  label,
   publication,
   figRoute,
   paperRoute,
@@ -191,7 +192,7 @@ export function renderPairs(venue, params) {
           b = data.fig.get(row.b),
           idx = data.pairs.indexOf(row) + 1;
         return `<section class="pair-set"><div class="pair-info"><div class="eyebrow">对读 ${pad(idx)} / ${esc(row.label || a.tags[0] || a.forms[0] || a.role)}</div>
-     <h2>${esc(a.paper.name)}${a.paper === b.paper ? ` · 图 ${a.n} 与图 ${b.n}` : ` × ${esc(b.paper.name)}`}</h2><p>${esc(row.question)}</p>
+     <h2>${esc(a.paper.name)}${a.paper === b.paper ? ` · ${esc(label(a))} 与 ${esc(label(b))}` : ` × ${esc(b.paper.name)}`}</h2><p>${esc(row.question)}</p>
      <a class="btn" href="${compareRoute([row.a, row.b])}">${icon("compare")} 并排放大</a></div>
      ${oneSide(a)}${oneSide(b)}</section>`;
       })
@@ -215,7 +216,7 @@ export function about() {
       const first = ps[0];
       const figures = ps.flatMap((p) => p.figures);
       const href = "#/?venue=" + first.venue + "&year=" + first.year;
-      return `<li><a href="${esc(href)}">${esc(first.conf)}</a><span>${ps.length} 篇 · ${figures.length} 张</span><span>分析图 ${figures.filter((f) => f.scope === "analysis").length} 张</span>${outside(source, "会议目录")}</li>`;
+      return `<li><a href="${esc(href)}">${esc(first.conf)}</a><span>${ps.length} 篇 · ${figures.length} 张</span><a href="${esc(href)}&amp;scope=analysis">分析图 ${figures.filter((f) => f.scope === "analysis").length} 张</a>${outside(source, "会议目录")}</li>`;
     })
     .join("");
   const other = data.papers.filter((p) => !data.sources?.[p.volume]);
@@ -234,6 +235,8 @@ export function about() {
     <p>网页展示压缩后的学习预览。图号和 PDF 页按链接内的文件核对，可能包括单篇封面。原图已裁去页边与主图注并压缩，请回到论文核对图注、方法与结论。如果阅读器没有自动跳转，请按详情中列出的 PDF 页定位。McQueen 的正式引用标题按 ${outside("https://www.usenix.org/system/files/fast26_errata_baron.pdf", "USENIX 勘误")} 更正为 ACOS。GFS、PipeDream 和 vLLM 使用公开作者版，vLLM 采用 arXiv:2309.06180v1。</p>
     <p>本站论文图片仅供学习，版权归原作者所有。如有侵权，请${outside(contact, "联系删除")}。反馈时请提供论文题目、图号或页面链接，无需在公开讨论区填写私人联系方式。</p>
     <h2>怎样用这份图集</h2>
+    <p>打开选图指南，按<a href="#/guide">图表形式</a>、<a href="#/guide/aims">分析问题</a>或<a href="#/guide/tags">结构画法</a>找论文例图，点击“同类”浏览同一标签下的全部图片。在单图页展开“选图指南”，还能把当前图与指南例图并排对读。</p>
+    <p>在图集或论文目录中筛选后，点击“导出 CSV”可保存所有命中的条目。表格保留当前排序、图鉴链接和出处，不含个人笔记。要带上自己的笔记，请在收藏页导出 Markdown。</p>
     <p>使用 <kbd>/</kbd> 搜索，例如 “MlsDisk 图5” 、“KV Cache” 或 “P99”。点击图片进入大图，按 <kbd>←</kbd> 或 <kbd>→</kbd> 切换，<kbd>+</kbd> 和 <kbd>−</kbd> 缩放，<kbd>Esc</kbd> 返回。用卡片上的对比按钮选 2–5 张图，可以跨页选择。</p>
     <p>用“单栏”按 CSS 85 mm 限制图宽，用“灰度”检查配色。最终尺寸以论文 PDF 为准。可以直接复制单张图、对比组或画法练习的链接。收藏和文字笔记保存在浏览器的本地存储中，请在清理浏览器前导出 Markdown。</p>
     <p>在<a href="#/lessons">架构图练习</a>中可以下载 draw.io、SVG、TikZ 和 PDF。<a href="#/plots">性能图练习</a>用同一份虚构数据比较两种画法，每组提供自测题、示例 CSV 和独立 Python 脚本。练习中的数值与论文实验无关。</p>

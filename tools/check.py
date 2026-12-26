@@ -225,7 +225,7 @@ def check_site(docs=DOCS, decode=False):
     require(volumes, "没有收录会议")
     expected_files = {"catalog", "local", *volumes}
     require({f.stem for f in index.glob("*.json")} == expected_files, "请核对 volumes 与 data 目录的文件")
-    figs, papers, expected_images = set(), set(), set()
+    figs, papers, expected_images = {}, set(), set()
     image_tasks = []
     by_role, by_venue = Counter(), Counter()
     for key in volumes:
@@ -239,7 +239,7 @@ def check_site(docs=DOCS, decode=False):
             papers.add(pid)
             for f in paper["figures"]:
                 n = f["n"]
-                figs.add(f"{pid}/{n}")
+                figs[f"{pid}/{n}"] = f
                 by_role[f["type"]] += 1
                 by_venue[vol["venue"]] += 1
                 for suffix, size in (("-sm", THUMB), ("", READING)):
@@ -261,6 +261,25 @@ def check_site(docs=DOCS, decode=False):
             require(item["a"] != item["b"], f"{key} 两图相同")
             if key == "pairs":
                 text(item, "question", key)
+    topics = unique([item["label"] for item in catalog["pairs"]], "pairs.label")
+    lessons = unique([g["slug"] for k in ("guides", "plots") for g in catalog[k]], "练习标识")
+    for g in catalog["plots"]:
+        for topic in unique(g.get("related", []), g["slug"] + ".related"):
+            require(topic in topics, f"未找到相关对读 {topic}")
+    guide_total = 0
+    for field in ("forms", "aims", "tags"):
+        rows = catalog["fieldnotes"][field]
+        require(isinstance(rows, list) and rows, f"选图指南缺少 {field}")
+        unique([r["key"] for r in rows], f"fieldnotes.{field}")
+        guide_total += len(rows)
+        for r in rows:
+            key = r["key"]
+            ref = text(r, "ref", key)
+            require(ref in figs and key in figs[ref].get(field, []), f"选图指南 {key} 例图不存在或标签不符 {ref}")
+            text(r, "question", key)
+            text(r, "tip", key)
+            if r.get("exercise"):
+                require(r["exercise"] in lessons, f"选图指南 {key} 的练习不存在")
     guides = catalog["guides"]
     unique([g["slug"] for g in guides], "guides.slug")
     for i, g in enumerate(guides, 1):
@@ -283,6 +302,7 @@ def check_site(docs=DOCS, decode=False):
                     f"本机映射错误 {filename} → {fid}")
     for path in ("index.html", ".nojekyll", "assets/site.css", "assets/mark.svg", "assets/cover.png",
                  "assets/app.js", "assets/browse.js", "assets/local.js", "assets/library.js",
+                 "assets/guide.js", "assets/exports.js",
                  "assets/plots.js", "assets/sections.js", "assets/ui.js", "assets/viewer.js"):
         require((docs / path).is_file(), f"缺少网站文件 {path}")
     for path in docs.rglob("*"):
@@ -298,7 +318,7 @@ def check_site(docs=DOCS, decode=False):
     examples = len(figs) - arch - aux - analysis
     return (f"通过 · {len(by_venue)} 个会议，{len(volumes)} 卷，{len(papers)} 篇论文，{len(figs)} 张图"
             f"（架构 {arch}，辅助 {aux}，分析 {analysis}，示例 {examples}），{len(expected_images)} 个 WebP，"
-            f"{len(guides)} 组架构图练习，{len(catalog['plots'])} 组性能图练习，{len(catalog['pairs'])} 组对读")
+            f"{guide_total} 条选图建议，{len(guides)} 组架构图练习，{len(catalog['plots'])} 组性能图练习，{len(catalog['pairs'])} 组对读")
 
 
 if __name__ == "__main__":

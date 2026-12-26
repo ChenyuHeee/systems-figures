@@ -27,6 +27,8 @@ import {
   copy,
 } from "./ui.js";
 import { renderPlots } from "./plots.js";
+import { renderGuide } from "./guide.js";
+import { exportIndex } from "./exports.js";
 import { filters, modify, renderBrowse } from "./browse.js";
 import { renderPaper, renderLesson, renderPairs, about, missing } from "./sections.js";
 import {
@@ -187,6 +189,7 @@ function renderBase(hash) {
   let title;
   if (browseRoutes.includes(view)) title = renderBrowse(new URLSearchParams(query));
   else if (view === "paper") title = renderPaper(argument, new URLSearchParams(query));
+  else if (view === "guide") title = renderGuide(argument);
   else if (view === "lessons") title = renderLesson(argument);
   else if (view === "plots") title = renderPlots(argument, new URLSearchParams(query));
   else if (view === "pairs") title = renderPairs(argument, new URLSearchParams(query));
@@ -300,6 +303,15 @@ const run = (cmd, v) => {
     case "page":
       modify(cmd, v);
       break;
+    case "csv": {
+      const field = byId("query");
+      if (field && field.value !== filters.q) {
+        clearTimeout(pendingFilter);
+        modify("q", field.value, false);
+      }
+      exportIndex();
+      break;
+    }
     case "md":
       exportNotes();
       break;

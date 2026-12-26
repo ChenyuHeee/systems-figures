@@ -253,6 +253,21 @@ export async function loadLibrary() {
   ui.stars = new Set((Array.isArray(keys) ? keys : []).filter((k) => data.fig.has(k)));
   if (!ui.notes || Array.isArray(ui.notes) || typeof ui.notes !== "object") ui.notes = {};
 }
+// A conference typed by itself has the same meaning in the atlas and directory.
+let lastVenueQuery, venueMatch;
+export function conferenceMatches(paper, query) {
+  if (lastVenueQuery !== query) {
+    lastVenueQuery = query;
+    const text = norm(query);
+    const name = data.venues.find((v) => text.startsWith(v.toLowerCase()));
+    const digits = name && text.slice(name.length);
+    venueMatch = name && /^(?:\d{2}|20\d{2})?$/.test(digits)
+      ? { name, year: digits.slice(-2) }
+      : null;
+  }
+  if (!venueMatch) return null;
+  return paper.venue === venueMatch.name && String(paper.year).endsWith(venueMatch.year);
+}
 let lastQuery, compiled;
 export function matches(f, query, withNotes = false) {
   if (!query) return true;

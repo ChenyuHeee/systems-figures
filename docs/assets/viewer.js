@@ -28,6 +28,8 @@ import {
   badge,
 } from "./ui.js";
 
+import { readerGuide, guidePrompt } from "./guide.js";
+
 const panel = byId("viewer");
 let zoom = 1,
   sequence = [],
@@ -35,12 +37,12 @@ let zoom = 1,
 let focusTarget = null;
 export const activeViewer = () => panel.open;
 export function viewerTip(f) {
-  const ex = data.pairs.find((x) => x.a === f.id || x.b === f.id);
+  const pairs = data.pairs.filter((x) => x.a === f.id || x.b === f.id);
   const lesson = [...data.guides, ...(data.plots || [])].find((x) => x.a === f.id || x.b === f.id);
   let s = "";
   if (lesson)
     s += `<a class="text-link" href="#/${data.guides.includes(lesson) ? "lessons" : "plots"}/${lesson.slug}">${icon("book")}画法练习 · ${esc(lesson.label)}</a>`;
-  if (ex) {
+  for (const ex of pairs) {
     const other = data.fig.get(ex.a === f.id ? ex.b : ex.a);
     s += `<a class="text-link" href="${compareRoute([ex.a, ex.b])}">${icon("compare")}对读 ${esc(short(other))}</a>`;
     if (f.id === ex.a) s += `<p class="small-question">${esc(ex.question)}</p>`;
@@ -120,6 +122,7 @@ export function drawDetail(f, fromPair = false) {
           <div class="link-row">${outside(online, f.source ? "查看勘误图" : "查看原图页", "btn mainbtn")}${action("cite", "复制出处", "copy", f.id)}</div>
           <div class="link-row"><a class="text-link" href="${paperRoute(p)}">本篇 ${p.figures.length} 张图 ${icon("arrow", 15)}</a>${outside(p.url, "论文主页")}</div>
         </div>
+        ${readerGuide(f)}
         <label class="scratch"><b>我的笔记</b><span id="note-status">${ui.notes[f.id] ? "仅保存在本机" : "填写后自动收藏"}</span>
           <textarea rows="3" maxlength="8000" id="note" placeholder="记下想借鉴的布局、图例或标注…">${esc(ui.notes[f.id] || "")}</textarea>
         </label>
@@ -145,10 +148,11 @@ export function drawCompare(keys) {
   const lesson = [...data.guides, ...(data.plots || [])].find(
     (g) => keys.length === 2 && keys.includes(g.a) && keys.includes(g.b),
   );
-  const ex = data.pairs.find((g) => keys.length === 2 && keys.includes(g.a) && keys.includes(g.b));
+  const ex = data.pairs.find((g) => keys.length === 2 && keys[0] === g.a && keys[1] === g.b);
   const tip =
     ex?.question ||
     lesson?.do ||
+    guidePrompt(figures) ||
     (figures.some((f) => f.scope === "analysis")
       ? "先核对轴的单位、刻度和基线，再比较图中强调的变化。点任一张图可单独放大。"
       : "先找共同的参照物，再看线型、分组与标注怎样引导视线。点任一张图可单独放大。");
