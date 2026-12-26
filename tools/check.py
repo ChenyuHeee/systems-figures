@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -175,6 +176,7 @@ def check_site(docs=DOCS, decode=False):
     expected_files = {"catalog", "local", *volumes}
     require({f.stem for f in index.glob("*.json")} == expected_files, "请核对 volumes 与 data 目录的文件")
     figs, papers, expected_images = set(), set(), set()
+    image_tasks = []
     by_role, by_venue = Counter(), Counter()
     for key in volumes:
         require(SLUG.fullmatch(key), f"卷名无效 {key}")
@@ -192,8 +194,11 @@ def check_site(docs=DOCS, decode=False):
                 by_venue[vol["venue"]] += 1
                 for suffix, size in (("-sm", THUMB), ("", READING)):
                     path = docs / "img" / pid / f"{n}{suffix}.webp"
-                    image_check(path, size, decode)
+                    image_tasks.append((path, size))
                     expected_images.add(path)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for _ in pool.map(lambda item: image_check(*item, decode), image_tasks):
+            pass
     extra = {p for p in (docs / "img").rglob("*") if p.is_file() and not p.name.startswith(".")} - expected_images
     require(not extra, f"存在无引用图片 {list(extra)[:4]}")
     for fid in unique(catalog["featured"], "featured"):

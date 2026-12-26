@@ -117,7 +117,7 @@ export function renderLesson(slug) {
         <a href="${files}.svg" target="_blank" rel="noopener noreferrer" title="打开 SVG 查看原尺寸"><img class="paper-image" src="${files}.svg" alt="${esc(g.exercise)}"></a>
       </section>
       <p class="lesson-footnote">示意图中的数值与时间仅供练习。单张 PDF 的原宽约 84.7 mm，修改源文件后请按论文栏宽检查。</p>
-      <div class="between">${prev ? navPath(lessonUrl(prev), prev.label) : navPath("#/", "图集")}<a class="text-link" href="${next ? lessonUrl(next) : "#/pairs"}">${next ? esc(next.label) : "跨会对读"}${icon("right")}</a></div>
+      <div class="between">${prev ? navPath(lessonUrl(prev), prev.label) : navPath("#/", "图集")}<a class="text-link" href="${next ? lessonUrl(next) : "#/pairs"}">${next ? esc(next.label) : "图表对读"}${icon("right")}</a></div>
     </article>
   </div>`;
   const active = byId("lesson-menu").querySelector('[aria-current="page"]');
@@ -132,36 +132,69 @@ function oneSide(f) {
     <div class="pair-art">${thumb(f)}</div><h3>${esc(f.title)}</h3>
   </a>`;
 }
-export function renderPairs(venue) {
-  const venues = data.venues.filter((v) =>
-    data.pairs.some((item) => [item.a, item.b].some((k) => data.fig.get(k).paper.venue === v)),
-  );
-  const rows = data.pairs.filter(
-    (r) => !venue || [r.a, r.b].some((k) => data.fig.get(k).paper.venue === venue),
-  );
+export function renderPairs(venue, params) {
+  const group = params.get("scope") || "";
+  const topic = params.get("topic") || "";
+  const involved = (r, v) => !v || [r.a, r.b].some((k) => data.fig.get(k).paper.venue === v);
+  const scope = (r) =>
+    r.scope ||
+    ([r.a, r.b].some((k) => data.fig.get(k).scope === "analysis") ? "analysis" : "design");
+  const available = data.pairs.filter((r) => !group || group === scope(r));
+  const venues = data.venues.filter((v) => available.some((r) => involved(r, v)));
+  const list = available.filter((r) => involved(r, venue));
+  const rows = list.filter((r) => !topic || topic === r.label);
   if (!rows.length) return missing();
-  ui.visible = rows.flatMap((x) => [x.a, x.b]);
+  ui.visible = [...new Set(rows.flatMap((x) => [x.a, x.b]))];
+  function path(v, s, t = "") {
+    const q = new URLSearchParams();
+    if (s) q.set("scope", s);
+    if (t) q.set("topic", t);
+    return "#/pairs" + (v ? "/" + v : "") + (q.size ? "?" + q : "");
+  }
+  const groups = [
+    ["", "全部"],
+    ["analysis", "性能分析"],
+    ["design", "结构与流程"],
+  ]
+    .map(([key, label]) => {
+      if (key && !data.pairs.some((r) => scope(r) === key)) return "";
+      const v = data.pairs.some((r) => (!key || scope(r) === key) && involved(r, venue))
+        ? venue
+        : "";
+      return `<a href="${esc(path(v, key))}" ${key === group ? 'aria-current="page"' : ""}>${label}</a>`;
+    })
+    .join("");
   const tabs = ["", ...venues]
     .map(
       (v) =>
-        `<a href="#/pairs${v ? "/" + v : ""}" ${v === venue ? 'aria-current="page"' : ""}>${esc(v || "全部")}</a>`,
+        `<a href="${esc(path(v, group))}" ${v === venue ? 'aria-current="page"' : ""}>${esc(v || "所有会议")}</a>`,
     )
     .join("");
+  const topics = [...new Set(list.map((r) => r.label).filter(Boolean))];
+  const chooser = topics.length
+    ? `<select id="pair-issue" aria-label="按问题筛选"><option value="">全部问题 · ${list.length} 组</option>${topics.map((t) => `<option ${topic === t ? "selected" : ""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select>`
+    : "";
   byId("main").innerHTML =
-    intro("跨会对读", `每次看两张图，从同一个问题出发。共 ${data.pairs.length} 组。`, grayBtn()) +
-    `<div class="pair-nav">${tabs}</div><div class="paired">${rows
+    intro("图表对读", `一个问题，两张图。共 ${data.pairs.length} 组。`, grayBtn()) +
+    `<div class="pair-filters">
+    <nav class="pair-nav" aria-label="学习方向">${groups}</nav>
+    <nav class="pair-nav" aria-label="涉及会议">${tabs}</nav>
+    ${chooser}</div><div class="paired">${rows
       .map((row) => {
         const a = data.fig.get(row.a),
           b = data.fig.get(row.b),
           idx = data.pairs.indexOf(row) + 1;
         return `<section class="pair-set"><div class="pair-info"><div class="eyebrow">对读 ${pad(idx)} / ${esc(row.label || a.tags[0] || a.forms[0] || a.role)}</div>
-     <h2>${esc(a.paper.name)} × ${esc(b.paper.name)}</h2><p>${esc(row.question)}</p>
+     <h2>${esc(a.paper.name)}${a.paper === b.paper ? ` · 图 ${a.n} 与图 ${b.n}` : ` × ${esc(b.paper.name)}`}</h2><p>${esc(row.question)}</p>
      <a class="btn" href="${compareRoute([row.a, row.b])}">${icon("compare")} 并排放大</a></div>
      ${oneSide(a)}${oneSide(b)}</section>`;
       })
       .join("")}</div>`;
   activateImages();
-  return "跨会对读";
+  byId("pair-issue")?.addEventListener("change", (e) => {
+    location.hash = path(venue, group, e.target.value);
+  });
+  return topic || "图表对读";
 }
 export function about() {
   const ranges = Object.entries(data.roles)
@@ -187,7 +220,7 @@ export function about() {
     <p>目前收录 ${data.papers.length} 篇论文、${data.figures.length} 张图。下列会议按整届论文收录。</p>
     <ul class="volumes">${volumes}</ul>
     ${other.length ? `<p>其他届次按论文选读，收录 ${other.length} 篇、${other.reduce((s, p) => s + p.figures.length, 0)} 张。${other.every((p) => p.complete) ? "这些论文的编号图也已全部收录。" : ""}</p>` : ""}
-    <p>统计单位是原文独立编号的 Figure，包括附录和以图编号的伪代码、表格、照片等。多幅子图按一个图号保留在一起。单独以 Table、Algorithm 或 Listing 编号的内容不计入。FAST ’26 另保留 HARE §2.3 的无编号示意图。</p>
+    <p>统计单位是原文独立编号的 Figure，包括附录和以图编号的伪代码、表格、照片等。多幅子图按一个图号保留在一起。单独以 Table、Algorithm 或 Listing 编号的内容不计入。另收录少量在正文中单独展示的无编号图，卡片会标出所在章节。</p>
     <ul class="counts">${ranges}</ul>
     <p>每张图按主要用途归入一类。架构图包括系统总图、子系统与接口、背景与对照。辅助图包括路径与流程、布局与映射、时序与状态。性能分析也覆盖工作负载、统计分布和实测数据。示例与实物包含代码、公式、界面等。混合图可以兼有多种画法、图表形式和分析主题。</p>
     <p>中文标题和读图笔记由本站整理，专注于画法。跨论文比较时，请先确认实验条件、指标定义、单位和坐标起点。各篇论文的测量值不能直接横向排名。</p>

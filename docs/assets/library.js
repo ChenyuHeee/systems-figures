@@ -65,6 +65,13 @@ const synonyms = {
   延迟与耗时: "latency 时延 时间 runtime",
   吞吐与带宽: "吞吐量 throughput bandwidth",
   热力图: "heatmap 热图",
+  瀑布图: "waterfall chart 瀑布",
+  矩形树图: "treemap 矩形树 树状面积图",
+  雷达图: "雷达 蛛网图 radar spider",
+  集合关系图: "维恩 韦恩 欧拉图 交集 Venn Euler UpSet",
+  饼图与环形图: "pie chart donut 饼图 环形图",
+  面积图: "area chart 填充",
+  代码与日志: "logs 源码 伪代码",
   散点图: "scatter 点云",
   箱线与小提琴图: "boxplot 箱线图 箱型图 盒须图 violin 小提琴图",
   直方与密度图: "histogram 直方图 概率密度",
@@ -129,9 +136,24 @@ export const ui = {
   current: "",
 };
 export async function getJSON(path) {
-  const response = await fetch("./data/" + path + ".json");
-  if (!response.ok) throw new Error(path + " 的请求状态为 " + response.status);
-  return response.json();
+  const url = "./data/" + path + ".json";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, { cache: attempt ? "reload" : "default" });
+      if (response.ok) return await response.json();
+      throw new Error(path + " 的请求状态为 " + response.status);
+    } catch (error) {
+      if (
+        location.protocol === "file:" ||
+        attempt === 2 ||
+        (response && response.status >= 400 && response.status < 500 && response.status !== 408)
+      ) {
+        throw error;
+      }
+      await new Promise((done) => setTimeout(done, 250 * (attempt + 1)));
+    }
+  }
 }
 export async function loadLibrary() {
   const catalog = await getJSON("catalog");

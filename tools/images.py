@@ -3,7 +3,7 @@ from io import BytesIO
 from pathlib import Path
 
 THUMB = (580, 390)
-READING = (1140, 920)
+READING = (1520, 2000)
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 

@@ -1,6 +1,7 @@
 {
   "volumes": [
     "fast26",
+    "osdi26",
     "sosp03",
     "sosp19",
     "sosp23",
@@ -13,31 +14,57 @@
   ],
   "featured": [
     "fast26-solidattention/3",
+    "osdi26-kareus/4",
     "atc25-kvcache/11",
+    "osdi26-trainmover/3",
     "fast26-localstorage/2",
+    "osdi26-dvla/11",
     "sosp19-pipedream/4",
+    "osdi26-dgc/4",
     "fast26-cacheslide/10",
+    "osdi26-asi/15",
     "sosp23-vllm/2",
+    "osdi26-smarttalk/5",
     "fast26-mlsdisk/5",
+    "osdi26-uccl-tran/12",
     "osdi24-distserve/10",
+    "osdi26-spice/8",
     "fast26-hats/9",
+    "osdi26-dvla/6",
     "nsdi24-megascale/7",
+    "osdi26-seer/4",
     "sosp23-vllm/4",
+    "osdi26-diting/12",
     "sosp19-pipedream/15",
+    "osdi26-muusb/8",
     "osdi24-llumnix/15",
+    "osdi26-oxbow/11",
     "fast26-cacheslide/13",
+    "osdi26-asi/2",
     "osdi18-ray/6",
+    "osdi26-ambulance/6",
     "fast26-aiturbo/19",
+    "osdi26-lifeline/17",
     "sosp03-gfs/3",
+    "osdi26-infinidefrag/16",
     "fast26-tapeobs/2",
+    "osdi26-trainmover/15",
     "osdi24-llumnix/6",
+    "osdi26-quota-marketplace/8",
     "nsdi21-switchml/6",
+    "osdi26-nixie/4",
     "fast26-localstorage/5",
+    "osdi26-flowann/15",
     "fast26-aiturbo/8",
+    "osdi26-neuro-symbolic-proof-search/4",
     "fast26-acos/6",
+    "osdi26-writeguards/7",
     "osdi18-ray/3",
+    "osdi26-m3u/3",
     "fast26-cacheslide/14",
+    "osdi26-kareus/3",
     "fast26-adacheck/10",
+    "osdi26-powersight/13",
     "nsdi18-netchain/4",
     "sosp23-vllm/16",
     "osdi24-distserve/8",
@@ -268,68 +295,174 @@
     {
       "a": "sosp03-gfs/1",
       "b": "fast26-aiturbo/8",
-      "question": "GFS 用线宽，AITurbo 用虚实线。把两张图都缩到单栏，哪种编码能让你更快找到数据的起点和终点？"
+      "question": "GFS 用线宽，AITurbo 用虚实线。把两张图都缩到单栏，哪种编码能让你更快找到数据的起点和终点？",
+      "label": "路径编码"
     },
     {
       "a": "sosp19-pipedream/5",
       "b": "fast26-parasync/7",
-      "question": "ParaSync 把并行和同步直接画进两端的时间线。比较两图，判断你的论点更需要解释分工，还是更需要解释等待。"
+      "question": "ParaSync 把并行和同步直接画进两端的时间线。比较两图，判断你的论点更需要解释分工，还是更需要解释等待。",
+      "label": "并行与等待"
     },
     {
       "a": "sosp23-vllm/4",
       "b": "fast26-solidattention/3",
-      "question": "vLLM 从组件分工入手，SolidAttention 把三级存储排成主轴。试着分别以调度器和一个 KV 块为主角，画两版草图。"
+      "question": "vLLM 从组件分工入手，SolidAttention 把三级存储排成主轴。试着分别以调度器和一个 KV 块为主角，画两版草图。",
+      "label": "视角选择"
     },
     {
       "a": "osdi18-ray/5",
       "b": "fast26-dmtree/6",
-      "question": "两者都要表达节点内与跨节点协作。Ray 重复本地模块，DMTree 只展开一个计算节点。读者需要核对每个节点时，哪种省略会造成误读？"
+      "question": "两者都要表达节点内与跨节点协作。Ray 重复本地模块，DMTree 只展开一个计算节点。读者需要核对每个节点时，哪种省略会造成误读？",
+      "label": "重复节点"
     },
     {
       "a": "osdi24-distserve/6",
       "b": "fast26-cacheslide/9",
-      "question": "一图只交代跨池传什么，另一图深入页在不同区域如何装入和重排。可以把前者当总览，后者当机制图来练习组织信息层次。"
+      "question": "一图只交代跨池传什么，另一图深入页在不同区域如何装入和重排。可以把前者当总览，后者当机制图来练习组织信息层次。",
+      "label": "总览与细节"
     },
     {
       "a": "osdi24-llumnix/8",
       "b": "fast26-bidaw/9",
-      "question": "对照 Bidaw 的跨域信息标注。把每条过界的箭头改写成一句“谁向谁发送什么”，检查迁移控制和数据搬运能否分清。"
+      "question": "对照 Bidaw 的跨域信息标注。把每条过界的箭头改写成一句“谁向谁发送什么”，检查迁移控制和数据搬运能否分清。",
+      "label": "跨域信息"
     },
     {
       "a": "nsdi18-netchain/2",
       "b": "fast26-cloudts/3",
-      "question": "CloudTS 让标签从树节点进入数组。给两图各圈出一个不变的标识，看看它如何跨越两种表示。"
+      "question": "CloudTS 让标签从树节点进入数组。给两图各圈出一个不变的标识，看看它如何跨越两种表示。",
+      "label": "标识追踪"
     },
     {
       "a": "nsdi21-switchml/1",
       "b": "fast26-seneca/6",
-      "question": "Seneca 用字母延续样本身份，SwitchML 用格子位置和填色。把某一帧截出来，检查读者能否说清还缺哪些分片。"
+      "question": "Seneca 用字母延续样本身份，SwitchML 用格子位置和填色。把某一帧截出来，检查读者能否说清还缺哪些分片。",
+      "label": "分片进度"
     },
     {
       "a": "nsdi24-megascale/5",
       "b": "fast26-hats/5",
-      "question": "HATS 分开画读负载上报与分配下发。给每条反馈线加上触发条件，区分周期采样和异常时才发生的动作。"
+      "question": "HATS 分开画读负载上报与分配下发。给每条反馈线加上触发条件，区分周期采样和异常时才发生的动作。",
+      "label": "反馈条件"
     },
     {
       "a": "atc25-hycache/4",
       "b": "fast26-seneca/7",
-      "question": "Seneca 按初始化与运行时分区，HyCache 按数据变换排成一线。若读者只想知道训练时要付出什么开销，哪一图更好找？"
+      "question": "Seneca 按初始化与运行时分区，HyCache 按数据变换排成一线。若读者只想知道训练时要付出什么开销，哪一图更好找？",
+      "label": "阶段划分"
     },
     {
       "a": "atc25-kvcache/2",
       "b": "fast26-bidaw/1",
-      "question": "Bidaw 沿对话轮次展开依赖。这张图沿请求与阶段展开。写下你要改变的变量，再决定一行应该代表一次请求、一次迭代还是一轮对话。"
+      "question": "Bidaw 沿对话轮次展开依赖。这张图沿请求与阶段展开。写下你要改变的变量，再决定一行应该代表一次请求、一次迭代还是一轮对话。",
+      "label": "泳道单位"
     },
     {
       "a": "atc25-shieldreduce/2",
       "b": "fast26-mlsdisk/1",
-      "question": "MlsDisk 在信任边界旁放大磁盘上的风险。先在两张图中找出保护终点，再判断自己的图需要交代组件位置，还是还要说明威胁。"
+      "question": "MlsDisk 在信任边界旁放大磁盘上的风险。先在两张图中找出保护终点，再判断自己的图需要交代组件位置，还是还要说明威胁。",
+      "label": "保护范围"
+    },
+    {
+      "a": "osdi26-kareus/3",
+      "b": "osdi26-kareus/4",
+      "label": "机制与实测",
+      "question": "将六种时间线的字母逐个对应到散点。缩短了一段计算是否也降低总能耗？哪两个点构成了可选择的边界？"
+    },
+    {
+      "a": "osdi26-opentela/17",
+      "b": "osdi26-oxbow/11",
+      "label": "归一化",
+      "question": "把总量除以令牌数或处理器核数后，方案之间的距离怎么变了？读出结论之前，能否从图上确认分母？"
+    },
+    {
+      "a": "osdi26-infinidefrag/16",
+      "b": "osdi26-dgc/4",
+      "label": "目标与拐点",
+      "question": "给定整理容量或尾延迟上限，在两图中分别画一条水平线。投回横轴时，哪些位置代表更好的结果？"
+    },
+    {
+      "a": "osdi26-seer/4",
+      "b": "osdi26-aegis/17",
+      "label": "局部差异",
+      "question": "同一列色带和放大的局部散点，各自保留了哪两个坐标？如果只报告均值，哪些成组的规律会消失？"
+    },
+    {
+      "a": "osdi26-muusb/8",
+      "b": "osdi26-opguard/2",
+      "label": "微小偏差",
+      "question": "两条轨迹大段重合时，叠在一起看和另画差值分别能回答什么？选一个时间点，检查有没有足够的刻度可以复核。"
+    },
+    {
+      "a": "osdi26-uccl-tran/12",
+      "b": "fast26-hats/9",
+      "label": "尾延迟",
+      "question": "同样要找第 99 百分位，互补分布图里的水平参考线与累计分布图里的局部放大各怎么用？"
+    },
+    {
+      "a": "osdi26-m3u/3",
+      "b": "osdi26-jetpack/9",
+      "label": "故障恢复",
+      "question": "曲线上的停机、恢复开始和业务真正回稳是同一个时刻吗？用背景带和事件线分别界定一个可测量的恢复区间。"
+    },
+    {
+      "a": "osdi26-powersight/13",
+      "b": "osdi26-tileloom/11",
+      "label": "预测误差",
+      "question": "样本数与配置名做横轴时，你能分别识别什么误差？把蓝色汇总线拿掉，再看看各平台的离散程度。"
+    },
+    {
+      "a": "osdi26-wisecode/11",
+      "b": "osdi26-flowann/15",
+      "label": "性能权衡",
+      "question": "先确认纵轴应当越大越好还是越小越好。再固定横轴上的同一份存储预算或召回目标，哪些点可以公平比较？"
+    },
+    {
+      "a": "osdi26-quota-marketplace/7",
+      "b": "osdi26-quota-marketplace/8",
+      "label": "总量和占比",
+      "question": "同一组十周的容量数据改成百分比后，最大峰值还在原来的日期吗？同时读出额外容量与它所占的比例。"
+    },
+    {
+      "a": "osdi26-espresso/3",
+      "b": "osdi26-powersight/1",
+      "label": "问题动机",
+      "question": "作者用了哪一格说明资源供给，哪一格说明实际使用？把数据来源换成自己的测量，最少保留两格时你会选哪两格？"
+    },
+    {
+      "a": "osdi26-dvla/11",
+      "b": "osdi26-spice/11",
+      "label": "消融顺序",
+      "question": "DVLA 从完整方案开始逐项移除机制，Spice 从基线开始逐项加入。每一步相对谁计量？改变顺序后，哪一项贡献需要重新测量？"
+    },
+    {
+      "a": "osdi26-trainmover/3",
+      "b": "osdi26-trainmover/15",
+      "label": "停机时间",
+      "question": "先在时间线上圈出训练暂停的区间，再在开销分解图中找到对应的色段。哪些工作被提前了，哪些工作仍要在停顿期间完成？"
+    },
+    {
+      "a": "osdi26-moonbright/6",
+      "b": "osdi26-libdse/10",
+      "label": "样本顺序",
+      "question": "MoonBright 按基线从快到慢排列，libDSE 则给逐次延迟点云附上分位。两图能分别识别哪些异常？排序后还能从横轴读出发生时刻吗？"
+    },
+    {
+      "a": "osdi26-asi/2",
+      "b": "osdi26-dvla/1",
+      "label": "负载口径",
+      "question": "一张按作业计数并细分优先级，一张把实例数与占用核时并列。先写出每个百分比的分母，再解释少数任务如何占据大部分资源。"
     }
   ],
   "forms": [
     "折线图",
     "柱状与条形图",
     "堆叠图",
+    "瀑布图",
+    "矩形树图",
+    "雷达图",
+    "集合关系图",
     "CDF/CCDF",
     "散点图",
     "箱线与小提琴图",
@@ -370,6 +503,7 @@
     "验证与统计"
   ],
   "sources": {
-    "fast26": "https://www.usenix.org/conference/fast26/technical-sessions"
+    "fast26": "https://www.usenix.org/conference/fast26/technical-sessions",
+    "osdi26": "https://www.usenix.org/conference/osdi26/technical-sessions"
   }
 }

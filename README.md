@@ -1,6 +1,6 @@
 # 系统论文图鉴 · Systems Figures
 
-[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [画法与模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [跨会对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
+[**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [画法与模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [图表对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
 
 > 本站论文图片仅供学习，版权归原作者所有。如有侵权，请[联系删除](https://github.com/ChenyuHeee/systems-figures/issues/new?template=copyright.yml)。
 
@@ -20,20 +20,26 @@
 | 一根柱子怎样讲清多个阶段的代价？ | [延迟分解与传输分布](https://chenyuheee.github.io/systems-figures/#/figure/osdi24-distserve/10) | 分清总耗时与相对占比，把挤成窄条的关键项单独展开。 |
 | 如何把预测误差画清楚？ | [PipeDream 的预测与实测](https://chenyuheee.github.io/systems-figures/#/figure/sosp19-pipedream/15) | 用相同量程加等值线，让偏差的方向与距离可见。 |
 | 多个时段的工作负载怎样展示？ | [全天轨迹与局部放大](https://chenyuheee.github.io/systems-figures/#/figure/atc25-kvcache/11) | 保持行序与色阶一致，明确放大区间。 |
+| 逐项去掉机制和逐项加入，怎样报告消融？ | [DVLA 与 Spice](https://chenyuheee.github.io/systems-figures/#/compare/osdi26-dvla/11,osdi26-spice/11) | 先找起始基线，再检查每一步的差值和顺序。 |
+| 如何把调度机制关联到性能和功耗？ | [Kareus 的时间线与散点](https://chenyuheee.github.io/systems-figures/#/pairs?topic=机制与实测) | 用相同字母标记候选，在两幅图里追踪同一个方案。 |
+
+[按分析问题选择两张图对读](https://chenyuheee.github.io/systems-figures/#/pairs?scope=analysis) · [按结构画法比较](https://chenyuheee.github.io/systems-figures/#/pairs?scope=design)
 
 **[下载十页可编辑 draw.io 模板](https://chenyuheee.github.io/systems-figures/templates/System-Figures.drawio)**。每节练习还提供 [SVG、TikZ 源文件和矢量 PDF](docs/templates/)。练习图用虚构的缓存系统演示画法，示意数值不代表测量结果。
 
 ## 收录范围
 
-**10 卷 · 56 篇论文 · 859 张图**，其中架构图 136 张、性能与分析图 551 张、辅助图 157 张、示例与实物 15 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
+**11 卷 · 192 篇论文 · 2751 张图**，其中架构图 503 张、性能与分析图 1706 张、辅助图 409 张、示例与实物 133 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
 
 ### 2026 年整届论文
 
 | 会议 | 论文 | 全部图 | 架构 | 性能与分析 | 辅助 | 示例与实物 | 出处 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [FAST ’26](https://chenyuheee.github.io/systems-figures/#/?venue=FAST&year=2026) | 44 | 687 | 117 | 441 | 119 | 10 | [会议目录](https://www.usenix.org/conference/fast26/technical-sessions) |
+| [OSDI ’26](https://chenyuheee.github.io/systems-figures/#/?venue=OSDI&year=2026) | 136 | 1892 | 367 | 1155 | 252 | 118 | [会议目录](https://www.usenix.org/conference/osdi26/technical-sessions) |
+| 合计 | 180 | 2579 | 484 | 1596 | 371 | 128 | |
 
-按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。FAST ’26 的 686 个编号图之外，另保留 HARE §2.3 的无编号示意。
+按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。另收录 2 张无编号图，卡片标明正文位置，不重复计入编号图。
 
 ### 其他届次的选读论文
 

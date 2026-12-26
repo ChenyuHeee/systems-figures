@@ -42,7 +42,7 @@ export function viewerTip(f) {
     s += `<a class="text-link" href="#/${data.guides.includes(lesson) ? "lessons" : "plots"}/${lesson.slug}">${icon("book")}画法练习 · ${esc(lesson.label)}</a>`;
   if (ex) {
     const other = data.fig.get(ex.a === f.id ? ex.b : ex.a);
-    s += `<a class="text-link" href="${compareRoute([f.id, other.id])}">${icon("compare")}对读 ${esc(short(other))}</a>`;
+    s += `<a class="text-link" href="${compareRoute([ex.a, ex.b])}">${icon("compare")}对读 ${esc(short(other))}</a>`;
     if (f.id === ex.a) s += `<p class="small-question">${esc(ex.question)}</p>`;
   }
   return s ? `<div class="related">${s}</div>` : "";

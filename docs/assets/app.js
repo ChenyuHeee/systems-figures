@@ -187,7 +187,7 @@ function renderBase(hash) {
   if (browseRoutes.includes(view)) title = renderBrowse(new URLSearchParams(query));
   else if (view === "paper") title = renderPaper(argument, new URLSearchParams(query));
   else if (view === "lessons") title = renderLesson(argument);
-  else if (view === "pairs") title = renderPairs(argument);
+  else if (view === "pairs") title = renderPairs(argument, new URLSearchParams(query));
   else if (view === "about") title = about();
   else title = missing();
   document.title = title === rootTitle ? rootTitle + " · " + base : title + " · " + rootTitle;
@@ -435,6 +435,7 @@ try {
   route();
 } catch (err) {
   main.innerHTML = `<section class="empty"><h1>暂时无法加载图集</h1><p>${location.protocol === "file:" ? "本项目需要通过 HTTP 读取本地数据。请通过 GitHub Pages 访问，或按 README 在本地预览。" : "请检查连接后重新载入。"} </p>
-   <a class="btn mainbtn" href="https://chenyuheee.github.io/systems-figures/">打开在线图集</a></section>`;
+   ${location.protocol === "file:" ? '<a class="btn mainbtn" href="https://chenyuheee.github.io/systems-figures/">打开在线图集</a>' : '<button id="retry-gallery" class="btn mainbtn" type="button">重新载入</button>'}</section>`;
+  byId("retry-gallery")?.addEventListener("click", () => location.reload());
   console.error(err);
 }
