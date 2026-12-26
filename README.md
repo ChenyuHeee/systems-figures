@@ -42,7 +42,7 @@
 
 ## 收录范围
 
-**11 卷 · 192 篇论文 · 2751 张图**，其中架构图 503 张、性能与分析图 1706 张、辅助图 409 张、示例与实物 133 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
+**12 卷 · 254 篇论文 · 3543 张图**，其中架构图 642 张、性能与分析图 2157 张、辅助图 533 张、示例与实物 211 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
 
 ### 2026 年整届论文
 
@@ -50,9 +50,11 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [FAST ’26](https://chenyuheee.github.io/systems-figures/#/?venue=FAST&year=2026) | 44 | 687 | 117 | 441 | 119 | 10 | [会议目录](https://www.usenix.org/conference/fast26/technical-sessions) |
 | [OSDI ’26](https://chenyuheee.github.io/systems-figures/#/?venue=OSDI&year=2026) | 136 | 1892 | 367 | 1155 | 252 | 118 | [会议目录](https://www.usenix.org/conference/osdi26/technical-sessions) |
-| 合计 | 180 | 2579 | 484 | 1596 | 371 | 128 | |
+| [SOSP ’26](https://chenyuheee.github.io/systems-figures/#/?venue=SOSP&year=2026) | 62 | 792 | 139 | 451 | 124 | 78 | [会议目录](https://dl.acm.org/doi/proceedings/10.1145/3830418) |
+| 合计 | 242 | 3371 | 623 | 2047 | 495 | 206 | |
 
 按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。另收录 2 张无编号图，卡片标明正文位置，不重复计入编号图。
+SOSP ’26 中一篇论文的出版版从第 12 图跳到第 16 图，图鉴保留原编号，按实际出现的图计数。
 
 ### 其他届次的选读论文
 

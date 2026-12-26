@@ -2,6 +2,7 @@
   "volumes": [
     "fast26",
     "osdi26",
+    "sosp26",
     "sosp03",
     "sosp19",
     "sosp23",
@@ -15,54 +16,78 @@
   "featured": [
     "fast26-solidattention/3",
     "osdi26-kareus/4",
+    "sosp26-linux-agx/10",
     "atc25-kvcache/11",
     "osdi26-trainmover/3",
+    "sosp26-starfishos/3",
     "fast26-localstorage/2",
     "osdi26-dvla/11",
+    "sosp26-streamep/8",
     "sosp19-pipedream/4",
     "osdi26-dgc/4",
+    "sosp26-gaze/7",
     "fast26-cacheslide/10",
     "osdi26-asi/15",
+    "sosp26-qprof/11",
     "sosp23-vllm/2",
     "osdi26-smarttalk/5",
+    "sosp26-janus/2",
     "fast26-mlsdisk/5",
     "osdi26-uccl-tran/12",
     "osdi24-distserve/10",
+    "sosp26-lmtracer/11",
     "osdi26-spice/8",
     "fast26-hats/9",
+    "sosp26-skillvm/9",
     "osdi26-dvla/6",
     "nsdi24-megascale/7",
+    "sosp26-meshrt/8",
     "osdi26-seer/4",
     "sosp23-vllm/4",
+    "sosp26-ddb/8",
     "osdi26-diting/12",
     "sosp19-pipedream/15",
+    "sosp26-tensordex/8",
     "osdi26-muusb/8",
     "osdi24-llumnix/15",
+    "sosp26-mcon/10",
     "osdi26-oxbow/11",
     "fast26-cacheslide/13",
+    "sosp26-diflow/8",
     "osdi26-asi/2",
     "osdi18-ray/6",
+    "sosp26-gaze/15",
     "osdi26-ambulance/6",
     "fast26-aiturbo/19",
+    "sosp26-tensorhub/2",
     "osdi26-lifeline/17",
     "sosp03-gfs/3",
+    "sosp26-skillvm/12",
     "osdi26-infinidefrag/16",
     "fast26-tapeobs/2",
+    "sosp26-meld/3",
     "osdi26-trainmover/15",
     "osdi24-llumnix/6",
+    "sosp26-janus/10",
     "osdi26-quota-marketplace/8",
     "nsdi21-switchml/6",
     "osdi26-nixie/4",
+    "sosp26-probefs/4",
     "fast26-localstorage/5",
     "osdi26-flowann/15",
+    "sosp26-rpcshield/3",
     "fast26-aiturbo/8",
     "osdi26-neuro-symbolic-proof-search/4",
+    "sosp26-borges/3",
     "fast26-acos/6",
     "osdi26-writeguards/7",
+    "sosp26-xtra/8",
     "osdi18-ray/3",
     "osdi26-m3u/3",
+    "sosp26-tensordex/16",
     "fast26-cacheslide/14",
     "osdi26-kareus/3",
+    "sosp26-wavel/11",
     "fast26-adacheck/10",
     "osdi26-powersight/13",
     "nsdi18-netchain/4",
@@ -112,7 +137,7 @@
     "fast26-cofs/2",
     "fast26-unicom/4"
   ],
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "roles": {
     "A": "系统总图",
     "S": "子系统与接口",
@@ -453,6 +478,114 @@
       "b": "osdi26-dvla/1",
       "label": "负载口径",
       "question": "一张按作业计数并细分优先级，一张把实例数与占用核时并列。先写出每个百分比的分母，再解释少数任务如何占据大部分资源。"
+    },
+    {
+      "a": "sosp26-tierce/13",
+      "b": "osdi26-uccl-tran/15",
+      "label": "坐标起点",
+      "question": "Tierce 的相对性能从 0.6 起画，UCCL-Tran 的带宽从零起画。各找两根相邻柱，按刻度算比值。若直接拿可见柱高相除，哪一幅会夸大差距？"
+    },
+    {
+      "a": "sosp26-gaze/15",
+      "b": "osdi26-nixie/6",
+      "label": "运行波动",
+      "question": "GAZE 把平均吞吐与标准差并排，Nixie 将波动画在同一组柱上。试着找出平均值接近、波动差异大的配置。哪种排法更方便定位？"
+    },
+    {
+      "a": "sosp26-janus/10",
+      "b": "sosp26-borges/14",
+      "label": "时间对齐",
+      "question": "把上下两行放在同一根时间轴上。Janus 用色带标出突发期，Borges 在短时间窗口里保留细小波峰。怎样区分事件发生、性能下降和恢复达标的时刻？"
+    },
+    {
+      "a": "sosp26-tensordex/11",
+      "b": "sosp26-tensordex/13",
+      "label": "分布与预测",
+      "question": "先读各模型族的节省比例分布，再看预测与实际比例的散点和误差 CDF。前一图的离散程度能直接解释后一图的预测误差吗？还需要怎样的分组？"
+    },
+    {
+      "a": "sosp26-enertune/3",
+      "b": "sosp26-sandhi/7",
+      "label": "可选配置",
+      "question": "以颜色和形状记录每个参数组合，或把探索过的点淡化，仅标候选边界。读者想复现实验和想挑选配置时，分别需要哪些信息？"
+    },
+    {
+      "a": "sosp26-volistorm/1",
+      "b": "sosp26-starfishos/2",
+      "label": "边界移动",
+      "question": "两图都并排画多个系统栈。VoliStorM 通过底色固定层级，StarfishOS 则把机器边界画出来。遮住图注后还能指出改动在哪一层、牵涉几台机器吗？"
+    },
+    {
+      "a": "sosp26-borges/4",
+      "b": "sosp26-gaze/2",
+      "label": "步骤拆分",
+      "question": "Borges 每个阶段放大不同的数据结构，GAZE 在四幅图中保留同一组行。画一次请求时，什么时候需要固定布局，什么时候值得局部放大？"
+    },
+    {
+      "a": "sosp26-ddb/7",
+      "b": "sosp26-ddb/8",
+      "label": "失败样本",
+      "question": "先数有多少次任务成功，再读耗时。左图只为成功接入者画完成时间，右图把失败放在限时线之上。如果把失败试验都删掉，哪部分结论会变得难以判断？"
+    },
+    {
+      "a": "sosp26-lmtracer/9",
+      "b": "sosp26-smaran/5",
+      "label": "断轴读数",
+      "question": "先把断口上下各一格换算成实际吞吐。断轴柱与上下两段折线分别保留了什么信息？试着改成对数纵轴，哪些差距会更容易辨认？"
+    },
+    {
+      "a": "sosp26-llmovoice/11",
+      "b": "sosp26-lmtracer/11",
+      "label": "分布标注",
+      "question": "两图都比较用户等到第一次响应的时间。一张用竖线落到毫秒轴，一张把统计量收进同色框。五条曲线重叠时，哪种标注能最快找到指定方法的典型延迟？"
+    },
+    {
+      "a": "sosp26-streamep/17",
+      "b": "sosp26-tuxbot/8",
+      "label": "多个指标",
+      "question": "一幅把吞吐柱和词元间隔线画在两个纵轴上，另一幅将增益柱与费用散点并排。试着只改变其中一根轴的上限，哪些看似同步的变化会消失？"
+    },
+    {
+      "a": "sosp26-tulip/18",
+      "b": "sosp26-tulip/17",
+      "label": "参考线来源",
+      "question": "先读图 15 的跨区往返时延，再看这两幅图中的水平虚线。把一个副本故障后的平台高度换成往返次数，能解释不同客户端位置的柱高差吗？"
+    },
+    {
+      "a": "sosp26-streamep/8",
+      "b": "sosp26-lion/10",
+      "label": "颜色尺度",
+      "question": "两幅热图都沿横轴展开时间。先查颜色对应哪类对象、单位及是否取对数，再找连续斜带与间断竖条。两种纹理各说明了怎样的活动规律？"
+    },
+    {
+      "a": "sosp26-rpcshield/3",
+      "b": "sosp26-rpcshield/10",
+      "label": "统计摘要",
+      "question": "同一篇论文分别在规模曲线上画滚动四分位带，在每周柱图上叠加全局分位线。要判断某一周是否异常或某个规模是否稳定，各该读哪一种？"
+    },
+    {
+      "a": "sosp26-qprof/11",
+      "b": "sosp26-linux-agx/10",
+      "label": "分布形状",
+      "question": "QProf 按服务规模分行画小提琴，Linux AGX 在散点图两边放边缘密度。如果只保留两个一维分布，还能看出两项指标是否相关吗？"
+    },
+    {
+      "a": "sosp26-linux-agx/8",
+      "b": "sosp26-anchor/7",
+      "label": "开销相加",
+      "question": "左图用瀑布图逐段抬高基线，右图把多组阶段叠成柱。先查总开销，再找耗时最大的阶段。换成十组配置时哪一种更容易读？"
+    },
+    {
+      "a": "sosp26-anchor/9",
+      "b": "sosp26-lmtracer/13",
+      "label": "曲线重合",
+      "question": "无故障与恢复、启用与关闭追踪都可能产生几乎重叠的曲线。单独画差值有什么用？两次运行的横轴要满足什么条件才能逐点相减？"
+    },
+    {
+      "a": "sosp26-llm-42/13",
+      "b": "sosp26-linux-agx/16",
+      "label": "热图留白",
+      "question": "核对色条、行基线和空白格。LLM-42 的空白和 Linux AGX 标成 +0% 的单元格含义相同吗？给自己的实验画热图时，如何标出未测的组合？"
     }
   ],
   "forms": [
@@ -504,7 +637,8 @@
   ],
   "sources": {
     "fast26": "https://www.usenix.org/conference/fast26/technical-sessions",
-    "osdi26": "https://www.usenix.org/conference/osdi26/technical-sessions"
+    "osdi26": "https://www.usenix.org/conference/osdi26/technical-sessions",
+    "sosp26": "https://dl.acm.org/doi/proceedings/10.1145/3830418"
   },
   "plots": [
     {
