@@ -71,7 +71,8 @@ async function fromZip(file, receive) {
       .pop();
     pos += 46 + n + u16(pos + 30) + u16(pos + 32);
     const k = index.files[name];
-    if (!k || !size || size > maxImage || compressed > maxImage || u32(offset) !== 0x04034b50) continue;
+    if (!k || !size || size > maxImage || compressed > maxImage || u32(offset) !== 0x04034b50)
+      continue;
     const start = offset + 30 + u16(offset + 26) + u16(offset + 28);
     const bytes = await readEntry(new Uint8Array(buffer, start, compressed), method, size);
     receive(k, bytes);
@@ -142,7 +143,7 @@ async function load(files) {
 export async function openImport() {
   if (!index) index = await getJSON("local");
   panel.innerHTML = `<div class="modal-top"><b>在本机查看原图</b><button class="square" aria-label="关闭">${icon("close")}</button></div>
-    <div class="import-info"><p>默认展示网页预览。已有离线版时，可在本标签页临时载入更高清的论文图，图集和笔记保持不变。</p>
+    <div class="import-info"><p>默认展示网页预览。已有首批 246 张图的离线版时，可在本标签页临时载入更高清的论文图，图集和笔记保持不变。</p>
     <ul><li>图集素材包 ZIP</li><li>离线交互图集 HTML</li><li>素材包中的一张或多张 PNG</li></ul>
     <label class="btn mainbtn">${icon("upload")} 选择本地文件<input type="file" id="local-files" multiple accept="${fileTypes}" class="sr"></label>
     <button id="clear-local" class="btn" ${data.local.size ? "" : "hidden"}>清除本机原图</button>

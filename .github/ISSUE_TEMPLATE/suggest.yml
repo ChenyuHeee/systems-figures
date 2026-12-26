@@ -1,5 +1,5 @@
 name: 推荐论文或纠错
-description: 推荐架构图，或指出标题、图号、页码、画法解读中的问题
+description: 推荐架构图、性能分析图或其他论文图，或指出标题、图号、页码、画法解读中的问题
 title: "图集建议 · "
 body:
   - type: input
@@ -20,6 +20,6 @@ body:
     id: comment
     attributes:
       label: 图号与推荐理由或更正说明
-      placeholder: "例如 Fig. 4，实线画数据路径，虚线画调度路径。"
+      placeholder: "例如 Fig. 4，放大 P99 附近的曲线，能看清两种策略的尾延迟差异。"
     validations:
       required: true

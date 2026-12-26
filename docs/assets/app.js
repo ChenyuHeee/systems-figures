@@ -5,6 +5,7 @@ import {
   short,
   publication,
   publicPDF,
+  pdfLabel,
   academic,
   linkTo,
   paperRoute,
@@ -38,7 +39,7 @@ import {
 } from "./viewer.js";
 
 const main = byId("main");
-const rootTitle = "系统论文架构图鉴";
+const rootTitle = "系统论文图鉴";
 const base = "Systems Figures";
 const browseRoutes = ["atlas", "papers", "saved"];
 let pendingFilter = 0;
@@ -83,14 +84,19 @@ function changeNote(input) {
     : "暂存本页，请导出笔记";
 }
 function exportNotes() {
-  const md = ["# 系统论文读图笔记", "", "共 " + ui.stars.size + " 张图。原图权利归原作者所有。", ""];
+  const md = [
+    "# 系统论文读图笔记",
+    "",
+    "共 " + ui.stars.size + " 张图。原图权利归原作者所有。",
+    "",
+  ];
   for (const id of [...ui.stars].reverse()) {
     const f = data.fig.get(id),
       p = f.paper;
     md.push(
       "## " + short(f) + "　" + f.title,
       "",
-      "**" + f.role + "**　" + f.tags.join(" · "),
+      "**" + f.role + "**　" + f.facets.join(" · "),
       "",
       f.note,
       "",
@@ -110,17 +116,21 @@ function exportNotes() {
         p.url +
         ") · " +
         publication(p) +
-        " · [原图所在 PDF 第 " +
-        f.page +
-        " 页](" +
+        " · [" +
+        pdfLabel(f) +
+        "](" +
         publicPDF(f) +
-        ") · [返回图集](" +
+        ")" +
+        (p.license ? " · [许可](" + p.license + ")" : "") +
+        " · [返回图集](" +
         linkTo("#/figure/" + id) +
         ")",
       "",
     );
   }
-  const url = URL.createObjectURL(new Blob([md.join("\n")], { type: "text/markdown;charset=utf-8" }));
+  const url = URL.createObjectURL(
+    new Blob([md.join("\n")], { type: "text/markdown;charset=utf-8" }),
+  );
   downloadable("系统论文读图笔记.md", url);
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
@@ -143,7 +153,8 @@ function togglePicked(id) {
   } else ui.tray.push(id);
   updateTile(id);
   refreshTray();
-  if (activeViewer()) toast(ui.tray.includes(id) ? "已选入对比栏，返回图集即可比较" : "已从对比栏移除");
+  if (activeViewer())
+    toast(ui.tray.includes(id) ? "已选入对比栏，返回图集即可比较" : "已从对比栏移除");
 }
 function clearTray() {
   const ids = ui.tray;
@@ -174,7 +185,7 @@ function renderBase(hash) {
   setActive(view);
   let title;
   if (browseRoutes.includes(view)) title = renderBrowse(new URLSearchParams(query));
-  else if (view === "paper") title = renderPaper(argument);
+  else if (view === "paper") title = renderPaper(argument, new URLSearchParams(query));
   else if (view === "lessons") title = renderLesson(argument);
   else if (view === "pairs") title = renderPairs(argument);
   else if (view === "about") title = about();
@@ -333,7 +344,9 @@ const run = (cmd, v) => {
       copy(linkTo(paperRoute(data.paper.get(v))));
       break;
     case "import":
-      import("./local.js").then((m) => m.openImport()).catch(() => toast("组件暂未载入，请联网后重试"));
+      import("./local.js")
+        .then((m) => m.openImport())
+        .catch(() => toast("组件暂未载入，请联网后重试"));
       break;
   }
 };

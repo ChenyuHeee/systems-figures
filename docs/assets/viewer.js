@@ -6,6 +6,8 @@ import {
   figRoute,
   paperRoute,
   publicPDF,
+  pdfLabel,
+  sourceLicense,
   short,
   publication,
   compareRoute,
@@ -34,10 +36,10 @@ let focusTarget = null;
 export const activeViewer = () => panel.open;
 export function viewerTip(f) {
   const ex = data.pairs.find((x) => x.a === f.id || x.b === f.id);
-  const lesson = data.guides.find((x) => x.a === f.id || x.b === f.id);
+  const lesson = [...data.guides, ...(data.plots || [])].find((x) => x.a === f.id || x.b === f.id);
   let s = "";
   if (lesson)
-    s += `<a class="text-link" href="#/lessons/${lesson.slug}">${icon("book")}画法练习 · ${esc(lesson.label)}</a>`;
+    s += `<a class="text-link" href="#/${data.guides.includes(lesson) ? "lessons" : "plots"}/${lesson.slug}">${icon("book")}画法练习 · ${esc(lesson.label)}</a>`;
   if (ex) {
     const other = data.fig.get(ex.a === f.id ? ex.b : ex.a);
     s += `<a class="text-link" href="${compareRoute([f.id, other.id])}">${icon("compare")}对读 ${esc(short(other))}</a>`;
@@ -111,9 +113,11 @@ export function drawDetail(f, fromPair = false) {
         <div class="paper-source">
           <h3 lang="en">${esc(p.title)}</h3>
           <p>${esc(p.author)} · ${esc(publication(p))}</p>
-          <p>原文 PDF 第 ${f.page} 页${f.printPage ? "　·　论文集印刷页 " + f.printPage : ""}</p>
+          <p>${pdfLabel(f)}${f.printPage ? "　·　论文集印刷页 " + f.printPage : ""}</p>
+          ${p.license ? `<p>原文许可　${outside(p.license, sourceLicense(p))} · 裁切与压缩预览</p>` : ""}
+          ${f.source ? outside(p.pdf + "#page=" + f.page, "参照原文 PDF 第 " + f.page + " 页") : ""}
           ${p.info ? `<p class="version-note">${esc(p.info)} ${p.infoUrl ? outside(p.infoUrl, "来源") : ""}</p>` : ""}
-          <div class="link-row">${outside(online, "查看原图页", "btn mainbtn")}${action("cite", "复制出处", "copy", f.id)}</div>
+          <div class="link-row">${outside(online, f.source ? "查看勘误图" : "查看原图页", "btn mainbtn")}${action("cite", "复制出处", "copy", f.id)}</div>
           <div class="link-row"><a class="text-link" href="${paperRoute(p)}">本篇 ${p.figures.length} 张图 ${icon("arrow", 15)}</a>${outside(p.url, "论文主页")}</div>
         </div>
         <label class="scratch"><b>我的笔记</b><span id="note-status">${ui.notes[f.id] ? "仅保存在本机" : "填写后自动收藏"}</span>
@@ -138,12 +142,16 @@ export function drawDetail(f, fromPair = false) {
 }
 export function drawCompare(keys) {
   const figures = keys.map((k) => data.fig.get(k));
-  const lesson = data.guides.find((g) => keys.length === 2 && keys.includes(g.a) && keys.includes(g.b));
+  const lesson = [...data.guides, ...(data.plots || [])].find(
+    (g) => keys.length === 2 && keys.includes(g.a) && keys.includes(g.b),
+  );
   const ex = data.pairs.find((g) => keys.length === 2 && keys.includes(g.a) && keys.includes(g.b));
   const tip =
     ex?.question ||
     lesson?.do ||
-    "先找共同的参照物，再沿一次请求检查路径的差异。点任一张图可单独放大。";
+    (figures.some((f) => f.scope === "analysis")
+      ? "先核对轴的单位、刻度和基线，再比较图中强调的变化。点任一张图可单独放大。"
+      : "先找共同的参照物，再看线型、分组与标注怎样引导视线。点任一张图可单独放大。");
   ui.paired = keys;
   ui.current = "";
   current = null;
@@ -161,7 +169,7 @@ export function drawCompare(keys) {
               f,
             ) => `<article><div class="tile-top"><div class="ref-line">${badge(f.paper)}<span>${esc(short(f))}</span></div>${pin(f.id)}</div>
         <a class="compare-image" href="${figRoute(f)}" aria-label="放大 ${esc(short(f))}">${full(f)}</a>
-        <div class="read-more"><h3>${esc(f.title)}</h3><p>${esc(f.note)}</p>${outside(publicPDF(f), "原文 PDF 第 " + f.page + " 页")}</div></article>`,
+        <div class="read-more"><h3>${esc(f.title)}</h3><p>${esc(f.note)}</p>${outside(publicPDF(f), pdfLabel(f))} ${f.paper.license ? outside(f.paper.license, sourceLicense(f.paper)) : ""}</div></article>`,
           )
           .join("")}
       </div>
@@ -175,7 +183,7 @@ export function step(delta) {
   if (!next) return;
   history.replaceState(history.state, "", figRoute(next));
   drawDetail(next, !!history.state?.fromPair);
-  document.title = short(next) + " · 系统论文架构图鉴";
+  document.title = short(next) + " · 系统论文图鉴";
 }
 function fitImage(cx = 0.5, cy = 0.5, fx = 0.5, fy = 0.5) {
   const vp = byId("view"),

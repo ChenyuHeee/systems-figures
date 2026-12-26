@@ -1,4 +1,4 @@
-import { esc, ui, data, label, short, figRoute, external, media } from "./library.js";
+import { esc, ui, data, label, short, figRoute, external, media, facetRoute } from "./library.js";
 const ico = {
   book: '<path d="M3 5c4-2 6-2 9 0 3-2 5-2 9 0v14c-4-1.5-6-1.5-9 .5-3-2-5-2-9-.5zM12 5v14"/>',
   filter:
@@ -35,7 +35,15 @@ export const icon = (s, z = 18) =>
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 export const byId = (id) => document.getElementById(id);
-export const action = (name, caption, symbol = "", arg = "", cls = "btn", show = true, options = "") =>
+export const action = (
+  name,
+  caption,
+  symbol = "",
+  arg = "",
+  cls = "btn",
+  show = true,
+  options = "",
+) =>
   `<button type="button" class="${cls}" data-do="${name}" data-value="${esc(arg)}" title="${esc(caption)}" aria-label="${esc(caption)}" ${options}>${symbol ? icon(symbol) : ""}${show ? "<span>" + esc(caption) + "</span>" : ""}</button>`;
 export const outside = (url, t, cls = "text-link", ic = "ext") =>
   `<a class="${cls}" href="${external(url)}" target="_blank" rel="noopener noreferrer">${esc(t)}${ic ? icon(ic, 15) : ""}</a>`;
@@ -115,8 +123,32 @@ export function updateImages() {
 }
 export const chip = (t, cls = "") => `<span class="chip ${cls}">${esc(t)}</span>`;
 export const closeButton = () => action("close", "关闭窗口", "close", "", "square close", false);
-export const tags = (f) =>
-  `<div class="tags">${chip(f.role, f.arch ? "main-tag" : "support-tag")}${f.tags.map((t) => chip(t)).join("")}</div>`;
+function roleChip(f) {
+  return chip(
+    f.role,
+    { arch: "main", aux: "support", analysis: "analysis", example: "example" }[f.scope] + "-tag",
+  );
+}
+export const tags = (f) => {
+  const chips = [
+    ["tags", f.tags],
+    ["form", f.forms],
+    ["aim", f.aims],
+  ].flatMap(([key, items]) =>
+    items.map(
+      (t) =>
+        `<a title="查看所有「${esc(t)}」" href="${esc(facetRoute(key, t))}" class="chip">${esc(t)}</a>`,
+    ),
+  );
+  return `<div class="tags">${roleChip(f)}${chips.join("")}</div>`;
+};
+function cardTags(f) {
+  const chosen = f.tags.length ? f.tags.slice(0, 2) : [f.forms[0], f.aims[0]];
+  return `<div class="tags">${roleChip(f)}${[...new Set(chosen)]
+    .filter((t) => t && t !== f.role)
+    .map((t) => chip(t))
+    .join("")}</div>`;
+}
 export function card(f) {
   const { paper: p, id } = f;
   return `<article class="tile" data-key="${esc(id)}">
@@ -128,10 +160,7 @@ export function card(f) {
       <div class="art">${thumb(f)}</div>
       <div class="tile-desc">
         <div class="title-line"><h3>${esc(f.title)}</h3><span class="number">${esc(label(f))}</span></div>
-        <div class="tags">${chip(f.role, f.arch ? "main-tag" : "support-tag")}${f.tags
-          .slice(0, 2)
-          .map((t) => chip(t))
-          .join("")}</div>
+        ${cardTags(f)}
       </div>
     </a>
     ${ui.route === "saved" && ui.notes[id] ? '<p class="saved-note">' + esc(ui.notes[id]) + "</p>" : ""}
@@ -144,8 +173,8 @@ export function choose(key, labels, title, value, skip = false) {
   const values = labels.map((x) => (Array.isArray(x) ? x : [x, x]));
   const opts = values
     .map(
-      ([v, text]) =>
-        `<option value="${esc(v)}" ${String(v) === String(value) ? "selected" : ""}>${esc(text)}</option>`,
+      ([v, text, disabled]) =>
+        `<option value="${esc(v)}" ${disabled ? "disabled" : ""} ${String(v) === String(value) ? "selected" : ""}>${esc(text)}</option>`,
     )
     .join("");
   return `<select class="${!skip && value ? "chosen" : ""}" aria-label="${esc(title)}" data-field="${key}">${skip ? "" : '<option value="">' + esc(title) + "</option>"}${opts}</select>`;

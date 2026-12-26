@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 from images import READING, THUMB
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ROLES = set("ASBFDT")
+ROLES = set("ASBFDTPCEI")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -74,7 +74,7 @@ def check_paper(paper, volume, catalog):
     key = text(paper, "key", volume)
     require(SLUG.fullmatch(key), f"{key} 请用小写字母、数字和短横线作为 key")
     pid = f"{volume}-{key}"
-    allowed = set("key name title author topic keywords url pdf pick figures count doi info infoUrl added".split())
+    allowed = set("key name title author topic keywords url pdf pick figures count doi info infoUrl added authors license complete".split())
     extra = set(paper) - allowed
     require(not extra, f"{pid} 未识别字段 {', '.join(sorted(extra))}")
     for field in ("name", "title", "author", "topic"):
@@ -84,8 +84,13 @@ def check_paper(paper, volume, catalog):
             text(paper, field, pid)
     if "added" in paper:
         date.fromisoformat(paper["added"])
-    for field in ("url", "pdf", "infoUrl"):
-        if field != "infoUrl" or field in paper:
+    if "authors" in paper:
+        names = paper["authors"]
+        require(isinstance(names, list) and names and all(
+            isinstance(name, str) and name.strip() for name in names
+        ), f"{pid} 需要作者姓名列表")
+    for field in ("url", "pdf", "infoUrl", "license"):
+        if field in ("url", "pdf") or field in paper:
             https(text(paper, field, pid), f"{pid}.{field}")
     require("#" not in paper["pdf"], f"{pid} 的 pdf 请去掉 #page，由网站按每图的 page 跳转")
     if "doi" in paper:
@@ -95,15 +100,22 @@ def check_paper(paper, volume, catalog):
     pick = number(paper.get("pick"), f"{pid}.pick", 0)
     figs = paper.get("figures")
     require(isinstance(figs, list) and figs, f"{pid} 需要非空的 figures 列表")
-    seen = set()
+    seen, labels = set(), set()
     for f in figs:
         require(isinstance(f, dict), f"{pid} 的图条目应为对象")
         n = number(f.get("n"), f"{pid}.n", 0)
         fid = f"{pid}/{n}"
-        extra = set(f) - set("n page title type tags note printPage label".split())
+        extra = set(f) - set("n page title type tags note printPage label forms aims source sourcePage".split())
         require(not extra, f"{fid} 未识别字段 {', '.join(sorted(extra))}")
         require(n not in seen, f"图号重复 {fid}")
-        require("count" not in paper or n <= paper["count"], f"{fid} 超过论文编号图数 count")
+        # n is a permanent key. Printed labels can skip numbers or use a separate appendix sequence.
+        shown = f.get("label", f"Fig. {n}")
+        require(isinstance(shown, str) and shown not in labels, f"{fid} 图号显示名重复或错误")
+        labels.add(shown)
+        if "source" in f or "sourcePage" in f:
+            https(text(f, "source", fid), f"{fid}.source")
+            require("#" not in f["source"], f"{fid}.source 不包含页码")
+            number(f.get("sourcePage"), f"{fid}.sourcePage")
         seen.add(n)
         number(f.get("page"), f"{fid}.page")
         if "printPage" in f:
@@ -113,9 +125,20 @@ def check_paper(paper, volume, catalog):
         for field in ("title", "note"):
             text(f, field, fid)
         require(text(f, "type", fid) in catalog["roles"], f"{fid} 未知图类")
-        tags = unique(f.get("tags"), f"{fid}.tags")
-        bad = set(tags) - set(catalog["tags"])
-        require(tags and not bad, f"{fid} 画法标签为空或未定义 {', '.join(sorted(bad))}")
+        for field in ("tags", "forms", "aims"):
+            labels_for_field = unique(f.get(field, []), f"{fid}.{field}")
+            bad = set(labels_for_field) - set(catalog[field])
+            require(not bad, f"{fid} 的 {field} 有未定义标签 {', '.join(sorted(bad))}")
+        if f["type"] in "ASBFDT":
+            require(f.get("tags"), f"{fid} 缺少画法标签")
+        if f["type"] in "PCEI" or f.get("forms") or f.get("aims"):
+            require(f.get("forms") and f.get("aims"), f"{fid} 请同时指定图表形式和分析主题")
+    counted = len(seen - {0})
+    if "count" in paper:
+        require(counted <= paper["count"], f"{pid} 编号图数超过 count")
+    require(type(paper.get("complete", False)) is bool, f"{pid}.complete 必须是布尔值")
+    if paper.get("complete"):
+        require(paper.get("count") == counted, f"{pid} 完整收录的编号图数与 count 不符")
     require(pick in seen, f"{pid} 的推荐图 pick={pick} 未收录")
     return pid
 
@@ -141,8 +164,12 @@ def check_site(docs=DOCS, decode=False):
     index = docs / "data"
     catalog = read_json(index / "catalog.json")
     date.fromisoformat(catalog["updated"])
-    require(set(catalog["roles"]) == ROLES, "图类应为 A/S/B/F/D/T")
-    unique(catalog["tags"], "tags")
+    require(set(catalog["roles"]) == ROLES, "图类应为 A/S/B/F/D/T/P/C/E/I")
+    for key in ("tags", "forms", "aims"):
+        unique(catalog[key], key)
+    for volume, source in catalog.get("sources", {}).items():
+        require(volume in catalog["volumes"], f"来源缺少分卷 {volume}")
+        https(source, volume)
     volumes = unique(catalog["volumes"], "volumes")
     require(volumes, "没有收录会议")
     expected_files = {"catalog", "local", *volumes}
@@ -210,8 +237,11 @@ def check_site(docs=DOCS, decode=False):
                     path.parent == docs / "templates" and path.suffix == ".pdf")
                 require(ok, f"请勿发布未处理的素材 {path.name}")
     arch = sum(by_role[r] for r in "ASB")
+    aux = sum(by_role[r] for r in "FDT")
+    analysis = by_role["P"]
+    examples = len(figs) - arch - aux - analysis
     return (f"通过 · {len(by_venue)} 个会议，{len(volumes)} 卷，{len(papers)} 篇论文，{len(figs)} 张图"
-            f"（架构 {arch}，辅助 {len(figs)-arch}），{len(expected_images)} 个 WebP，"
+            f"（架构 {arch}，辅助 {aux}，分析 {analysis}，示例 {examples}），{len(expected_images)} 个 WebP，"
             f"{len(guides)} 个练习，{len(catalog['pairs'])} 组对读")
 
 

@@ -1,4 +1,4 @@
-# 系统论文架构图鉴 · Systems Figures
+# 系统论文图鉴 · Systems Figures
 
 [**在线图集**](https://chenyuheee.github.io/systems-figures/) · [论文目录](https://chenyuheee.github.io/systems-figures/#/papers) · [画法与模板](https://chenyuheee.github.io/systems-figures/#/lessons) · [跨会对读](https://chenyuheee.github.io/systems-figures/#/pairs) · [推荐论文](https://github.com/ChenyuHeee/systems-figures/issues/new?template=suggest.yml)
 
@@ -6,7 +6,7 @@
 
 [![三种原创练习示意图，分别展示并排对照、分层与旁路、时序泳道](docs/assets/cover.png)](https://chenyuheee.github.io/systems-figures/)
 
-写系统论文时，怎样让读者一眼看到改动发生在哪里？这份图集从真实论文里选例子，逐图记录布局、连线和标注的作用。每个条目都给出论文题目、作者、会议、原图位置和中文画法笔记。
+写系统论文时，怎样让读者看清改动发生在哪里、实验在比较什么？这份图集把设计图、性能分析、工作负载和示例放在一起。每张图有中文标题、画法笔记、作者、会议和原文页，适合写博客、准备组会或给自己的论文找表达方式。
 
 ## 从一个画图问题开始
 
@@ -16,30 +16,41 @@
 | 控制消息和大块数据怎么区分？ | [GFS × AITurbo](https://chenyuheee.github.io/systems-figures/#/compare/sosp03-gfs/1,fast26-aiturbo/8) | 切到灰度、单栏，沿一次请求找到数据的起点和终点。 |
 | 多级缓存该按组件还是按数据组织？ | [vLLM × SolidAttention](https://chenyuheee.github.io/systems-figures/#/compare/sosp23-vllm/4,fast26-solidattention/3) | 分别以调度器和一个 KV 块为中心画草图。 |
 | 并行的收益出现在哪段时间？ | [时序泳道练习](https://chenyuheee.github.io/systems-figures/#/lessons/time) | 画两行共享时间轴，用方框标出重叠区。 |
+| 怎么看出尾延迟差距？ | [CDF 高分位放大](https://chenyuheee.github.io/systems-figures/#/figure/fast26-hats/9) · [更多分布图](https://chenyuheee.github.io/systems-figures/#/?form=CDF) | 固定一个百分位，查横轴上的延迟差，核对是否为对数轴。 |
+| 一根柱子怎样讲清多个阶段的代价？ | [延迟分解与传输分布](https://chenyuheee.github.io/systems-figures/#/figure/osdi24-distserve/10) | 分清总耗时与相对占比，把挤成窄条的关键项单独展开。 |
+| 如何把预测误差画清楚？ | [PipeDream 的预测与实测](https://chenyuheee.github.io/systems-figures/#/figure/sosp19-pipedream/15) | 用相同量程加等值线，让偏差的方向与距离可见。 |
+| 多个时段的工作负载怎样展示？ | [全天轨迹与局部放大](https://chenyuheee.github.io/systems-figures/#/figure/atc25-kvcache/11) | 保持行序与色阶一致，明确放大区间。 |
 
 **[下载十页可编辑 draw.io 模板](https://chenyuheee.github.io/systems-figures/templates/System-Figures.drawio)**。每节练习还提供 [SVG、TikZ 源文件和矢量 PDF](docs/templates/)。练习图用虚构的缓存系统演示画法，示意数值不代表测量结果。
 
 ## 收录范围
 
-首批整理了 **5 个会议、56 篇论文、246 张图**，包含 127 张架构图与 119 张辅助图。后续不定期补充，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查看更新。
+**10 卷 · 56 篇论文 · 859 张图**，其中架构图 136 张、性能与分析图 551 张、辅助图 157 张、示例与实物 15 张。后续不定期更新，按[最近收录](https://chenyuheee.github.io/systems-figures/#/papers?sort=recent)查找新论文。
 
-| 会议 | 首批收录 | 范围 |
-| --- | ---: | --- |
-| [FAST ’26](https://chenyuheee.github.io/systems-figures/#/?venue=FAST) | 44 篇 · 234 张 | 核对整卷 686 个编号图，另补 HARE §2.3 的无编号示意。收录 117 张架构图、117 张辅助图。 |
-| [SOSP](https://chenyuheee.github.io/systems-figures/#/pairs/SOSP) | 3 篇 · 3 张 | GFS、PipeDream、vLLM |
-| [OSDI](https://chenyuheee.github.io/systems-figures/#/pairs/OSDI) | 3 篇 · 3 张 | Ray、DistServe、Llumnix |
-| [NSDI](https://chenyuheee.github.io/systems-figures/#/pairs/NSDI) | 3 篇 · 3 张 | NetChain、SwitchML、MegaScale |
-| [USENIX ATC](https://chenyuheee.github.io/systems-figures/#/pairs/ATC) | 3 篇 · 3 张 | HyCache、KVCache Cache、ShieldReduce |
+### 2026 年整届论文
 
-一个图号下的多幅子图合计为一个条目。架构图包括系统总图、子系统与接口、背景与对照。辅助图包括路径与流程、布局与映射、时序与状态。另有 12 种可多选的画法标签。中文标题与解读由本站整理。[收录与版本说明](https://chenyuheee.github.io/systems-figures/#/about)列出了勘误和作者版本的处理方式。
+| 会议 | 论文 | 全部图 | 架构 | 性能与分析 | 辅助 | 示例与实物 | 出处 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [FAST ’26](https://chenyuheee.github.io/systems-figures/#/?venue=FAST&year=2026) | 44 | 687 | 117 | 441 | 119 | 10 | [会议目录](https://www.usenix.org/conference/fast26/technical-sessions) |
+
+按论文中的 **Figure 编号** 统计。同一图号的多幅子图保留在一起。附录图、标作 Figure 的伪代码、照片和表格式示例都收录。单独以 Table、Algorithm、Listing 编号的条目不计入。FAST ’26 的 686 个编号图之外，另保留 HARE §2.3 的无编号示意。
+
+### 其他届次的选读论文
+
+- SOSP · 40 张　[GFS](https://chenyuheee.github.io/systems-figures/#/paper/sosp03-gfs)、[PipeDream](https://chenyuheee.github.io/systems-figures/#/paper/sosp19-pipedream)、[vLLM](https://chenyuheee.github.io/systems-figures/#/paper/sosp23-vllm)
+- OSDI · 44 张　[Ray](https://chenyuheee.github.io/systems-figures/#/paper/osdi18-ray)、[DistServe](https://chenyuheee.github.io/systems-figures/#/paper/osdi24-distserve)、[Llumnix](https://chenyuheee.github.io/systems-figures/#/paper/osdi24-llumnix)
+- NSDI · 36 张　[NetChain](https://chenyuheee.github.io/systems-figures/#/paper/nsdi18-netchain)、[SwitchML](https://chenyuheee.github.io/systems-figures/#/paper/nsdi21-switchml)、[MegaScale](https://chenyuheee.github.io/systems-figures/#/paper/nsdi24-megascale)
+- USENIX ATC · 52 张　[HyCache](https://chenyuheee.github.io/systems-figures/#/paper/atc25-hycache)、[KVCache Cache](https://chenyuheee.github.io/systems-figures/#/paper/atc25-kvcache)、[ShieldReduce](https://chenyuheee.github.io/systems-figures/#/paper/atc25-shieldreduce)
+
+这 12 篇论文也按所链接版本补齐编号图。每张图按主要用途选一类，可以同时标注多种结构画法、图表形式和分析主题。中文标题与解读由本站整理，版本、勘误和范围详见[收录说明](https://chenyuheee.github.io/systems-figures/#/about)。
 
 ## 浏览与引用
 
-- 按 `/` 搜索，例如 `MlsDisk 图5`、`KV Cache`。会议、年份、主题、图类和画法筛选会保留在地址栏。
+- 按 `/` 搜索，例如 `MlsDisk 图5`、`KV Cache`。还可以按[性能分析](https://chenyuheee.github.io/systems-figures/#/?scope=analysis)、图表形式和分析主题筛选。例如选“CDF/CCDF”和“尾延迟”，再选某个会议。条件和页码会保留在地址栏。
 - 点图片读图，按 `←`、`→` 切换，`+`、`-` 缩放，`0` 适应窗口，`Esc` 返回。卡片右上角可以选 2 至 5 张图一起看。
 - “单栏”按 CSS 约 85 mm 限制图宽，“灰度”检查颜色之外的区分线索。排版时请以最终论文 PDF 为准。
-- 单图、论文、筛选结果、对读组合和练习都可以直接分享链接。原图页链接会尝试跳到单篇 PDF 对应页。浏览器不支持自动跳页时，请按标注的 PDF 页定位。
-- 收藏与个人笔记只保存在当前浏览器，可从收藏页导出 Markdown。**请在清理浏览器数据前导出**。网页只提供压缩预览，已有配套离线图集的读者可从页脚临时载入 HTML、ZIP 或原文件名 PNG，仅在当前标签页内读取。
+- 单图、论文、筛选结果、对读组合和练习都可以直接分享链接。原图页链接会尝试跳到单篇 PDF 对应页。勘误替换图优先指向勘误页，原页一并标明。浏览器不支持自动跳页时，请按标注的 PDF 页定位。
+- 收藏与个人笔记只保存在当前浏览器，可从收藏页导出 Markdown。**请在清理浏览器数据前导出**。网页只提供压缩预览，已有首批 246 张图配套离线图集的读者可从页脚临时载入 HTML、ZIP 或原文件名 PNG，仅在当前标签页内读取。
 
 ## 维护与发布
 

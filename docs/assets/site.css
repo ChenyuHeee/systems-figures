@@ -10,7 +10,8 @@
   --accent: #086654;
   --active: #e0f0eb;
   --mono: "SFMono-Regular", "SF Mono", "Menlo", "Consolas", monospace;
-  --serif: "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "STSong", "Source Han Serif SC", serif;
+  --serif:
+    "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "STSong", "Source Han Serif SC", serif;
   --header: 66px;
   --gutter: clamp(24px, 4.5vw, 86px);
   color-scheme: light;
@@ -2438,5 +2439,219 @@ dialog[open] {
   *::after {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Chart facets, coverage and paper sections */
+.chip.analysis-tag {
+  background: #e9effc;
+  color: #344f89;
+}
+.chip.example-tag {
+  background: #f1eafa;
+  color: #71498a;
+}
+.tags a.chip:hover,
+.tags a.chip:focus-visible {
+  color: var(--accent);
+  background: var(--active);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quick,
+.paper-categories {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.quick {
+  margin: -3px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.quick a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 2px 0;
+  color: var(--accent);
+  font-weight: 520;
+}
+.quick a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quick .quick-learn {
+  margin-left: auto;
+}
+.tech button:disabled {
+  cursor: default;
+  opacity: 0.46;
+}
+#rail .select-group select {
+  padding-right: 27px;
+  text-overflow: ellipsis;
+}
+.paper-summary {
+  gap: 14px 26px;
+  flex-wrap: wrap;
+}
+.paper-categories {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.paper-categories a {
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--secondary);
+}
+.paper-categories a span {
+  font: 12px var(--mono);
+  margin-left: 3px;
+}
+.paper-categories a:hover,
+.paper-categories a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--active);
+  font-weight: 600;
+}
+.authors {
+  margin: 8px 0 12px;
+  font-size: 14px;
+}
+.authors summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--accent);
+}
+.authors p {
+  max-width: 92ch;
+  line-height: 1.8;
+}
+.volumes {
+  margin: 18px 0;
+  padding-left: 0;
+}
+.volumes li {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.2fr auto;
+  gap: 14px;
+  align-items: center;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 12px 0;
+}
+.volumes li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.volumes a {
+  font-weight: 600;
+  color: var(--accent);
+}
+.volumes a:hover {
+  text-decoration: underline;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.tools .segments button {
+  padding-inline: clamp(9px, 0.84vw, 14px);
+}
+.tools .segments button span {
+  margin-left: 2px;
+}
+@media (min-width: 961px) {
+  #rail .venues button {
+    height: 30px;
+  }
+  #rail section + section {
+    margin-top: 15px;
+  }
+  #rail .select-group select {
+    min-height: 33px;
+  }
+}
+@media (max-width: 1160px) {
+  .tools .segments button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .segments button span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 880px) {
+  .tools .segments {
+    flex-grow: 1;
+  }
+  .tools .segments button {
+    flex-grow: 1;
+  }
+  .tool-actions {
+    margin-left: auto;
+  }
+}
+@media (max-width: 670px) {
+  .tools .segments {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.85fr 1fr 1.15fr 1fr 1.25fr;
+  }
+  .tools .segments button {
+    padding: 6px 0 5px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .tools .segments button span {
+    display: block;
+    line-height: 1.4;
+    font-size: 11.5px;
+    margin-left: 0;
+  }
+  .quick {
+    gap: 2px 13px;
+    margin: 0 0 12px;
+    font-size: 12px;
+  }
+  .quick > span {
+    display: none;
+  }
+  .paper-categories a {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .paper-summary {
+    align-items: flex-start;
+  }
+  .volumes li {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .volumes li > *:nth-child(2n) {
+    justify-self: end;
+  }
+  .volumes li span {
+    font-size: 13px;
+  }
+  .counts li {
+    font-size: 13px;
+    gap: 4px;
+    padding: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .tools .segments button {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+  }
+  .quick {
+    gap: 1px 9px;
+  }
+  .quick .quick-learn {
+    margin-left: 0;
   }
 }
